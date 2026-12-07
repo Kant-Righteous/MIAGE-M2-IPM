@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>WikiTable 可连接性标注</title>
+<style>
+  :root { --ink:#1f2328; --muted:#656d76; --line:#d0d7de; --bg:#f6f8fa; --accent:#0969da; --ok:#1a7f37; --warn:#9a6700; --sel:#ddf4ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; color:var(--ink); background:#fff; }
+  header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:8px 14px; border-bottom:1px solid var(--line); background:var(--bg); position:sticky; top:0; z-index:2; }
+  header h1 { font-size:15px; margin:0 8px 0 0; }
+  header .grow { flex:1; }
+  button, select, input[type=text] { font:inherit; }
+  button { border:1px solid var(--line); background:#fff; border-radius:6px; padding:3px 10px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  #app { display:flex; min-height:calc(100vh - 46px); }
+  aside { width:210px; flex:none; border-right:1px solid var(--line); padding:8px; background:#fcfcfd; overflow:auto; max-height:calc(100vh - 46px); position:sticky; top:46px; }
+  aside h3 { font-size:12px; color:var(--muted); margin:10px 4px 4px; font-weight:600; }
+  .qitem { display:flex; justify-content:space-between; padding:4px 8px; border-radius:6px; cursor:pointer; }
+  .qitem:hover { background:var(--bg); }
+  .qitem.cur { background:var(--sel); }
+  .qitem .st { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .qitem .st.done { color:var(--ok); }
+  main { flex:1; padding:12px 18px 40px; min-width:0; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .muted { color:var(--muted); }
+  .box { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:8px 0; }
+  .vals { display:flex; flex-wrap:wrap; gap:4px; max-height:150px; overflow:auto; }
+  .v { flex:none; border:1px solid var(--line); border-radius:4px; padding:0 6px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:#fff; }
+  .v small { color:var(--muted); margin-left:4px; }
+  .v.shared { background:#fff8c5; border-color:#d4a72c; }
+  .cols { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:10px; }
+  .cols .box { margin:0; }
+  .cols .vals { max-height:300px; flex-direction:column; flex-wrap:nowrap; }
+  .cols h4 { margin:0 0 6px; font-size:13px; }
+  .q { margin:10px 0; }
+  .q .label { font-weight:600; margin-bottom:4px; }
+  .opt { border:1px solid var(--line); border-radius:6px; padding:3px 10px; cursor:pointer; background:#fff; }
+  .opt.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .opt kbd, .chip kbd { font-size:11px; opacity:.7; margin-left:4px; }
+  .chip { border:1px dashed var(--line); border-radius:12px; padding:2px 10px; cursor:pointer; background:#fff; }
+  .chip.on { border-style:solid; background:#dafbe1; border-color:var(--ok); }
+  .badge { font-size:12px; border-radius:10px; padding:0 8px; background:var(--bg); border:1px solid var(--line); }
+  .badge.ok { color:var(--ok); border-color:var(--ok); }
+  .badge.warn { color:var(--warn); border-color:var(--warn); }
+  .err { color:#cf222e; }
+  input[type=text], textarea { border:1px solid var(--line); border-radius:6px; padding:4px 8px; width:100%; }
+  textarea { font:inherit; min-height:48px; }
+  .readings li { margin:3px 0; }
+  .help { background:var(--bg); }
+  .help kbd { border:1px solid var(--line); border-radius:3px; padding:0 4px; background:#fff; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>WikiTable 可连接性标注</h1>
+  <span>标注者：<b id="who">（未设置）</b> <button id="btnWho">切换</button></span>
+  <span id="progress" class="muted"></span>
+  <label><input type="checkbox" id="kappaOnly"> 只看一致率子集</label>
+  <span class="grow"></span>
+  <button id="btnHelp">规则速查</button>
+  <button id="btnJson">导出 JSON</button>
+  <button id="btnCsv">导出 CSV</button>
+  <button id="btnImport">导入 JSON</button>
+  <input type="file" id="fileImport" accept=".json" hidden>
+</header>
+<div id="app">
+  <aside id="side"></aside>
+  <main id="main"></main>
+</div>
+<script src="pairs.js"></script>
+<script>
+"use strict";
+const D = window.LABEL_DATA;
+const QBY = Object.fromEntries(D.queries.map(q => [q.id, q]));
+const PAIRS_BY_Q = {};
+D.pairs.forEach(p => (PAIRS_BY_Q[p.q] = PAIRS_BY_Q[p.q] || []).push(p));
+const LS = "wtlabel_v1::";
+
+const ETYPES = ["人名", "地名 / 行政区", "机构 / 俱乐部 / 公司", "运动队", "赛事项目", "物种 / 生物", "作品 / 奖项", "职位 / 角色", "类别 / 标签", "编码 / 符号", "其他"];
+const AMBIG = [["clear", "明确：只有一种说得通的解释"], ["multi", "多义：有几种说得通的解释"], ["unknown", "推不出"]];
+const ENUM = [["yes", "能列举"], ["no", "列不完（同名对象太多，如球队昵称）"]];
+const STATES = [["clear", "明确", "1"], ["oneof", "多选一", "2"], ["mixed", "大杂烩", "3"], ["unknown", "推不出", "4"]];
+const SAME = [["yes", "是", "y"], ["no", "否", "n"], ["unsure", "不确定", "u"]];
+const TG = [["same", "同类同粒度", "q"], ["gran", "同类不同粒度", "w"], ["diff", "不同类", "e"], ["unsure", "无法判断", "r"]];
+const SV = [["yes", "是", "a"], ["part", "部分是", "s"], ["no", "否（占位值、表头、合计等）", "d"]];
+
+let S = null;               // this annotator's state
+let view = { q: null, i: 0 };
+let kappaOnly = false;
+let showFull = localStorage.getItem("wtlabel_v1::showFull") !== "0";   // on by default   // fourth column: the whole candidate column
+let draft = null;           // query card being edited
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+    else if (k === "cls") e.className = v;
+    else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;   // text always goes through createTextNode: cell values are never parsed as HTML
+}
+const bag = s => s.replace(/\n/g, " ").split(/\s+/).filter(Boolean).sort().join(" ");
+const now = () => new Date().toISOString();
+function save() {
+  S.updated = now();
+  localStorage.setItem(LS + S.annotator, JSON.stringify(S));
+  localStorage.setItem(LS + "last", S.annotator);
+}
+function loadAnnotator(name) {
+  const raw = localStorage.getItem(LS + name);
+  S = raw ? JSON.parse(raw) : { annotator: name, dataVersion: D.version, created: now(), cards: {}, labels: {}, cur: null };
+  localStorage.setItem(LS + "last", name);
+  view = S.cur || { q: null, i: 0 };
+}
+function pairsOf(q) {
+  const all = PAIRS_BY_Q[q] || [];
+  return kappaOnly && !QBY[q].practice ? all.filter(p => p.k) : all;
+}
+function modeOf(q) {
+  const c = S.cards[q];
+  if (!c || !c.done) return null;
+  return (c.ambiguity === "unknown" || (c.ambiguity === "multi" && c.enumerable === "no")) ? "same" : "readings";
+}
+function complete(p) {
+  const l = S.labels[p.uid];
+  if (!l || !l.state || !l.tg || !l.sv) return false;
+  if (l.sv === "no") return true;                       // grade is 0 whatever the rest says
+  if (modeOf(p.q) === "same") return !!l.same;
+  const n = (l.readings || []).length;
+  if (l.state === "clear") return n === 1;
+  if (l.state === "oneof") return n >= 2;
+  return true;
+}
+const OTHER = "other";       // the candidate is something the query cannot be
+function readingName(q, id) {
+  if (id === OTHER) return "以上都不是";
+  const r = (S.cards[q]?.readings || []).find(r => r.id === id);
+  return r ? r.name : id;
+}
+function readingIds(q) { return [...S.cards[q].readings.map(r => r.id), OTHER]; }
+
+// ---------- header ----------
+function renderHeader() {
+  $("who").textContent = S ? S.annotator : "（未设置）";
+  if (!S) { $("progress").textContent = ""; return; }
+  const test = D.queries.filter(q => !q.practice).flatMap(q => pairsOf(q.id));
+  const done = test.filter(complete).length;
+  $("progress").textContent = `正式：${done} / ${test.length} 对` + (kappaOnly ? "（一致率子集）" : "");
+}
+
+// ---------- sidebar ----------
+function renderSide() {
+  const side = $("side");
+  side.replaceChildren();
+  if (!S) return;
+  const item = q => {
+    const ps = pairsOf(q.id), card = S.cards[q.id];
+    const n = ps.filter(complete).length;
+    const st = !card?.done ? "✎ 查询卡" : `${n}/${ps.length}`;
+    return el("div", { cls: "qitem" + (view.q === q.id ? " cur" : ""), on: { click: () => go(q.id, 0) } },
+      el("span", {}, `Q${String(q.id).padStart(2, "0")}`),
+      el("span", { cls: "st" + (card?.done && n === ps.length ? " done" : "") }, st));
+  };
+  side.append(el("div", { cls: "qitem" + (view.q === null ? " cur" : ""), on: { click: () => go(null, 0) } }, "开始前必读"));
+  side.append(el("h3", {}, "练习（不计入结果）"), ...D.queries.filter(q => q.practice).map(item));
+  side.append(el("h3", {}, "正式"), ...D.queries.filter(q => !q.practice).map(item));
+}
+
+// ---------- navigation ----------
+function go(q, i) {
+  view = { q, i };
+  draft = null;
+  if (S) { S.cur = view; save(); }
+  render();
+  window.scrollTo(0, 0);
+}
+function step(d) {
+  const ps = pairsOf(view.q);
+  const i = view.i + d;
+  if (i >= 0 && i < ps.length) go(view.q, i);
+}
+function nextIncomplete() {
+  const order = D.queries.map(q => q.id);
+  const here = order.indexOf(view.q);            // -1 on the intro page
+  const start = here < 0 ? 0 : here;
+  for (let k = 0; k < order.length; k++) {
+    const q = order[(start + k) % order.length];
+    if (!S.cards[q]?.done) return go(q, 0);
+    const ps = pairsOf(q);
+    const from = k === 0 && here >= 0 ? view.i + 1 : 0;
+    for (let i = from; i < ps.length; i++) if (!complete(ps[i])) return go(q, i);
+  }
+  if (here >= 0) {                               // wrap around to earlier pairs of the current query
+    const ps = pairsOf(view.q);
+    for (let i = 0; i <= Math.min(view.i, ps.length - 1); i++) if (!complete(ps[i])) return go(view.q, i);
+  }
+  alert("全部完成了。记得导出 JSON 和 CSV。");
+}
+
+// ---------- views ----------
+function render() {
+  renderHeader();
+  renderSide();
+  const main = $("main");
+  main.replaceChildren();
+  if (!S) return main.append(namePrompt());
+  if (view.q === null) return main.append(intro());
+  if (!S.cards[view.q]?.done || draft) return main.append(cardView(view.q));
+  main.append(pairView(view.q, view.i));
+}
+
+function namePrompt() {
+  const inp = el("input", { type: "text", placeholder: "例如：zhengyi" });
+  const ok = () => { const n = inp.value.trim(); if (n) { loadAnnotator(n); render(); } };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") ok(); });
+  setTimeout(() => inp.focus(), 0);
+  return el("div", { cls: "box", style: "max-width:420px" },
+    el("p", {}, "先填你的名字。每个标注者的结果分开保存在这个浏览器里。"), inp, el("p", {}, el("button", { cls: "primary", on: { click: ok } }, "开始")));
+}
+
+function intro() {
+  return el("div", { style: "max-width:760px" },
+    el("h2", {}, "开始前必读"),
+    el("p", {}, "完整规则见同目录的 ", el("a", { href: "GUIDELINE.md", target: "_blank" }, "GUIDELINE.md"), "。这里是最短版本。"),
+    el("ol", {},
+      el("li", {}, "每个查询先写查询卡：只看查询列的值，列出所有说得通的解释。写完才会显示候选。"),
+      el("li", {}, "每对候选回答三个问题：候选列是什么、和查询是不是同一类同一粒度、共有的值是不是真实对象。只记事实，不用决定能不能连，分数之后按规则自动推出。"),
+      el("li", {}, "只凭页面上的值和常识判断，不要上网查。页面不显示任何分数、排名或来源，候选顺序是打乱的。"),
+      el("li", {}, "先做练习查询熟悉流程，再做正式查询。结果自动保存在浏览器里，结束时导出 JSON 和 CSV。")),
+    helpKeys());
+}
+
+function helpKeys() {
+  return el("div", { cls: "box help" },
+    el("b", {}, "快捷键（光标不在输入框时）"),
+    el("div", {}, "候选列状态 ", el("kbd", {}, "1"), " 明确 ", el("kbd", {}, "2"), " 多选一 ", el("kbd", {}, "3"), " 大杂烩 ", el("kbd", {}, "4"), " 推不出"),
+    el("div", {}, "同一批对象 ", el("kbd", {}, "Y"), " 是 ", el("kbd", {}, "N"), " 否 ", el("kbd", {}, "U"), " 不确定"),
+    el("div", {}, "类型与粒度 ", el("kbd", {}, "Q"), " 同类同粒度 ", el("kbd", {}, "W"), " 同类不同粒度 ", el("kbd", {}, "E"), " 不同类 ", el("kbd", {}, "R"), " 无法判断"),
+    el("div", {}, "共有值 ", el("kbd", {}, "A"), " 是 ", el("kbd", {}, "S"), " 部分是 ", el("kbd", {}, "D"), " 否"),
+    el("div", {}, "解释 ", el("kbd", {}, "5"), "–", el("kbd", {}, "9"), " 切换第 1–5 个解释，", el("kbd", {}, "0"), " 以上都不是"),
+    el("div", {}, "翻页 ", el("kbd", {}, "←"), " ", el("kbd", {}, "→"), "，下一个未完成 ", el("kbd", {}, "Enter")));
+}
+
+function valueChips(values, sharedKeys) {
+  return el("div", { cls: "vals" }, values.map(([v, c]) =>
+    el("span", { cls: "v" + (sharedKeys && sharedKeys.has(bag(v)) ? " shared" : ""), title: v }, v || "（空）", c > 1 ? el("small", {}, `×${c}`) : null)));
+}
+
+function optGroup(opts, cur, onPick) {
+  return el("div", { cls: "row" }, opts.map(([val, text, key]) =>
+    el("span", { cls: "opt" + (cur === val ? " on" : ""), on: { click: () => onPick(val) } }, text, key ? el("kbd", {}, key.toUpperCase()) : null)));
+}
+
+// ----- query card -----
+function cardView(q) {
+  const query = QBY[q];
+  if (!draft) draft = JSON.parse(JSON.stringify(S.cards[q] || { readings: [], ambiguity: null, enumerable: null, etype: "", intent: "", note: "", done: false }));
+  const started = (PAIRS_BY_Q[q] || []).some(p => S.labels[p.uid]);
+  const msg = el("div", { cls: "err" }, draft.msg || "");
+  delete draft.msg;   // shown once; the next re-render clears it
+  const used = new Set((PAIRS_BY_Q[q] || []).flatMap(p => S.labels[p.uid]?.readings || []));
+  const rerender = () => { $("main").replaceChildren(cardView(q)); };
+
+  // Text typed but not yet added survives re-renders (draft.pending) and is added automatically on save.
+  const newName = el("input", { type: "text", placeholder: "例如：羽毛球比赛项目", value: draft.pending || "" });
+  newName.addEventListener("input", () => { draft.pending = newName.value; });
+  const pushPending = () => {
+    const n = (draft.pending || "").trim();
+    draft.pending = "";
+    if (!n) return false;
+    const id = "r" + (Math.max(0, ...draft.readings.map(r => +r.id.slice(1))) + 1);
+    draft.readings.push({ id, name: n, addedLate: started });
+    return true;
+  };
+  const addReading = () => { if (pushPending()) rerender(); };
+  newName.addEventListener("keydown", e => { if (e.key === "Enter") addReading(); });
+
+  const cardError = () => {
+    if (!draft.etype) return "请选择实体类型。";
+    if (!draft.ambiguity) return "请选择歧义程度。";
+    if (draft.ambiguity === "multi" && !draft.enumerable) return "多义时请说明解释能否列举。";
+    const mode = (draft.ambiguity === "unknown" || (draft.ambiguity === "multi" && draft.enumerable === "no")) ? "same" : "readings";
+    if (mode === "readings" && draft.ambiguity === "clear" && draft.readings.length !== 1) return `明确时解释清单应恰好 1 条，现在有 ${draft.readings.length} 条。`;
+    if (mode === "readings" && draft.ambiguity === "multi" && draft.readings.length < 2) return `多义且能列举时，解释清单至少 2 条，现在有 ${draft.readings.length} 条。`;
+    return "";
+  };
+  const saveCard = () => {
+    const added = pushPending();
+    const err = cardError();
+    if (err) {
+      draft.msg = (added ? "输入框里的文字已自动加进解释清单。" : "") + err;
+      return rerender();
+    }
+    delete draft.msg;
+    delete draft.pending;
+    if (S.cards[q]?.done && started) draft.editedAfterStart = now();
+    draft.done = true;
+    draft.ts = draft.ts || now();
+    S.cards[q] = draft;
+    draft = null;
+    save();
+    go(q, view.q === q ? view.i : 0);
+  };
+
+  return el("div", { style: "max-width:900px" },
+    el("h2", {}, `Q${String(q).padStart(2, "0")} 查询卡`, query.practice ? el("span", { cls: "badge warn", style: "margin-left:8px" }, "练习") : null),
+    el("p", { cls: "muted" }, "只看下面这列的值，在看候选之前写。目的是把这列可能指什么先写下来，之后每对候选都对照它判断。"),
+    el("div", { cls: "box" }, el("div", { cls: "muted" }, `查询列：${query.values.reduce((a, [, c]) => a + c, 0)} 个值，${query.values.length} 个不同值`), valueChips(query.values)),
+    el("div", { cls: "q" }, el("div", { cls: "label" }, "这列是什么实体？"),
+      el("select", { on: { change: e => { draft.etype = e.target.value; } } },
+        el("option", { value: "" }, "请选择"), ETYPES.map(t => el("option", { value: t, selected: draft.etype === t }, t)))),
+    el("div", { cls: "q" }, el("div", { cls: "label" }, "歧义程度"),
+      el("div", { cls: "muted" }, "看整列值的组合，不要看单个值。例如 East、North West 单独看哪个国家都有，但和 Yorkshire and the Humber、Scotland、Wales 放在一起，就只能是英国的一级区域，算“明确”。"),
+      optGroup(AMBIG, draft.ambiguity, v => { draft.ambiguity = v; rerender(); })),
+    draft.ambiguity === "multi" ? el("div", { cls: "q" }, el("div", { cls: "label" }, "说得通的解释能列举出来吗？"), optGroup(ENUM, draft.enumerable, v => { draft.enumerable = v; rerender(); })) : null,
+    el("div", { cls: "q" }, el("div", { cls: "label" }, "解释清单"),
+      el("div", { cls: "muted" }, "“解释”是指这列的值对应现实中的哪一批对象，不是这张表的主题：写“英国的一级区域”，不要写“按地区分类”或“某种地名”。每条写清楚，例如“保龄球比赛项目”。明确时写 1 条；多义且能列举时写全；列不完或推不出时可以留空。在输入框里打完字可以按回车或点“添加”，忘了点也没关系，保存时会自动加进去。"),
+      el("ul", { cls: "readings" }, draft.readings.map(r => el("li", {},
+        `${r.id}：${r.name}`, r.addedLate ? el("span", { cls: "badge warn", style: "margin-left:6px" }, "标注中新增") : null, " ",
+        el("button", { on: { click: () => { const n = prompt("新名称", r.name); if (n && n.trim()) { r.name = n.trim(); rerender(); } } } }, "改名"), " ",
+        el("button", { disabled: used.has(r.id), title: used.has(r.id) ? "已有候选用到这条，不能删" : "", on: { click: () => { draft.readings = draft.readings.filter(x => x !== r); rerender(); } } }, "删除")))),
+      el("div", { cls: "row" }, el("div", { style: "flex:1" }, newName), el("button", { on: { click: addReading } }, "添加"))),
+    el("div", { cls: "q" }, el("div", { cls: "label" }, "默认意图（没有给定任务时，你觉得用户最可能想做什么）"),
+      el("input", { type: "text", value: draft.intent, placeholder: "例如：找能补充这些比赛项目信息的表", on: { input: e => { draft.intent = e.target.value; } } })),
+    el("div", { cls: "q" }, el("div", { cls: "label" }, "备注（可选）"),
+      el("textarea", { on: { input: e => { draft.note = e.target.value; } } }, draft.note || "")),
+    msg,
+    el("div", { cls: "row" },
+      el("button", { cls: "primary", on: { click: saveCard } }, S.cards[q]?.done ? "保存修改" : "保存，开始看候选"),
+      S.cards[q]?.done ? el("button", { on: { click: () => { draft = null; render(); } } }, "取消") : null));
+}
+
+// ----- one pair -----
+function pairView(q, i) {
+  const ps = pairsOf(q);
+  if (!ps.length) return el("p", {}, "这个查询在当前筛选下没有候选。");
+  i = Math.min(i, ps.length - 1);
+  const p = ps[i], query = QBY[q], card = S.cards[q], mode = modeOf(q);
+  const cand = D.targets[String(p.t)];
+  const l = S.labels[p.uid] || {};
+  const qKeys = new Set(query.values.map(([v]) => bag(v)));
+  const cKeys = new Set(cand.map(([v]) => bag(v)));
+  const shared = cand.filter(([v]) => qKeys.has(bag(v)));
+  const conly = cand.filter(([v]) => !qKeys.has(bag(v)));
+  const qonly = query.values.filter(([v]) => !cKeys.has(bag(v)));
+  const qCount = {};
+  query.values.forEach(([v, c]) => { const k = bag(v); qCount[k] = (qCount[k] || 0) + c; });
+
+  const set = (field, val) => {
+    const cur = S.labels[p.uid] || {};
+    cur[field] = cur[field] === val ? undefined : val;
+    cur.ts = now();
+    S.labels[p.uid] = cur;
+    save();
+    render();
+  };
+  const toggleReading = id => {
+    const cur = S.labels[p.uid] || {};
+    const rs = new Set(cur.readings || []);
+    rs.has(id) ? rs.delete(id) : rs.add(id);
+    cur.readings = readingIds(q).filter(x => rs.has(x));
+    cur.ts = now();
+    S.labels[p.uid] = cur;
+    save();
+    render();
+  };
+  const addLate = () => {
+    const n = prompt("只有当你发现查询本身也可能是这个意思时才新增。\n候选是查询不可能是的东西时，请选“以上都不是”。\n\n新解释的名称（会加进查询卡，并标记为“标注中新增”）：");
+    if (!n || !n.trim()) return;
+    const id = "r" + (Math.max(0, ...card.readings.map(r => +r.id.slice(1))) + 1);
+    card.readings.push({ id, name: n.trim(), addedLate: true });
+    toggleReading(id);
+  };
+
+  const total = cand.reduce((a, [, c]) => a + c, 0);
+  const listBox = (title, items, render) => el("div", { cls: "box" }, el("h4", {}, `${title}（${items.length}）`),
+    el("div", { cls: "vals" }, items.length ? items.map(render) : el("span", { cls: "muted" }, "无")));
+
+  return el("div", {},
+    el("div", { cls: "row" },
+      el("h2", { style: "margin:0" }, `Q${String(q).padStart(2, "0")}`),
+      query.practice ? el("span", { cls: "badge warn" }, "练习") : null,
+      el("span", { cls: "muted" }, `第 ${i + 1} / ${ps.length} 对`),
+      complete(p) ? el("span", { cls: "badge ok" }, "已完成") : el("span", { cls: "badge" }, "未完成"),
+      p.k ? el("span", { cls: "badge" }, "一致率子集") : null,
+      el("span", { style: "flex:1" }),
+      el("button", { disabled: i === 0, on: { click: () => step(-1) } }, "← 上一对"),
+      el("button", { disabled: i === ps.length - 1, on: { click: () => step(1) } }, "下一对 →"),
+      el("button", { on: { click: nextIncomplete } }, "下一个未完成 ⏎")),
+    el("div", { cls: "box" },
+      el("div", { cls: "row" },
+        el("b", {}, "查询卡："),
+        el("span", {}, card.etype + "；" + (AMBIG.find(a => a[0] === card.ambiguity) || [])[1]),
+        card.readings.length ? el("span", { cls: "muted" }, "解释：" + card.readings.map(r => r.name).join(" / ")) : null,
+        card.intent ? el("span", { cls: "muted" }, "默认意图：" + card.intent) : null,
+        el("button", { on: { click: () => { draft = null; $("main").replaceChildren(cardView(q)); } } }, "修改查询卡")),
+      el("div", { cls: "muted", style: "margin-top:6px" }, `查询列的全部不同值（${query.values.length}）：`),
+      valueChips(query.values, cKeys)),
+    el("div", { cls: "row" },
+      el("span", { cls: "muted" }, `候选列：${total} 个值，${cand.length} 个不同值。黄色 = 两边都有（同一组词，不分词序）。三栏只是机械拆分，重合多少不是判断依据：先看完整候选列指的是哪一批对象，写法不同的同一对象也算对得上。`),
+      el("label", {}, el("input", { type: "checkbox", checked: showFull, on: { change: e => { showFull = e.target.checked; localStorage.setItem(LS + "showFull", showFull ? "1" : "0"); render(); } } }), " 显示完整候选列")),
+    el("div", { cls: "cols", style: showFull ? "grid-template-columns: repeat(4, minmax(0, 1fr))" : null },
+      listBox("共有值", shared, ([v, c]) => el("span", { cls: "v shared", title: v }, v || "（空）", el("small", {}, `查询×${qCount[bag(v)]} 候选×${c}`))),
+      listBox("仅候选有", conly, ([v, c]) => el("span", { cls: "v", title: v }, v || "（空）", c > 1 ? el("small", {}, `×${c}`) : null)),
+      listBox("仅查询有", qonly, ([v, c]) => el("span", { cls: "v", title: v }, v || "（空）", c > 1 ? el("small", {}, `×${c}`) : null)),
+      showFull ? listBox("完整候选列", cand, ([v, c]) => el("span", { cls: "v" + (qKeys.has(bag(v)) ? " shared" : ""), title: v }, v || "（空）", c > 1 ? el("small", {}, `×${c}`) : null)) : null),
+    el("div", { cls: "box" },
+      el("div", { cls: "q" }, el("div", { cls: "label" }, "1. 候选列是什么？"),
+        el("div", { cls: "muted" }, "明确：能确定它指哪一批对象。多选一：能缩小到几种，分不清是哪种。大杂烩：一列里混着不同种类的东西（如名字里混着年份、Total、表头），或者只有一部分是查询那批对象。推不出：值太少或太通用。然后选候选对应查询卡里的哪个解释；候选是查询不可能是的东西，选“以上都不是”。“+ 查询也可能是…”只在发现查询本身还有漏写的意思时用。"),
+        optGroup(STATES, l.state, v => set("state", v)),
+        mode === "readings" ? el("div", { cls: "row", style: "margin-top:6px" },
+          el("span", { cls: "muted" }, l.state === "clear" ? "选 1 个解释：" : l.state === "oneof" ? "选所有可能的解释（至少 2 个）：" : "解释（可选）："),
+          card.readings.map((r, k) => el("span", { cls: "chip" + ((l.readings || []).includes(r.id) ? " on" : ""), on: { click: () => toggleReading(r.id) } },
+            r.name, k < 5 ? el("kbd", {}, String(k + 5)) : null)),
+          el("span", { cls: "chip" + ((l.readings || []).includes(OTHER) ? " on" : ""), title: "候选指的东西不在查询的任何一种解释里", on: { click: () => toggleReading(OTHER) } },
+            "以上都不是", el("kbd", {}, "0")),
+          el("button", { on: { click: addLate } }, "+ 查询也可能是…")) : null),
+      mode === "same" ? el("div", { cls: "q" }, el("div", { cls: "label" }, "1b. 共有值指的是同一批对象，还是只是名字撞上？"),
+        optGroup(SAME, l.same, v => set("same", v))) : null,
+      el("div", { cls: "q" }, el("div", { cls: "label" }, "2. 和查询是同一类、同一粒度的东西吗？"),
+        el("div", { cls: "muted" }, "同类同粒度：如英国大区对英国大区。同类不同粒度：如大区对城市、国家对州。不同类：如物体颜色对比赛成绩的颜色图例。无法判断：看不出候选是哪一类。"),
+        optGroup(TG, l.tg, v => set("tg", v))),
+      el("div", { cls: "q" }, el("div", { cls: "label" }, "3. 共有的值是不是真实存在的对象？"),
+        el("div", { cls: "muted" }, "只看黄色的共有值。是：都是真实对象（如 London、Scotland）。部分是：混着占位值、表头或合计。否：全是 —、?、Blank、Indeterminate、Total、Club 这类，此时这对一定是 0 分。"),
+        optGroup(SV, l.sv, v => set("sv", v))),
+      el("div", { cls: "q" }, el("div", { cls: "label" }, "备注（可选）"),
+        el("input", { type: "text", value: l.note || "", on: { change: e => { const cur = S.labels[p.uid] || {}; cur.note = e.target.value; cur.ts = now(); S.labels[p.uid] = cur; save(); } } }))));
+}
+
+// ---------- keyboard ----------
+document.addEventListener("keydown", e => {
+  if (!S || view.q === null || draft || !S.cards[view.q]?.done) return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const ps = pairsOf(view.q);
+  const p = ps[Math.min(view.i, ps.length - 1)];
+  if (!p) return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  const pick = (field, opts) => {
+    const hit = opts.find(o => o[2] === k);
+    if (!hit) return false;
+    const cur = S.labels[p.uid] || {};
+    cur[field] = cur[field] === hit[0] ? undefined : hit[0];
+    cur.ts = now();
+    S.labels[p.uid] = cur;
+    save();
+    render();
+    return true;
+  };
+  if (k === "ArrowLeft") return step(-1);
+  if (k === "ArrowRight") return step(1);
+  if (k === "Enter") return nextIncomplete();
+  if (modeOf(view.q) === "readings" && k.length === 1 && "056789".includes(k)) {
+    const id = k === "0" ? OTHER : S.cards[view.q].readings[+k - 5]?.id;
+    if (id) {
+      const cur = S.labels[p.uid] || {};
+      const rs = new Set(cur.readings || []);
+      rs.has(id) ? rs.delete(id) : rs.add(id);
+      cur.readings = readingIds(view.q).filter(x => rs.has(x));
+      cur.ts = now();
+      S.labels[p.uid] = cur;
+      save();
+      render();
+    }
+    return;
+  }
+  if (pick("state", STATES)) return;
+  if (modeOf(view.q) === "same" && pick("same", SAME)) return;
+  if (pick("tg", TG)) return;
+  pick("sv", SV);
+});
+
+// ---------- export / import ----------
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const stamp = () => new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
+const csvCell = v => { v = v === undefined || v === null ? "" : String(v); return /[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+const csv = rows => "﻿" + rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+
+$("btnJson").onclick = () => { if (S) download(`labels_${S.annotator}_${stamp()}.json`, JSON.stringify(S, null, 1), "application/json"); };
+$("btnCsv").onclick = () => {
+  if (!S) return;
+  const pairRows = [["annotator", "uid", "query", "target", "practice", "kappa", "mode", "complete", "state", "reading_ids", "reading_names", "same_objects", "type_granularity", "shared_real", "note", "ts"]];
+  D.pairs.forEach(p => {
+    const l = S.labels[p.uid];
+    if (!l) return;
+    pairRows.push([S.annotator, p.uid, p.q, p.t, QBY[p.q].practice ? 1 : 0, p.k, modeOf(p.q) || "", complete(p) ? 1 : 0, l.state, (l.readings || []).join("|"),
+      (l.readings || []).map(id => readingName(p.q, id)).join(" | "), l.same, l.tg, l.sv, l.note, l.ts]);
+  });
+  const cardRows = [["annotator", "query", "practice", "entity_type", "ambiguity", "enumerable", "mode", "readings", "intent", "note", "ts", "edited_after_start"]];
+  D.queries.forEach(q => {
+    const c = S.cards[q.id];
+    if (!c) return;
+    cardRows.push([S.annotator, q.id, q.practice ? 1 : 0, c.etype, c.ambiguity, c.enumerable, modeOf(q.id) || "",
+      c.readings.map(r => `${r.id}=${r.name}${r.addedLate ? "(late)" : ""}`).join(" | "), c.intent, c.note, c.ts, c.editedAfterStart]);
+  });
+  download(`labels_${S.annotator}_${stamp()}_pairs.csv`, csv(pairRows), "text/csv");
+  setTimeout(() => download(`labels_${S.annotator}_${stamp()}_cards.csv`, csv(cardRows), "text/csv"), 300);
+};
+$("btnImport").onclick = () => $("fileImport").click();
+$("fileImport").onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  f.text().then(t => {
+    const obj = JSON.parse(t);
+    if (!obj.annotator || !obj.labels || !obj.cards) return alert("不是本工具导出的 JSON。");
+    if (localStorage.getItem(LS + obj.annotator) && !confirm(`浏览器里已有 ${obj.annotator} 的记录，用文件覆盖吗？`)) return;
+    S = obj;
+    save();
+    view = S.cur || { q: null, i: 0 };
+    render();
+  }).catch(() => alert("读取失败：文件不是有效的 JSON。"));
+  e.target.value = "";
+};
+$("btnWho").onclick = () => { const n = prompt("标注者名字", S ? S.annotator : ""); if (n && n.trim()) { loadAnnotator(n.trim()); render(); } };
+$("btnHelp").onclick = () => go(null, 0);
+$("kappaOnly").onchange = e => { kappaOnly = e.target.checked; localStorage.setItem(LS + "kappaOnly", kappaOnly ? "1" : ""); view.i = 0; render(); };
+
+// ---------- start ----------
+kappaOnly = localStorage.getItem(LS + "kappaOnly") === "1";   // the filter survives closing the page
+$("kappaOnly").checked = kappaOnly;
+const last = localStorage.getItem(LS + "last");
+if (last) loadAnnotator(last);
+render();
+</script>
+</body>
+</html>

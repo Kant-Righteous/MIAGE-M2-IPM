@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>大模型标注助手（对话版）</title>
+<style>
+  :root { --ink:#1f2328; --muted:#656d76; --line:#d0d7de; --bg:#f6f8fa; --accent:#0969da; --ok:#1a7f37; --err:#cf222e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; color:var(--ink); }
+  header { padding:10px 16px; border-bottom:1px solid var(--line); background:var(--bg); display:flex; gap:12px; align-items:center; flex-wrap:wrap; position:sticky; top:0; z-index:2; }
+  header h1 { font-size:15px; margin:0; }
+  main { padding:12px 18px 60px; max-width:1100px; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:6px; padding:3px 10px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  input[type=text] { font:inherit; border:1px solid var(--line); border-radius:6px; padding:3px 8px; }
+  textarea { width:100%; font:12px/1.4 Consolas, "Courier New", monospace; border:1px solid var(--line); border-radius:6px; padding:6px; }
+  .step { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:12px 0; }
+  .step h2 { font-size:15px; margin:0 0 6px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .muted { color:var(--muted); }
+  .ok { color:var(--ok); }
+  .err { color:var(--err); white-space:pre-wrap; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border-bottom:1px solid var(--line); padding:6px; vertical-align:top; text-align:left; }
+  tr.first td { border-top:2px solid var(--line); }
+  details summary { cursor:pointer; color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>大模型标注助手（对话版）</h1>
+  <span>模型名：<input type="text" id="model" placeholder="例如 claude-opus-5.5"> <button id="btnModel">切换 / 开始</button></span>
+  <span id="status" class="muted"></span>
+  <span style="flex:1"></span>
+  <button id="btnExport">导出 JSON</button>
+</header>
+<main id="main"></main>
+<script src="pairs.js"></script>
+<script>
+"use strict";
+// A batch holds at most this many candidates and about this many characters of candidate text,
+// so the model never has to label a very long list in one answer. Fixed before labelling starts.
+const BATCH_MAX_PAIRS = 25, BATCH_MAX_CHARS = 40000;
+
+const D = window.LABEL_DATA;
+const TEST = D.queries.filter(q => !q.practice);
+const PAIRS_BY_Q = {};
+D.pairs.forEach(p => (PAIRS_BY_Q[p.q] = PAIRS_BY_Q[p.q] || []).push(p));
+const LS = "llmlabel_v1::";
+const ETYPES = ["人名", "地名 / 行政区", "机构 / 俱乐部 / 公司", "运动队", "赛事项目", "物种 / 生物", "作品 / 奖项", "职位 / 角色", "类别 / 标签", "编码 / 符号", "其他"];
+const V = {
+  ambiguity: ["clear", "multi", "unknown"], enumerable: ["yes", "no"],
+  state: ["clear", "oneof", "mixed", "unknown"], same: ["yes", "no", "unsure"],
+  tg: ["same", "gran", "diff", "unsure"], sv: ["yes", "part", "no"],
+};
+let S = null;
+
+const $ = id => document.getElementById(id);
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+    else if (k === "cls") e.className = v;
+    else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;
+}
+const bag = s => s.replace(/\n/g, " ").split(/\s+/).filter(Boolean).sort().join(" ");
+const now = () => new Date().toISOString();
+const qname = q => "Q" + String(q).padStart(2, "0");
+const cellCount = values => values.reduce((a, [, c]) => a + c, 0);
+const valuesLine = values => JSON.stringify(values.map(([v, c]) => [v, c]));
+const save = () => { S.updated = now(); localStorage.setItem(LS + S.model, JSON.stringify(S)); localStorage.setItem(LS + "last", S.model); };
+function load(model) {
+  const raw = localStorage.getItem(LS + model);
+  S = raw ? JSON.parse(raw) : { model, created: now(), cards: null, raw: {}, draft: {}, results: {} };
+  S.draft = S.draft || {};
+  localStorage.setItem(LS + "last", model);
+}
+const modeOf = c => (c.ambiguity === "unknown" || (c.ambiguity === "multi" && c.enumerable === "no")) ? "same" : "readings";
+
+// ---------- candidate blocks and batches ----------
+const QCOUNT = {};   // query id -> Map(bag key -> number of query cells with that key)
+TEST.forEach(q => {
+  const m = new Map();
+  q.values.forEach(([v, c]) => { const k = bag(v); m.set(k, (m.get(k) || 0) + c); });
+  QCOUNT[q.id] = m;
+});
+function candBlock(q, p, i) {
+  const qc = QCOUNT[q];
+  const cand = D.targets[String(p.t)];
+  const shared = cand.filter(([v]) => qc.has(bag(v)));
+  return `### 候选 ${i}  uid=${p.uid}
+共 ${cellCount(cand)} 个格子，${cand.length} 个不同值
+完整候选列（${cand.length}，原顺序，每项为 [值, 次数]）：${valuesLine(cand)}
+其中共有值（${shared.length}，每项为 [值, 查询中次数, 候选中次数]）：${JSON.stringify(shared.map(([v, c]) => [v, qc.get(bag(v)), c]))}`;
+}
+const BATCHES = {};  // query id -> [[pair, ...], ...] in pairs.js order (already shuffled)
+TEST.forEach(q => {
+  const ps = PAIRS_BY_Q[q.id];
+  const chars = ps.reduce((a, p, i) => a + candBlock(q.id, p, i + 1).length, 0);
+  const k = Math.max(Math.ceil(ps.length / BATCH_MAX_PAIRS), Math.ceil(chars / BATCH_MAX_CHARS));
+  const size = Math.ceil(ps.length / k);
+  BATCHES[q.id] = [];
+  for (let s = 0; s < ps.length; s += size) BATCHES[q.id].push(ps.slice(s, s + size));
+});
+const ALL_BATCHES = TEST.flatMap(q => BATCHES[q.id].map((ps, i) => ({ q: q.id, b: i + 1, n: BATCHES[q.id].length, ps, key: `${q.id}.${i + 1}` })));
+
+// ---------- prompt text ----------
+const RULES_COMMON = `## 任务
+你在给"数据湖表连接发现"做标注。每一列只给出单元格的值，没有表名，也没有列名。
+
+## 判断标准
+两列能连，当且仅当它们指向现实世界中同一类实体，并且合并后在任务意图下有业务意义。
+先判断这一列在讲什么，再看具体的值。主题不必相同，能接上就行：奖牌表的"国家"列和人口表的"国家"列可以连。
+你不需要直接回答"能不能连"，只需记录下面要求的事实，分数会按固定规则自动推出。
+
+## 关键概念：解释
+"解释"指这一列的值对应现实中的哪一批对象，不是这张表的主题。
+- 要看整列值的组合，不要只看单个值。例如 East、North West 单独看，可以是任何国家的区域；但和 Yorkshire and the Humber、Scotland、Wales 放在一起，就只可能是英国的一级区域，所以是"明确"。
+- 同一批对象可以出现在主题不同的表里，比如人口表和选举表，这仍然算同一种解释。`;
+
+const RULES_CARD = `## 可以上网
+可以上网搜索这一列的原表。能确定的就写确定；查下来仍有几种可能的，就照实写几种。
+- 找到的网页要包含这一列的大部分值，尤其是少见的值，才算找到了原表。只对上几个常见值的网页不算，那只是撞名。
+  例如 Men's singles、Women's singles、Mixed doubles 这一组值，羽毛球、网球、乒乓球的表里都有，查不出唯一的原表，仍然是多义。
+- 查到原表以后，解释仍然写到"哪一批对象"这一级，不要缩小到原表本身。例如查到原表是某届奥运会的羽毛球，解释写"羽毛球比赛项目"，不写"某届奥运会羽毛球"。
+
+## 查询卡字段
+- etype：这一列是什么实体，只能从下面选一个：${ETYPES.join("、")}
+- ambiguity：
+  - "clear"：只有一种说得通的解释；
+  - "multi"：有几种说得通的解释；
+  - "unknown"：值太少或太通用，推不出。
+- enumerable：只在 ambiguity 为 "multi" 时填，其他情况填 null。
+  - "yes"：能把几种解释列出来；
+  - "no"：列不完，同名的对象太多，例如球队昵称，几十个联盟都在用。
+- readings：解释清单，形如 [{"id":"r1","name":"……"}]。每条写清楚指的是哪一批对象，例如"保龄球比赛项目""英国的一级区域"。
+  - clear：恰好 1 条；
+  - multi 且能列举：写出所有说得通的，至少 2 条；
+  - 列不完或推不出：填 []。
+- intent：一句话。没有给定任务时，用户最可能想拿这一列去连什么、做什么。
+- why：必填，一句话：凭什么这样判断。查到原表时写对上了几个值，例如"原表含 11 个值中的 10 个"。
+- src：查过网就写依据的网址，多个用空格隔开；没查填 ""。
+- note：可选，简短说明。如果你认出了这一列来自维基百科的哪张原表，写上"认出原表：……"。`;
+
+const RULES_PAIR = `## 这一步可以上网
+可以上网搜索，用来弄清候选列是什么，例如查这些队名属于哪个联盟、这些项目属于哪项运动。
+- 和查询卡一样：找到的网页要包含候选列的大部分值，才算找到了它的原表。
+- 查询卡已经定了，不要用搜索结果改它：查询是什么，只按查询卡来定。
+- 查过的候选，在 src 里写你依据的网址；没查就填 ""。
+
+## 每个候选要记录的字段
+- uid：照抄候选的 uid。
+- state：候选列是什么。
+  - "clear"：从候选的值能确定它指哪一批对象；
+  - "oneof"：能缩小到几种，但分不清是哪一种；
+  - "mixed"：大杂烩，一列里混着不同种类的东西，例如俱乐部名里混着年份、Total、表头；或者只有一部分是查询那批对象，例如查询是英国的一级区域，候选是全欧洲的欧洲议会选区；
+  - "unknown"：值太少或太通用，推不出。
+- readings（只在"解释"模式下填）：从查询卡的 id 里选；如果候选指的东西是查询不可能是的，选 "other"。
+  - clear：恰好 1 个（可以是 "other"）；
+  - oneof：至少 2 个；
+  - mixed：可选，填对得上的那部分；
+  - unknown：填 []。
+  - 注意：候选的独有值能确定"候选是什么"，但不能反过来确定"查询是什么"。
+- same（只在"同一批对象"模式下填，其余模式填 null）：共有值指的是同一批对象，还是只是名字撞上？
+  - "yes"：共有值和候选的独有值都显示，两边说的是同一批对象；
+  - "no"：只是名字碰巧一样，例如只共有 Eagles、Tigers 这种到处都有的昵称，其余完全不同；
+  - "unsure"：两种都说得通。
+- tg：和查询是不是同一类、同一粒度的东西。
+  - "same"：同类同粒度；
+  - "gran"：同类但粒度不同，例如大区对城市、国家对州、单项运动的项目对综合运动会的全部项目；
+  - "diff"：不同类，例如物体颜色对比赛成绩的颜色图例；
+  - "unsure"：无法判断。
+- sv：共有的值是不是真实存在的对象。
+  - "yes"：是；
+  - "part"：共有值里混着占位值、表头或合计；
+  - "no"：共有的全是占位值、表头或合计，例如 —、?、Blank、Indeterminate、Total、Club、Career totals。sv 为 "no" 时，readings 可以填 []。
+- why：必填，一句话，不超过 50 字：候选列是什么，你为什么这样填。例如"保龄球项目：独有值有 Men's trios、Men's All-Events"。之后有人会逐条核对，这句话是写给他看的。
+- src：查过网就写依据的网址，多个用空格隔开；没查填 ""。
+- note：可选，简短。认出原表时写"认出原表：……"。
+
+## 关于"共有值"
+共有值是机械计算的：按"同一组词、区分大小写、不管词序"匹配。它只是辅助，重合多少不是判断依据。
+- 先看完整候选列指的是哪一批对象，再对照查询。
+- 大小写或写法不同的同一对象（例如 Men's Doubles 和 Men's doubles）不会算进共有值，但它们在完整候选列里，也算对得上。
+- 重合很多也可能只是撞名，重合很少也可能是真匹配。`;
+
+function promptCards() {
+  const blocks = TEST.map(q => `### ${qname(q.id)}（${cellCount(q.values)} 个格子，${q.values.length} 个不同值；每项为 [值, 出现次数]）\n${valuesLine(q.values)}`);
+  return `${RULES_COMMON}
+
+${RULES_CARD}
+
+## 你要做的
+下面是 ${TEST.length} 个查询列。请为每一个写一张查询卡，各自独立判断。
+
+${blocks.join("\n\n")}
+
+## 输出格式
+只输出一个 JSON 代码块，不要输出任何其他文字。格式如下：
+\`\`\`json
+{"cards": {"${TEST[0].id}": {"etype": "…", "ambiguity": "clear", "enumerable": null, "readings": [{"id": "r1", "name": "…"}], "intent": "…", "why": "…", "src": "", "note": ""}, "…": {}}}
+\`\`\`
+cards 的键是查询编号的数字（${TEST.map(q => q.id).join(", ")}），${TEST.length} 个都要有。`;
+}
+
+function promptPairs(B) {
+  const query = TEST.find(x => x.id === B.q);
+  const card = S.cards[B.q];
+  const mode = modeOf(card);
+  const cardShow = { etype: card.etype, ambiguity: card.ambiguity, enumerable: card.enumerable, readings: card.readings.map(r => ({ id: r.id, name: r.name })), intent: card.intent, why: card.why, src: card.src };
+  const modeText = mode === "readings"
+    ? `本查询使用"解释"模式：每个候选都要填 readings（从 ${card.readings.map(r => r.id).concat("other").join(" / ")} 中选），same 一律填 null。
+如果你看了候选后发现，查询本身也可能是查询卡里漏掉的某个意思，就在 new_readings 里新增，id 用 n1、n2……，并在对应候选的 readings 里引用它。这种情况应当很少。`
+    : `本查询使用"同一批对象"模式：每个候选都要填 same，readings 一律填 []，new_readings 填 []。`;
+  const total = PAIRS_BY_Q[B.q].length;
+  const part = B.n > 1 ? `候选共 ${total} 个，分 ${B.n} 批给你，这是第 ${B.b} 批，只标这一批的 ${B.ps.length} 个。` : `候选共 ${total} 个。`;
+  return `${RULES_COMMON}
+
+${RULES_PAIR}
+
+## 本查询：${qname(B.q)}
+查询列（${cellCount(query.values)} 个格子，${query.values.length} 个不同值；每项为 [值, 出现次数]）：
+${valuesLine(query.values)}
+
+你之前只看查询列时写下的查询卡：
+${JSON.stringify(cardShow, null, 1)}
+
+${modeText}
+
+## 候选（${part}顺序已打乱，不代表排名）
+${B.ps.map((p, i) => candBlock(B.q, p, i + 1)).join("\n\n")}
+
+## 输出格式
+只输出一个 JSON 代码块，不要输出任何其他文字。pairs 里每个候选一条，${B.ps.length} 条都要有：
+\`\`\`json
+{"query": ${B.q}, "new_readings": [], "pairs": [{"uid": "${B.ps[0].uid}", "state": "clear", "readings": ${mode === "readings" ? '["r1"]' : "[]"}, "same": ${mode === "readings" ? "null" : '"yes"'}, "tg": "same", "sv": "yes", "why": "…", "src": "", "note": ""}]}
+\`\`\``;
+}
+
+// ---------- parsing & validation ----------
+function parseJSON(text) {
+  const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  const body = fence ? fence[1] : text;
+  const a = body.indexOf("{"), b = body.lastIndexOf("}");
+  if (a < 0 || b < a) throw new Error("没有找到 JSON 对象。");
+  return JSON.parse(body.slice(a, b + 1));
+}
+function normCards(cards) {
+  const out = {};
+  TEST.forEach(q => {
+    const c = cards[q.id] || cards[String(q.id)];
+    out[q.id] = { etype: c.etype, ambiguity: c.ambiguity, enumerable: c.ambiguity === "multi" ? c.enumerable : null,
+      readings: c.readings.map(r => ({ id: r.id, name: String(r.name).trim() })), intent: c.intent || "", why: String(c.why).trim(), src: c.src || "", note: c.note || "" };
+  });
+  return out;
+}
+function checkCards(obj) {
+  const errs = [];
+  const cards = obj && obj.cards;
+  if (!cards || typeof cards !== "object") return ["缺少 cards。"];
+  for (const q of TEST.map(x => x.id)) {
+    const c = cards[q] || cards[String(q)];
+    if (!c) { errs.push(`${qname(q)}：缺少查询卡。`); continue; }
+    if (!ETYPES.includes(c.etype)) errs.push(`${qname(q)}：etype 不在清单里（${c.etype}）。`);
+    if (!V.ambiguity.includes(c.ambiguity)) errs.push(`${qname(q)}：ambiguity 无效（${c.ambiguity}）。`);
+    if (c.ambiguity === "multi" && !V.enumerable.includes(c.enumerable)) errs.push(`${qname(q)}：multi 时 enumerable 必须是 yes 或 no。`);
+    if (typeof c.why !== "string" || !c.why.trim()) errs.push(`${qname(q)}：why 必须是一句依据，不能为空。`);
+    if (c.src != null && typeof c.src !== "string") errs.push(`${qname(q)}：src 必须是字符串（网址，或 ""）。`);
+    const rs = Array.isArray(c.readings) ? c.readings : null;
+    if (!rs) { errs.push(`${qname(q)}：readings 必须是数组。`); continue; }
+    if (rs.some(r => !r || !/^r\d+$/.test(r.id) || !r.name)) errs.push(`${qname(q)}：readings 每条要有 id（r1、r2……）和 name。`);
+    if (new Set(rs.map(r => r && r.id)).size !== rs.length) errs.push(`${qname(q)}：readings 的 id 重复。`);
+    const mode = modeOf(c);
+    if (mode === "readings" && c.ambiguity === "clear" && rs.length !== 1) errs.push(`${qname(q)}：clear 时 readings 应恰好 1 条。`);
+    if (mode === "readings" && c.ambiguity === "multi" && rs.length < 2) errs.push(`${qname(q)}：multi 且能列举时 readings 至少 2 条。`);
+  }
+  return errs;
+}
+function checkPairs(B, obj) {
+  const errs = [];
+  const card = S.cards[B.q];
+  const mode = modeOf(card);
+  if (!obj || Number(obj.query) !== B.q) errs.push(`query 应为 ${B.q}。`);
+  const nr = Array.isArray(obj?.new_readings) ? obj.new_readings : [];
+  if (obj && obj.new_readings !== undefined && !Array.isArray(obj.new_readings)) errs.push(`new_readings 必须是数组。`);
+  if (mode === "same" && nr.length) errs.push(`"同一批对象"模式下 new_readings 应为空。`);
+  const ids = new Set(card.readings.map(r => r.id).concat("other"));
+  for (const r of nr) {
+    if (!r || !/^n\d+$/.test(r.id) || !r.name) errs.push(`new_readings 每条要有 id（n1、n2……）和 name。`);
+    else if (ids.has(r.id)) errs.push(`new_readings 的 id ${r.id} 重复。`);
+    else ids.add(r.id);
+  }
+  const expected = new Set(B.ps.map(p => p.uid));
+  const seen = new Set();
+  if (!Array.isArray(obj?.pairs)) return errs.concat(["缺少 pairs 数组。"]);
+  for (const l of obj.pairs) {
+    const u = l && l.uid;
+    if (!expected.has(u)) { errs.push(`不属于这一批的 uid：${u}`); continue; }
+    if (seen.has(u)) { errs.push(`uid 重复：${u}`); continue; }
+    seen.add(u);
+    const bad = f => errs.push(`${u}：${f} 无效（${JSON.stringify(l[f])}）。`);
+    if (!V.state.includes(l.state)) bad("state");
+    if (!V.tg.includes(l.tg)) bad("tg");
+    if (!V.sv.includes(l.sv)) bad("sv");
+    if (typeof l.why !== "string" || !l.why.trim()) errs.push(`${u}：why 必须是一句理由，不能为空。`);
+    if (l.src != null && typeof l.src !== "string") errs.push(`${u}：src 必须是字符串（网址，或 ""）。`);
+    const rs = Array.isArray(l.readings) ? l.readings : null;
+    if (!rs) { bad("readings"); continue; }
+    if (rs.some(r => !ids.has(r))) errs.push(`${u}：readings 里有不存在的 id（${rs.join(",")}）。`);
+    if (new Set(rs).size !== rs.length) errs.push(`${u}：readings 里有重复的 id。`);
+    if (mode === "same") {
+      if (rs.length) errs.push(`${u}："同一批对象"模式下 readings 应为 []。`);
+      if (!V.same.includes(l.same) && l.sv !== "no") bad("same");
+    } else if (l.sv !== "no") {
+      if (l.state === "clear" && rs.length !== 1) errs.push(`${u}：clear 时 readings 应恰好 1 个。`);
+      if (l.state === "oneof" && rs.length < 2) errs.push(`${u}：oneof 时 readings 至少 2 个。`);
+    }
+  }
+  const missing = [...expected].filter(u => !seen.has(u));
+  if (missing.length) errs.push(`缺少 ${missing.length} 个候选：${missing.slice(0, 8).join(", ")}${missing.length > 8 ? " …" : ""}`);
+  return errs;
+}
+
+// ---------- clipboard ----------
+function copyText(text, btn) {
+  const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+  const done = () => { btn.textContent = "已复制 ✓"; setTimeout(() => (btn.textContent = label), 1500); };
+  const fallback = () => {
+    const ta = el("textarea", { style: "position:fixed;left:-9999px" });
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    done();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+}
+const FIX_PREFIX = "你的回复没有通过格式检查，问题如下。请改正后重新输出完整的 JSON（所有条目都要有，不要只输出改动的部分）：\n";
+function showErrors(box, errs) {
+  box.replaceChildren(
+    el("div", { cls: "err" }, errs.slice(0, 20).join("\n") + (errs.length > 20 ? `\n……共 ${errs.length} 条` : "")),
+    el("button", { on: { click: e => copyText(FIX_PREFIX + errs.join("\n"), e.target) } }, "复制错误信息，发给大模型"));
+}
+
+// ---------- views ----------
+function pasteBox(key, rows) {
+  const ta = el("textarea", { rows, placeholder: "把大模型的回复整段贴在这里" });
+  ta.value = S.draft[key] ?? S.raw[key] ?? "";
+  ta.addEventListener("input", () => { S.draft[key] = ta.value; save(); });
+  return ta;
+}
+function render() {
+  const main = $("main");
+  main.replaceChildren();
+  if (!S) {
+    main.append(el("p", {}, "先在上面填模型名（例如 claude-opus-5.5），点“切换 / 开始”。每个模型的结果分开保存，可以让几个模型各跑一遍做对比。"));
+    $("status").textContent = "";
+    return;
+  }
+  const doneB = ALL_BATCHES.filter(B => S.results[B.key]).length;
+  $("status").textContent = `当前模型：${S.model}｜查询卡：${S.cards ? "已完成" : "未完成"}｜候选：${doneB} / ${ALL_BATCHES.length} 批`;
+  main.append(el("div", { cls: "step muted" },
+    el("b", {}, "怎么用："),
+    el("ol", {},
+      el("li", {}, "两步都在对话界面里打开联网搜索。"),
+      el("li", {}, "第一步：复制查询卡提示词，在大模型里新开一个对话粘贴，把它回复的 JSON 整段贴回下面，点“检查并保存”。"),
+      el("li", {}, `第二步：一共 ${ALL_BATCHES.length} 批候选，每批各开一个新对话：复制提示词、粘贴、把回复贴回来检查。提示词里已经带上了它第一步写的查询卡。`),
+      el("li", {}, "检查不通过时，点“复制错误信息”发给同一个对话，让它改正，再把新回复贴回来。"),
+      el("li", {}, "全部完成后点“导出 JSON”。每家模型的联网设置要一样。"))));
+
+  // step 1
+  const ta1 = pasteBox("cards", 6);
+  const msg1 = el("div", {});
+  const p1 = promptCards();
+  main.append(el("div", { cls: "step" },
+    el("h2", {}, `第一步：查询卡（${TEST.length} 个查询，一个对话）`, S.cards ? el("span", { cls: "ok" }, "  ✓ 已保存") : null),
+    el("div", { cls: "row" },
+      el("button", { cls: "primary", on: { click: e => copyText(p1, e.target) } }, "复制提示词"),
+      el("span", { cls: "muted" }, `约 ${p1.length.toLocaleString()} 字符`),
+      el("details", {}, el("summary", {}, "预览"), el("textarea", { rows: 12, readonly: true }, p1))),
+    el("div", { style: "margin-top:8px" }, ta1),
+    el("div", { cls: "row" }, el("button", { on: { click: () => {
+      let obj;
+      try { obj = parseJSON(ta1.value); } catch (e) { showErrors(msg1, ["JSON 解析失败：" + e.message]); return; }
+      const errs = checkCards(obj);
+      if (errs.length) { showErrors(msg1, errs); return; }
+      const fresh = normCards(obj.cards);
+      const strip = cs => cs && JSON.stringify(TEST.map(q => { const { ts, ...rest } = cs[q.id]; return rest; }));
+      const changed = S.cards && strip(S.cards) !== strip(fresh);
+      if (changed && Object.keys(S.results).length && !confirm("查询卡变了，已保存的候选结果会作废。继续吗？")) return;
+      if (changed) { S.results = {}; S.raw = {}; S.draft = {}; }
+      if (!S.cards || changed) { const t = now(); TEST.forEach(q => (fresh[q.id].ts = t)); S.cards = fresh; }
+      S.raw.cards = ta1.value;
+      delete S.draft.cards;
+      save(); render();
+    } } }, "检查并保存"), msg1)));
+
+  // step 2
+  const ready = !!S.cards;
+  const rows = ALL_BATCHES.map(B => {
+    const ta = pasteBox(B.key, 3);
+    const msg = el("div", {});
+    const r = S.results[B.key];
+    return el("tr", { cls: B.b === 1 ? "first" : null },
+      el("td", { style: "width:130px" }, el("b", {}, qname(B.q)), B.n > 1 ? ` 第 ${B.b}/${B.n} 批` : "",
+        el("div", { cls: "muted" }, `${B.ps.length} 个候选`),
+        ready ? el("div", { cls: "muted" }, modeOf(S.cards[B.q]) === "same" ? "同一批对象模式" : "解释模式") : null),
+      el("td", { style: "width:150px" },
+        el("button", { cls: "primary", disabled: !ready, on: { click: e => { const t = promptPairs(B); copyText(t, e.target); e.target.title = `约 ${t.length.toLocaleString()} 字符`; } } }, "复制提示词"),
+        r ? el("div", { cls: "ok" }, "✓ 已保存") : null),
+      el("td", {}, ta, el("div", { cls: "row" }, el("button", { disabled: !ready, on: { click: () => {
+        let obj;
+        try { obj = parseJSON(ta.value); } catch (e) { showErrors(msg, ["JSON 解析失败：" + e.message]); return; }
+        const errs = checkPairs(B, obj);
+        if (errs.length) { showErrors(msg, errs); return; }
+        S.raw[B.key] = ta.value;
+        delete S.draft[B.key];
+        S.results[B.key] = { new_readings: obj.new_readings || [], pairs: obj.pairs, ts: now() };
+        save(); render();
+      } } }, "检查并保存"), msg)));
+  });
+  main.append(el("div", { cls: "step" }, el("h2", {}, `第二步：逐批标候选（每批一个新对话，共 ${ALL_BATCHES.length} 批）`),
+    el("table", {}, el("tbody", {}, rows))));
+}
+
+// ---------- export in label.html's format ----------
+// Readings a batch adds (ids n1, n2, ...) become addedLate readings of the query card with fresh r ids;
+// the same name added in several batches of one query maps to one id.
+$("btnExport").onclick = () => {
+  if (!S || !S.cards) return alert("还没有可导出的结果。");
+  const doneB = ALL_BATCHES.filter(B => S.results[B.key]).length;
+  if (doneB < ALL_BATCHES.length && !confirm(`只完成了 ${doneB} / ${ALL_BATCHES.length} 批，仍然导出吗？`)) return;
+  const cards = {}, labels = {};
+  TEST.forEach(q => {
+    const c = S.cards[q.id];
+    const readings = c.readings.map(x => ({ id: x.id, name: x.name, addedLate: false }));
+    let next = readings.reduce((m, r) => Math.max(m, Number(r.id.slice(1))), 0) + 1;
+    const byName = new Map();
+    BATCHES[q.id].forEach((ps, i) => {
+      const r = S.results[`${q.id}.${i + 1}`];
+      if (!r) return;
+      const map = {};
+      r.new_readings.forEach(nr => {
+        const name = String(nr.name).trim();
+        if (!byName.has(name)) { const id = "r" + next++; byName.set(name, id); readings.push({ id, name, addedLate: true, batch: i + 1 }); }
+        map[nr.id] = byName.get(name);
+      });
+      r.pairs.forEach(l => {
+        labels[l.uid] = { state: l.state, readings: (l.readings || []).map(x => map[x] || x), same: l.same || undefined, tg: l.tg, sv: l.sv, why: l.why, src: l.src || "", note: l.note || "", ts: r.ts, batch: i + 1 };
+      });
+    });
+    cards[q.id] = { readings, ambiguity: c.ambiguity, enumerable: c.enumerable, etype: c.etype, intent: c.intent, why: c.why, src: c.src, note: c.note, done: true, ts: c.ts };
+  });
+  const out = { annotator: "llm:" + S.model, source: "llm_label.html", dataVersion: D.version, batching: { maxPairs: BATCH_MAX_PAIRS, maxChars: BATCH_MAX_CHARS, batches: ALL_BATCHES.length },
+    search: { cards: "allowed", pairs: "allowed" }, complete: doneB === ALL_BATCHES.length, created: S.created, exported: now(), cards, labels, raw: S.raw };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
+  a.download = `labels_llm_${S.model.replace(/[^\w.-]+/g, "_")}_${now().slice(0, 16).replace(/[:T]/g, "-")}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("btnModel").onclick = () => { const m = $("model").value.trim(); if (m) { load(m); render(); } };
+$("model").addEventListener("keydown", e => { if (e.key === "Enter") $("btnModel").click(); });
+
+const last = localStorage.getItem(LS + "last");
+if (last) { load(last); $("model").value = last; }
+render();
+</script>
+</body>
+</html>

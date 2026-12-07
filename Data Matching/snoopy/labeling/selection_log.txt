@@ -1,0 +1,5 @@
+units after dropping pilots and collapsing families: 28
+family representatives: {'sega_publishers': 27, 'swedish_clubs': 18, 'swiss_cantons': 1, 'system_requirements': 6, 'ontario_ridings': 42, 'greek_letter_chapters': 40}
+stratum A (thin>=4, all taken): [3, 7, 15, 17, 27] of 5
+stratum B (random 10 of 23): [1, 4, 6, 13, 18, 38, 43, 44, 45, 46]
+practice: [39, 12, 19]
