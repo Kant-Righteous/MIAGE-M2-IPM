@@ -1,0 +1,9174 @@
+{
+ "annotator": "llm:claude-opus-5-5-high",
+ "source": "agent_pack",
+ "dataVersion": 1,
+ "batching": {
+  "maxPairs": 25,
+  "maxChars": 40000,
+  "batches": 33
+ },
+ "search": {
+  "cards": "allowed",
+  "pairs": "allowed"
+ },
+ "complete": true,
+ "exported": "2026-12-07T22:20:13.146Z",
+ "cards": {
+  "3": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "职业足球俱乐部（荷兰、英格兰联赛球队）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "机构 / 俱乐部 / 公司",
+   "intent": "把球员生涯统计里的效力俱乐部连到俱乐部信息表或联赛球队表，查俱乐部所在联赛/国家等。",
+   "why": "Willem II、AZ、Roda JC、RKC Waalwijk 是荷甲俱乐部，Swansea City、Birmingham City、Crystal Palace、Brighton 是英格兰俱乐部，带 (loan) 和 Career total，明显是足球运动员生涯统计表的俱乐部列。",
+   "src": "",
+   "note": "认出原表：疑为 Kemy Agustien 的生涯统计表；Career total 是汇总行。",
+   "done": true
+  },
+  "7": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "职业足球俱乐部（主要为爱尔兰联赛球队）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "机构 / 俱乐部 / 公司",
+   "intent": "把球员生涯统计中的俱乐部连到爱尔兰联赛俱乐部表，补充俱乐部所在地、联赛级别等。",
+   "why": "UCD、Bray Wanderers、St. Patrick's Athletic、Shelbourne、Monaghan United、Sporting Fingal 都是爱尔兰联赛足球俱乐部，Ballarat Red Devils 是澳大利亚足球俱乐部，加上 Career total，是球员生涯统计的俱乐部列。",
+   "src": "",
+   "note": "Career total 是汇总行。",
+   "done": true
+  },
+  "15": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "新西兰的地理区域（如 Bay of Plenty、Taranaki、Northland、East Coast、South Island）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "地名 / 行政区",
+   "intent": "把按新西兰地区记录的条目连到新西兰地区表（人口、面积等），或按地区统计。",
+   "why": "Bay of Plenty、Taranaki、Northland、Waikato、Whanganui、Auckland、East Coast、South Island、Hauraki 组合在一起只可能是新西兰的地区；一格多值说明每行涉及多个地区（类似毛利部落/事件分布区域）。",
+   "src": "",
+   "note": "部分格子是多个地区的组合，(various) 是占位值。",
+   "done": true
+  },
+  "17": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "职业足球俱乐部（意大利、法国、俄罗斯联赛球队）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "机构 / 俱乐部 / 公司",
+   "intent": "把球员生涯统计里的效力俱乐部连到俱乐部/联赛表，查俱乐部国家与联赛。",
+   "why": "Sampdoria、Avellino、Bari 是意大利俱乐部，Monaco 是法甲俱乐部，Krasnodar、Ural 是俄超俱乐部，加 Career totals 汇总行，是足球运动员生涯统计的俱乐部列。",
+   "src": "",
+   "note": "Career totals 是汇总行。",
+   "done": true
+  },
+  "27": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "电子游戏开发商/发行商公司",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "机构 / 俱乐部 / 公司",
+   "intent": "把游戏列表中的开发商列连到游戏公司表，查公司国家、成立年份等，或按开发商统计游戏数量。",
+   "why": "Sega、Capcom、Atari Games、Midway Games、Codemasters、Probe Entertainment、General Computer Corporation、Coreland、Aicom 都是游戏开发商，Sega 出现 10 次，像是某个世嘉平台游戏列表的开发商列。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "1": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "瑞士的州（canton）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "地名 / 行政区",
+   "intent": "把按瑞士州归属的条目（如山峰、山口）连到瑞士各州信息表，补充人口、语言区等。",
+   "why": "Valais、Ticino、Uri、Graubünden、St. Gallen、Glarus、Vaud、Berne、Schwyz 全部是瑞士的州名，没有别的说得通的解释。",
+   "src": "",
+   "note": "Valais、Graubünden 出现最多，像山峰/山口列表的所在州列。",
+   "done": true
+  },
+  "4": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "爱尔兰岛的四个省（Munster、Connacht、Leinster、Ulster）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "地名 / 行政区",
+   "intent": "把按爱尔兰省份归类的条目连到爱尔兰省份表，或按省份汇总统计。",
+   "why": "Munster、Connacht、Leinster、Ulster 恰好是爱尔兰的四个历史省份，占 54/64 格；Incomplete、Complete to cornice 是混入的保存状态值（像圆塔列表）。",
+   "src": "",
+   "note": "Incomplete、Complete to cornice 为噪声/其他列串入的值。",
+   "done": true
+  },
+  "6": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "电脑游戏/软件系统需求的项目名（操作系统、CPU、内存等）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "类别 / 标签",
+   "intent": "把系统需求项目名和其他游戏的系统需求表对齐，比较不同游戏的最低/推荐配置。",
+   "why": "Operating system、CPU、Memory、Hard drive space、Graphics hardware、Network、Input device(s) 各出现 2 次，正是游戏条目里 Windows/Mac 两组系统需求框的行标签；Mac OS X 是平台标题。",
+   "src": "",
+   "note": "Mac OS X 为平台分组标题。",
+   "done": true
+  },
+  "13": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "美国大学体育分区联盟（NCAA 等的 athletic conference）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "机构 / 俱乐部 / 公司",
+   "intent": "把参赛学校所属联盟连到大学体育联盟表，或按联盟统计学校/战绩。",
+   "why": "Southeastern、Atlantic Coast、Big Eight、Big Ten、Sun Belt、Atlantic 10、Southwest、Ohio Valley、Mid-Eastern、Southland、Metro 加上 Independent，组合起来只能是美国大学体育联盟名（省略了 Conference）。",
+   "src": "",
+   "note": "Cosmopolitan、Northern Pacific、Western Collegiate 是较早期/女子项目的联盟，说明是某届 NCAA 锦标赛参赛名单的联盟列。",
+   "done": true
+  },
+  "18": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "瑞典足球俱乐部",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "机构 / 俱乐部 / 公司",
+   "intent": "把某赛季瑞典联赛球队连到俱乐部信息表，查城市、成立年份等。",
+   "why": "AIK、IF Elfsborg、IFK Göteborg、Hälsingborgs IF、IFK Norrköping、Örgryte IS、GAIS、Landskrona BoIS、IK Sleipner、Westermalms IF 都是瑞典足球俱乐部，12 支各出现一次，像早期 Allsvenskan 某赛季参赛队名单。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "38": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "联盟式橄榄球（rugby league）的场上位置",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "职位 / 角色",
+   "intent": "把阵容表的位置列与其他比赛阵容表对齐，按位置比较球员。",
+   "why": "Stand Off / Five-eighth、Scrum Half / Halfback、Loose Forward / Lock、2nd Row、Hooker、Interchange 是英澳两种叫法并列的联盟式橄榄球位置名，加 Coach，是比赛阵容表的位置列。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "43": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "古典音乐作品的体裁（歌剧、芭蕾、管弦乐、室内乐、声乐等）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "类别 / 标签",
+   "intent": "按体裁归类作曲家作品，和其他作曲家的作品表对齐体裁做统计比较。",
+   "why": "Opera、Ballet、Orchestral、Concertante、Chamber music、Organ、Piano、Choral、Vocal、Concert band 是作曲家作品列表常用的体裁分类，共 119 格重复出现。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "44": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "法国足球俱乐部（法甲球队）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "机构 / 俱乐部 / 公司",
+   "intent": "把某赛季法甲球队连到俱乐部表，补充主场、城市等信息。",
+   "why": "Ajaccio、Bastia、Bordeaux、Evian、Guingamp、Lille、Lyon、Marseille、AS Monaco、Paris Saint-Germain、Saint-Étienne、Sochaux、Valenciennes 等 20 支正好是一个法甲赛季的参赛队，值后的 a/b 是脚注标记。",
+   "src": "",
+   "note": "认出原表：疑为 2013–14 赛季法甲球队表（Evian、Ajaccio、Valenciennes、Sochaux 与 Monaco、Guingamp 同季）。",
+   "done": true
+  },
+  "45": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "英国政府的部长/官职（内阁与非内阁职位）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "职位 / 角色",
+   "intent": "把某届英国政府的职位连到其他届政府或职位任职者表，比较各职位的担任者。",
+   "why": "Prime Minister、Lord Chancellor、Chancellor of the Exchequer、First Lord of the Admiralty、Secretary of State for India/Dominion Affairs、Minister for Coordination of Defence 等都是英国政府职位，组合指向 1930 年代国民政府的部长名单。",
+   "src": "",
+   "note": "认出原表：疑为 1930 年代英国国民政府（如 Baldwin 第三届政府）部长名单。",
+   "done": true
+  },
+  "46": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "LGBT 权利的法律指标（同意年龄、反歧视、同性伴侣承认、收养、从军、变更性别等）",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "类别 / 标签",
+   "intent": "把各国/地区 LGBT 权利概要表的指标行对齐，跨国比较各项权利是否具备。",
+   "why": "Equal age of consent、Anti-discrimination laws、Same-sex legal unions、joint and step adoption、Gays allowed to serve in the military、Right to change legal gender、Access to IVF for lesbians、MSM allowed to donate blood 正是维基百科 LGBT rights in X 条目汇总表的固定行标签。",
+   "src": "",
+   "note": "",
+   "done": true
+  }
+ },
+ "labels": {
+  "q3_t5708": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲某赛季18支球队，含Excelsior、De Graafschap、VVV Venlo",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t76552": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队名单，含ADODenHaag、RKC Waalwijk、VVV-Venlo",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t86542": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "英格兰球员生涯俱乐部列，混有多条“X total”和Career total汇总行",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t40872": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含FC Volendam、N.E.C.、De Graafschap",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t81594": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷兰杯参赛俱乐部，(A)标业余队，如SC Joure、IJsselmeervogels",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t126077": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "球员生涯俱乐部：Chelsea、QPR(loan)、Wigan(loan)等英格兰队",
+   "src": "",
+   "note": "Career Total 为一条汇总行",
+   "batch": 1
+  },
+  "q3_t5706": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队简称：NAC、Sparta、Heracles、Excelsior",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t103631": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲女足冠军联赛参赛队（Juvisy、Bardolino等），仅一个Qualifying round表头",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t46928": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲17队，含RBC Roosendaal、Zwolle",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t150332": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含PEC Zwolle、RKC Waalwijk",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t102959": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含Heracles Almelo、De Graafschap",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t205448": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队简称：ADO、RKC、Sparta、NAC",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t150336": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含ADODenHaag、PEC Zwolle、RKC Waalwijk",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t34572": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含RBC Roosendaal、FC Volendam、FC Zwolle",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t84873": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷兰历史俱乐部：HVV、RAP、HBS、Be Quick、DWS等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t102964": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲俱乐部：Groningen、Heerenveen、VVV-Venlo等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t205447": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含Excelsior、Sparta Rotterdam、RKC",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t19735": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部AZ、PSV、Barcelona、Al Jazira；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t20097": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "美国州缩写NJ、NY、CA、GU，AZ是亚利桑那，撞名",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t27180": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷兰俱乐部列（教练生涯），含BV Veendam，仅一个表头Coach",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t191867": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "球员生涯俱乐部Sparta、Wisła Kraków等，混有5格Total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t140293": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "英格兰联赛俱乐部：Barnet、Bury、Rochdale、York City等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t76549": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲俱乐部：Heerenveen、NEC、Sparta Rotterdam等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t96234": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "美国46州缩写，AZ指亚利桑那，与俱乐部撞名",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t190045": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含RBC Roosendaal、RKC Waalwijk",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t23386": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲联赛杯抽签俱乐部：Villarreal、Basel、Nürnberg等，仅一个Pot 4表头",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t5712": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含Excelsior、De Graafschap、VVV-Venlo",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t40878": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含Volendam、ADODenHaag、De Graafschap",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t45163": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "美国州缩写PA、NY、MA、DC，AZ指亚利桑那，撞名",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t76546": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含RKC、Sparta Rotterdam、VVV-Venlo",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t136330": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲俱乐部ADO Den Haag、Heerenveen、Twente、Utrecht",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t136331": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲俱乐部ADO Den Haag、Roda JC、Twente等各两次",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t136019": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲俱乐部，含PEC Zwolle、VVV-Venlo",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t159968": {
+   "state": "unknown",
+   "readings": [],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "两字母代码PH、UH、TS、S4等，认不出含义，AZ只是撞名",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t26995": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含Den Bosch、RBC Roosendaal",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t136925": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Birmingham、Brighton、Portsmouth；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t37550": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Þór Akureyri、Coventry、Cardiff；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t177467": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含SC Cambuur、Go Ahead Eagles",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t102967": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含Excelsior、De Graafschap",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t66971": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧联杯参赛俱乐部：Atlético Madrid、Young Boys、Ventspils等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t204749": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Go Ahead Eagles、Ajax、Spartak；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t150163": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "英格兰联赛俱乐部：Barnsley、Yeovil Town、Wrexham等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t210855": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Germinal Beerschot、Fulham、Tottenham；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t21585": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲16队加一行Average，含PEC Zwolle、Heracles",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t148696": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "美国50州+DC缩写，AZ指亚利桑那",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t152904": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "美国州缩写NY、PA、CA等，AZ指亚利桑那",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t106382": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧联杯参赛俱乐部：PSG、CSKA Moscow、Hajduk Split等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t150335": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含PEC Zwolle、RKC Waalwijk、VVV-Venlo",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t5711": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷甲18队，含Excelsior、Sparta Rotterdam",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t56667": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "美国西南州缩写TX、NM、AZ、CO、KS",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t33342": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛俱乐部（无空格写法）DerryCity、FinnHarps、Cork Alberts等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t61909": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰足球俱乐部（含业余队）Cherry Orchard、Home Farm、Jacobs等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t3228": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部UCD、Sporting Fingal等，混有4格Total和Career total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t217525": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超12队，含University College Dublin全称、Limerick",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t49705": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Bray、Sligo Rovers等；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t119347": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超12队，含Cork City、Derry City、University College Dublin",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t73884": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Port Vale、Macclesfield、Waterford；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t31773": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛两级球队，含Kildare County、Mervue United、Salthill Devon",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t217960": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超12队，含UCD、Limerick、Dundalk",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t96865": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱甲（First Division）12队，含Limerick FC、Mervue United",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t214483": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰橄榄球联合会俱乐部Old Wesley、Instonians、NIFC，UCD是橄榄球队",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t194452": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰美式橄榄球队Belfast Trojans、DCU Saints，UCD是美式橄榄球队",
+   "src": "",
+   "note": "IAFL South 是分区标题",
+   "batch": 1
+  },
+  "q7_t96864": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超10队，含Sporting Fingal、Galway United",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t96861": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱甲12队，含Salthill Devon、Wexford Youths、Monaghan United",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t166892": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Exeter、Chester、Bohemians；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t117542": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧联杯资格赛俱乐部：Narva Trans、Cefn Druids、La Fiorita等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t139429": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超12队，含Monaghan United、UCD",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t94389": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Lincoln(loan)、Newry City等；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t202017": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛俱乐部Derry、Cork City、Sligo Rovers等重复出现",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t189341": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲赛事俱乐部Botev Plovdiv、KB、Siófoki Bányász等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t89374": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超14队，含Longford Town、Sporting Fingal",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t139432": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超12队，含Monaghan United、St Patrick's Athletic",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t91884": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧冠资格赛俱乐部FBK Kaunas、Artmedia、F91 Dudelange等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t226613": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Solihull Moors、Hamilton等；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t119340": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超10队，含Galway United、Dundalk、UCD",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t46803": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛12队，含Home Farm、Athlone Town、Waterford United",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t33340": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛历史球队，含Fordsons、Alton United、UCD AFC",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t188352": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "乍得政党选举结果（MPS、URD等），UCD是政党缩写，撞名",
+   "src": "",
+   "note": "含Invalid/blank votes、Total、Source三条非政党行",
+   "batch": 2
+  },
+  "q7_t158112": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛历史球队，含Cork United、Drumcondra、Evergreen United",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t17987": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛俱乐部Cork City、Finn Harps、Longford等重复出现",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t202011": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛22队，含Dublin City、Kilkenny City、Cobh Ramblers",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t222266": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "北爱尔兰足球俱乐部Linfield Swifts、Dundela、Chimney Corner等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t69768": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "全岛杯赛俱乐部：Glentoran、Linfield与爱尔兰联赛队",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t61616": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛历史球队，含Brideville、Dolphin、St. Francis",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t171691": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰足协杯参赛队，含Arklow Town 'A'、Duleek、Tolka Rovers",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t119337": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超10队，含Galway United、Dundalk、UCD",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t119344": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱甲11队，含Mervue United、Salthill Devon",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t218566": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超12队，含Longford Town、Waterford United",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t115160": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Sheffield United、Shrewsbury等；共有含Career total",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t61605": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱甲12队，含Kildare County、University College Dublin",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t13397": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "爱尔兰郡级曲棍球队Kilkenny、Offaly、Laois等，UCD是大学曲棍球队",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t32315": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛14队，含Home Farm、Sporting Fingal",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t61604": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱甲12队，含Kildare County、Limerick FC、UCD",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t31776": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超12队，含CobhRamblers、Finn Harps",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t119341": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱甲11队，含Salthill Devon、Wexford Youths",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t61600": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超10队：Bohemians、Derry City、Galway United等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t31202": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰联赛10队，含Limerick City、Athlone Town",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t165521": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超12队，含Limerick、UCD、Dundalk",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t31777": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱甲10队，含Limerick 37、Kildare County",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t96858": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱超10队，含Sporting Fingal、Galway United",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t56339": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰电站位置，多为“near Clyde, Otago”等比地区更细的地点",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t72542": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰议会选区Botany、Epsom、Te Tai Tokerau等，同名非地区",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t224390": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰选区Aoraki、Clevedon、Tainui等，Bay of Plenty是选区",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t160153": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰选区Banks Peninsula、Piako、Rakaia等，同名非地区",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t208351": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "新西兰省级橄榄球队North Harbour、Counties Manukau等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t56337": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰设施位置，“near Waiuku, Auckland”等细地点夹地区名",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t108497": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "新西兰体育队Waitakere City、Hutt Valley、Christchurch City",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t168290": {
+   "state": "mixed",
+   "readings": [],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "NPC橄榄球积分表球队，混有Championship、Team、Key:和说明文字",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t225588": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "电台覆盖地点，城市Whangarei、Gisborne与地区混合",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t89987": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰历史选区Awarua、Bruce、Eastern Maori等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t56342": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰电站位置“Huntly, Waikato”“Kapuni, Taranaki”等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t174220": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "巡回赛对手橄榄球队Buller - West Coast、King Country、Fiji",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t156565": {
+   "state": "mixed",
+   "readings": [],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "NPC橄榄球进程表球队，混有Championship、Team和说明文字",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t127647": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰选区Hunua、Port Hills、Hauraki-Waikato等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t60181": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球巡回赛对手North Auckland、NZ Māori、Queensland",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t157064": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "新西兰地区卫生局Capital and Coast、MidCentral、Lakes",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t160452": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰城镇与地区混合：Tokoroa、Wairoa、Greymouth等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t72102": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "新西兰地区的毛利语名：Te Moana a Toi、Waitaha、Murihiku",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t108160": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "新西兰体育队Auckland Colts、Waitakere City、Hutt Valley",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t60722": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰选区Aoraki、Clevedon、Tainui，加一行Overall",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t68473": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球对手队King Country、Counties、Hanan Shield XV",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t194499": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰选区Albany、Karapiro、Te Puku O Te Whenua等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t60721": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰选区Piako、Rakaia、Waiariki，加一行Overall",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t89980": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰历史选区Caversham、Mount Ida、Tuapeka等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t203210": {
+   "state": "oneof",
+   "readings": [
+    "r1",
+    "other"
+   ],
+   "tg": "unsure",
+   "sv": "yes",
+   "why": "Canterbury、Otago、Wanganui等重复出现，可能是省份也可能是省级球队",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t58142": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "新西兰省级橄榄球联合会Central Vikings、Manawhenua、Thames Valley",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t112201": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "巡回赛橄榄球对手West Coast - Buller、New Zealand Māori等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t120295": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "新西兰官方大区Gisborne、Manawatu-Wanganui、Tasman等重复出现",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t81637": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰选区Albany、Mahia、Owairaka等，加一行Total",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t198986": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "新西兰区域划分Tongariro、East Cape、Aorangi、Clutha / Central Otago",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t139386": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰细分区域“Nelson and eastern Tasman”“Westport and western Buller”",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t211930": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球省队Counties Manukau、North Harbour、Manawhenua，表头Wins",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t109131": {
+   "state": "mixed",
+   "readings": [],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "NPC橄榄球进程表球队，混有Championship、Team、Key:和说明句",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t63470": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "NPC橄榄球14队，含Counties Manukau、North Harbour、Tasman",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t63465": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "NPC橄榄球14队，含North Harbour、Counties Manukau",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t72101": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "新西兰16个大区加Chatham Islands Territory、Tasman District",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t132448": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰选区Botany、Port Hills、Rangitata等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t208783": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰选区含毛利选区Waiariki、Te Tai Tonga",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t89971": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "19世纪新西兰选区Akaroa、Cheviot、Kumara、Te Aro等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t167743": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球巡回对手Counties、North Auckland、NEW ZEALAND",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t172290": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球队Blues & Auckland、Waratahs、Leinster、Sale Sharks",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t163756": {
+   "state": "oneof",
+   "readings": [
+    "r1",
+    "other"
+   ],
+   "tg": "unsure",
+   "sv": "yes",
+   "why": "仅Auckland、Canterbury、West Coast等5值，可能是地区或省队",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t173006": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球对手W Coast/Buller、Hanan Shield XV、North Harbour",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t140481": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "NPC橄榄球队名重复，含North Harbour、Counties Manukau",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t63887": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰选区Botany、Hunua等，含Electorate表头",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t83637": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "NPC橄榄球队重复出现，含Tasman、North Harbour、Counties Manukau",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t115574": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "新西兰地区含Chatham Islands、Subantarctic islands，188格分布",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t52466": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "全球一级行政区与湖泊，仅少数是新西兰地区如Northland、Marlborough",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t86493": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "新西兰地区与岛屿，附居民称谓Nelsonian、Wellingtonian",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t89986": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "新西兰历史选区Otago Central、Taumarunui等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t3937": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期意甲20队，含Lucchese、Pro Patria、Triestina",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t19012": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意大利俱乐部Alessandria、Vado、SPAL等，末尾一行TOTALS",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t223779": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲俱乐部17个，含Reggina、Chievo、Udinese",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t199739": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "球员生涯俱乐部Torino、Chieti、Ascoli等，加Career Total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t185533": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲俱乐部（无空格）DuklaPrague、IpswichTown、Varteks等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t3454": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期意甲20队，含Lucchese、Modena、Pro Patria",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t128094": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意乙俱乐部Grosseto、Gubbio、AlbinoLeffe、Nocerina等重复",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t68947": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲俱乐部Catania、Siena、Livorno等重复出现",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t45870": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意大利俱乐部Fiorenzuola、Lecce、Chievo、INTER等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t168690": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "俱乐部Virtus Entella、Città di Marino、Budapest Honvéd等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t102754": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部River Plate、FC Moscow、Gremio；共有含Career totals",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t128091": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意乙22队，含Cittadella、JuveStabia、Nocerina",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t34534": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意大利俱乐部含Pro Vercelli、Casale、Novese等老牌队",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t119287": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲俱乐部Juventus、Vicenza等，末尾TOTALS",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t199530": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "球员租借生涯俱乐部Vittoria、San Marino等，混有11格Total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t188656": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲赛事俱乐部MPKC Mozyr、FC Jazz、OFI Crete等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t115002": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧冠历史参赛俱乐部Stade de Reims、Vasas、Monaco等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t19343": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲16队，含L.R. Vicenza、Mantova、SPAL",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t2309": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲20队，含Alessandria、Triestina、Venezia",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t221268": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲16队，含L.R. Vicenza、Verona、Palermo",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t19013": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲历史俱乐部Libertas Firenze、Vado等，末尾TOTALS",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t102394": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲20队，含Cesena、Lecce、Chievo",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t4881": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲20队，含Pescara、Siena、Chievo",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t42795": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意乙20队，含Pistoiese、Sambenedettese、Taranto",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t26784": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "球员生涯俱乐部Sampdoria、Lazio、Leicester；共有含Career totals",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t41654": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意乙20队，含Cittadella、Cosenza、Pistoiese、Salernitana",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t120374": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲豪门Internazionale、Napoli、Palermo等各重复4-5次",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t192180": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲历史俱乐部含Liguria、Sampierdarenese、Legnano",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t13986": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲18队，含L.R. Vicenza、Alessandria、SPAL",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t4779": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1950年代意甲20队，含Legnano、Pro Patria、Lucchese",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t209917": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "球员生涯俱乐部Bari、Roma、Real Madrid等，加Career total",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t220326": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲优胜者杯冠亚军俱乐部，含1. FC Magdeburg、KV Mechelen",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t35736": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "球员生涯俱乐部Nacional、San Lorenzo(loan)等，加一行Total",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t102397": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲俱乐部Catania、Chievo、Cesena等部分重复",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t16921": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧战俱乐部Copenhagen、NEC、Aalborg BK、Lech Poznań等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t128097": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意乙22队，含Juve Stabia、Gubbio、Nocerina",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t13987": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲18队，含Lecco、L.R. Vicenza、SPAL",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t213487": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1980年代意甲队，含Avellino、Cremonese、Lecce",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t217356": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意大利俱乐部Reggiana、Cosenza、Perugia等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t13943": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲18队，含Triestina、Alessandria、SPAL",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t221267": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲16队，含Foggia、Varese、L.R. Vicenza",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t28584": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "国际俱乐部Bangu、Montreal Concordia、Schwechater等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t68944": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲20队，含Livorno、Siena、Chievo",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t3255": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲21队，含Salernitana、Lucchese、Pro Patria",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t172565": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧冠参赛俱乐部Union Luxembourg、Ħamrun Spartans、Fram等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t15233": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意甲18队，含Mantova、Messina、Modena",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t44363": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意大利杯参赛队Mezzocorona、Chioggia等，混有First/Second/Third round",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t41655": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "意乙20队，含Messina、Ternana、Triestina",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t40100": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "国际俱乐部Bursaspor、Cardiff City、L.A. Galaxy、AS Monaco等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t40103": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲俱乐部Hibernian、Köln、Hamburger SV、Rangers等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t3772": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉平台游戏开发商Mirrorsoft、Sanritsu、Tec Toy、Aspect",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t3776": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏开发商Seibu Kaihatsu、Technos Japan、Treasure等，含一个?",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t215661": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏机厂商Nintendo、Sony、Nokia、SNK、NEC",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t133769": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "独立游戏开发商Gears for Breakfast、Yacht Club Games等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t57652": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "复古游戏机厂商Atari、Retro-Bit、Hyperkin、Steepler",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t107703": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "PlayStation游戏发行商SCEE、SCEA、THQ、Phoenix Games",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t215660": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏机厂商Coleco、Mattel、Magnavox / Philips、Panasonic",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t3778": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉平台开发商Lankhor、Graftgold、Titus、Probe等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t22072": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "日本各类企业（航空、银行、铁路），只有Sega是游戏公司",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t220596": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "日本游戏公司Taito、Koei、Hudson Soft、Chunsoft",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t182440": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏机厂商Nintendo、Sony、Microsoft、NEC、Atari",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t3769": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉平台开发商Polygames、Bullfrog、Compile、SIMS，含一个?",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t204816": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "手机游戏开发商Ideaworks3D、Iomo、Jadestone、Sonic Team",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t124428": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "全球大企业（银行、车企），仅Sega、Namco等少数是游戏公司",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t25616": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏发行商Hudson Soft、Gameloft、Gammick、Digital Leisure",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t129988": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "任天堂平台发行商Jaleco、G-Mode、Asmik、Kemco",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t180471": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "迪士尼游戏开发商Sega of Japan、Novotrade、Beam Software等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t129990": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏发行商Nintendo、Sunsoft、Natsume、Two Tribes",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t212504": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "S字头日本企业名录（银行、铁路），仅Sega、SNK等是游戏公司",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t63281": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏发行商Data East、Nippon Telenet、Hot-B、NCS Masaya",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t171956": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏发行商Nintendo、Capcom、Marvelous AQL、Tecmo Koei",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t130032": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "任天堂平台发行商Jaleco / Hamster、ASK、G-mode等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t212519": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "C字头日本企业名录（银行、电力），仅Capcom、Cave是游戏公司",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t3774": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉平台开发商Epyx、Tecmagik、Core Design、Hot-B Taito",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t167713": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏开发商Nintendo R&D1、HAL Laboratory、Game Freak、Irem",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t36416": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏机厂商Atari、NEC Corporation、SNK Playmore、Nokia",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t89879": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "PS3游戏开发商Insomniac、Naughty Dog、Gust、Amusement Vision等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t94511": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Atari 2600发行商Imagic、Apollo、Tigervision、M-Network",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t21982": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "游戏平台NES、Arcade、Wii、Windows，Sega指世嘉主机",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t167712": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏发行商Nintendo、Capcom、Tozai Games、Tecmo Koei",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t84751": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏发行商2K Games、Zynga、Telltale、FailSafe等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t180475": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "迪士尼游戏开发商Sunsoft、Tiertex等，混有7格占位值(?)",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t130157": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Virtual Console发行商Hamster、Kaga Denshi、Arc System Works等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t36413": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏机厂商Atari、Panasonic、SNK Playmore、Nokia",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t171958": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Virtual Console发行商Tozai Games、Hamster、Sunsoft等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t215547": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "任天堂平台开发商Intelligent Systems、Camelot、Treasure",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t63280": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "SFC游戏开发商Quintet、UPL、Ruby Party、Wolf Team等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t54272": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉主机游戏发行商Sega占62格，另有Naxat Soft、Interplay",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t180478": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "迪士尼游戏开发商A2M、Altron、Eurocom、Coktel Vision等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t204817": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "N-Gage游戏发行商Nokia、Jadestone、EA Sports Big等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t130037": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏发行商Sega、Capcom、Arc System Works、Tecmo Koei",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t63285": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏开发商Winkysoft、Arsys Software、Tiburon、PF Magic等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t133770": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Wii U游戏发行商Nicalis、Ripstone等，混有38格Unknown和TBA",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t36414": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏机厂商Atari、Nintendo、Panasonic、Microsoft",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t215659": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏机厂商Coleco、Mattel、Magnavox / Philips、SNK",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t141181": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏开发商Valve、Irrational Games、Squaresoft、Arkane",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t89880": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "PS3游戏发行商SCE、Nippon Ichi、Aquaplus、Ghostlight等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t84750": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏开发商Gearbox、Firaxis、Petroglyph、NetDevil等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t180473": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "迪士尼游戏开发商Incredible Technologies、Interactive Designs等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t36415": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏机厂商Sega、NEC Corporation、Panasonic、Microsoft",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t32392": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "美国印第安纳州城镇Evansville、Kokomo等，Berne是印州小镇",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t169208": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州及跨州组合Bern / Valais、Obwalden / Nidwalden",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t104440": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士26州全表（Grisons写法）加Switzerland汇总",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t182958": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "美国华盛顿州非建制社区Adna、Chimacum等，Berne是撞名",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t127701": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士26州按人口排序，加一行Overall",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t219409": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲历史地区Tavastia、Thrace、Tyrol等，仅Thurgau、Ticino是瑞士州",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t195825": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州Appenzell、Nidwalden、Berne等，加Switzerland",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t36128": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州Berne、Grisons、Valais重复，含Obwalden , Nidwalden组合",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t66744": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲罗曼语分布地区Wallonia、Aragon等，部分是瑞士州，混Total",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t79424": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士26州字母序，含Berne、Grisons、Zürich",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t87099": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州带Canton of前缀，如Canton of Luzern，加Switzerland",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t73832": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "美国纽约州首府区城镇Ballston Spa、Cohoes等，Berne是纽约镇",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t73539": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州及跨州/跨国组合Graubünden / Italy、Solothurn / Aargau",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t224071": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州Valais、Bern、Graubünden重复，像山峰所在州",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t104439": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士13个州Aargau、Jura、Solothurn、Geneva等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t48347": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士26州全表，含Basel-Landschaft、Zug",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t49232": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "全球一级行政区Tartu County等，只有Ticino、Canton of Uri等瑞士州",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t73542": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州及边境组合Valais / Italy、Graubünden / Austria",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t219417": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲历史地区Gascony、Gotland等，仅Graubünden是瑞士州",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t120745": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "拉力赛举办城市Ypres、Sanremo等，仅Valais是州，含TBA",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t3815": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "意大利波河支流Tanaro、Sesia等，Ticino指提契诺河",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t100335": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州旧式拼写Argau、St-Gall、Basel land等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t66741": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "罗曼语分布地区Andorra、Catalonia等，部分是瑞士州",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t31727": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士22州大量重复（Thurgau 150次），含Basel-Country",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t52464": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "全球行政区与湖泊，仅Valais、Canton of Berne是瑞士州",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t129735": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "欧洲城际列车车名Mozart、Lötschberg、Wörthersee等，Ticino是车次名",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t159344": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲分离主义地区与民族ethnic Serbs、Corsica等，仅Geneva、Ticino为州",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t228140": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "日内瓦湖汽船船名La Suisse、Simplon、Montreux，Valais是船名",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t218519": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "欧洲河流Tagus、Thames、Tisza等，Ticino指提契诺河",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t104438": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "瑞士七大区Espace Mittelland、Lake Geneva等，比州粗一级",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t109194": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联邦委员选举表，5个州名混有Votes cast、Invalid votes等统计行",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t219413": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲历史地区Värmland、Vendée等，仅Valais、Vaud是瑞士州",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t52465": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "全球一级行政区Basilicata、Lofa等，仅Graubünden是瑞士州",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t37833": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士22州重复出现（Berne、Grisons各39次）",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t169804": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士26州加“ÜÜÜ Switzerland”汇总行",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t163456": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "多国及其一级行政区列表，瑞士各州只占一部分",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t115593": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士26州（官方顺序）加一行来源脚注",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t208593": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州，半州合并为Unterwalden、Basel、Appenzell",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t176476": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州Valais、Graubünden、Ticino大量重复，像山峰所在州",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t213125": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士机场所在州，夹(in France)、Military airports两个分组标题",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t175883": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州与州下地区混合Toggenburg、Bellinzona、Gaster等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t19226": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "美国印第安纳东部城镇Richmond、Decatur，Berne是印州镇",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t73545": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州及跨州组合Bern / Nidwalden、Uri / Ticino",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t136366": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州Lucerne、Fribourg等重复，含Argau拼写",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t216377": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士26州（Appenzell AI/AR）加一行脚注",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t71223": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士16州，含Basel Landschaft、Berne",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t115592": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士26州（Grisons写法）加Switzerland",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t200891": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士州，Graubünden与Grisons并列、Ausserrhoden",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t57805": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士22州（Appenzell A./I.）加Switzerland",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t49572": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞士26州官方顺序全表",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t278": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "爱尔兰郡Kerry、Mayo等与四省名混在一列，粒度不一",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t126184": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "欧洲橄榄球俱乐部Brive、Toulouse、Ospreys，Leinster指省队",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t66664": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球俱乐部Esher RFC、Cornish Pirates与爱尔兰省队",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t128733": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "都柏林板球俱乐部Phoenix、Pembroke、Merrion、YMCA",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t126178": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "球员效力橄榄球俱乐部组合Llanelli , Scarlets等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t71167": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "西澳矿区城镇Kalgoorlie、Laverton，Leinster是西澳小镇",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t126173": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球俱乐部Stade Français、Leicester Tigers、Cardiff",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t52466": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "全球一级行政区与湖泊，仅Leinster、Connacht是爱尔兰省",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t52839": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球巡回对手West Wales XV、Combined Services等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t221045": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "远洋客轮船名Lusitania、Titanic等，Leinster是船名",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t192792": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "欧洲杯橄榄球俱乐部Toulouse、Perpignan、Colomiers等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t100846": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凯尔特联赛橄榄球队Bridgend、Caerphilly、Ebbw Vale",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t4481": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凯尔特联赛橄榄球队Borders、Neath-Swansea Ospreys等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t74320": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "西澳城镇Bunbury、Karratha等，Leinster是西澳小镇",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t174524": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球俱乐部Aviron Bayonnais、Southern Kings、Bulls等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t43875": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Pro12橄榄球队Cardiff Blues、Ospreys、Scarlets等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t37268": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "多国一级行政区（阿根廷、日本等），爱尔兰四省只占一小部分",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t71171": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "西澳城镇Meekatharra、Paynes Find，Leinster是西澳小镇",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t43793": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "球员效力橄榄球俱乐部组合Munster , Saracens等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t126176": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球俱乐部Toulouse、Leicester Tigers及效力组合",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t206170": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凯尔特联赛橄榄球队Border Reivers、Llanelli Scarlets等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t51371": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "全球一级行政区Kaluga Oblast等，仅Munster、Ulster是爱尔兰省",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t169196": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球巡回对手Southern Counties、Cote Basque、France B等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t151816": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "都柏林板球俱乐部Phoenix、Clontarf、Railway Union等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t43791": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "喜力杯橄榄球俱乐部Benetton Treviso、Harlequins、Castres等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t172290": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球队Blues & Auckland、Waratahs、Sale Sharks，Leinster指省队",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t3986": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凯尔特联赛橄榄球队Cardiff Blues、Llanelli Scarlets等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t128195": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "爱尔兰板球俱乐部Waringstown、Donemana、Sion Mills等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t172906": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球对手British Columbia、Pontypool RFC、Barbarians",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t173033": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球对手Wales B、Welsh Students、Monmouthshire与爱尔兰省队",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t126182": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "球员效力橄榄球俱乐部Munster , Saracens等组合",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t3984": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凯尔特联赛橄榄球10队，含Newport Gwent Dragons",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t150865": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "多国一级行政区Texas、Ontario等，Leinster只是其中一个",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t217993": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Pro12橄榄球队Benetton Treviso、Zebre等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t126174": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "喜力杯橄榄球俱乐部Toulouse、Colomiers、Perpignan等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t99769": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Pro12橄榄球队Aironi、Benetton Treviso等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t188583": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "国家与地区混合Austria、Dutch-speaking、Dublin、Connacht–Ulster",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t59914": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "下加拿大选区Gaspé、Richelieu等，Leinster是魁北克选区",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t106230": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凯尔特联赛橄榄球队Bridgend RFC、Caerphilly、Pontypridd",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t154231": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Pro12橄榄球12队，含Zebre、Benetton Treviso",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t126180": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "球员效力橄榄球俱乐部组合Celtic Warriors , Pontypridd等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t146685": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "魁北克县/选区Beauharnois、Kamouraska等，Leinster是县名",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t4486": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凯尔特联赛橄榄球队Celtic Warriors、Border Reivers等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t54516": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "运动队Saracens、Wasps、Army、Dragon CrossFit",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t57318": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球巡回对手B.C. Mainland、California All Stars等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t103345": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凯尔特联赛橄榄球队，含表头Club和日期注释行",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t4479": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凯尔特联赛橄榄球队Edinburgh Gunners、Border Reivers等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t176333": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "球员效力橄榄球俱乐部Rotherham Titans、Exeter Chiefs等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t209678": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "下加拿大选区Cornwallis、William-Henry等，Leinster是选区",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t173100": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球对手Italy A、Scottish Districts与爱尔兰省队",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t47390": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "手机规格项Battery、Main Display、Camera、Messaging，Network指蜂窝网络",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t185668": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "电脑硬件规格项Processor、Chipset、Interface type、Weight",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t132829": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求框行标签，含Sound hardware、Macintosh平台标题",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t63804": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "掌上设备规格项Available Models、Data Inputs、Removable Storage",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t108404": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，Windows/Macintosh两组",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t43010": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Sound hardware与OS X标题",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t186686": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签各3组，含Win32平台标题",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t189497": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "游戏机对比表项Launch prices、Best-selling game、System sales",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t158201": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Network与OS X标题",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t186776": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "笔记本规格项Chipset、Front Side Bus、Webcam、Dimensions",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t189954": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "掌机对比表项Logos、Battery life、Units sold等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t90351": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "手机规格项Touch Screen、Camera、Notifications等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t184968": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含PlayStation 2与Mac OS X平台标题",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t185394": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "游戏机对比表项Launch prices (USD)、Best-selling games",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t77394": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Mac平台标题",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t215056": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Media与Mac OS标题",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t134688": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签两组，含Mac OS X标题",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t215457": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "手机功能项Video calls、Push to talk、Java support",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t37980": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Network与Mac OS X标题",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t179660": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Sound hardware与Macintosh",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t144269": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "游戏机对比表项Top-selling games、Backward compatibility",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t166129": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "游戏机对比表项Units sold、Consumer programmability等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t100978": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签三组，含Mac、Linux平台标题",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t121492": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Sound hardware与Mac",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t31957": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Sound hardware、Network与Mac",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t201119": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Sound hardware与Mac标题",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t145009": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，平台标题OS X、Linux、Android",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t157383": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签三组，含Mac OS X、Linux",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t159425": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Sound hardware与OS X",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t141673": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签（无Memory行），含Macintosh",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t132830": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Network、Sound hardware、Macintosh",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t82857": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Media、Input device(s)与Mac OS",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t120320": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "手机规格项GPRS、EDGE、Talk time、Standby time等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t218091": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Sound hardware、Macintosh",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t101184": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Sound hardware与Mac",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t95855": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "平板/手机型号规格项SoC、Geolocation、Greenhouse gas emissions",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t141671": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Macintosh平台标题",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t26756": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "诺基亚手机规格项GSM frequencies、WCDMA、TV out等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t113694": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签三组，含Input device(s)、OS X、Linux",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t67267": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "手机对比项Price、App Store、Made – country等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t143615": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Sound hardware与Linux",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t45873": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "移动设备规格项Announce Date、Inputs、WiFi / Bluetooth",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t210817": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Media、Input device(s)、Mac OS X",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t47441": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "手机规格项Main Display、Notifications、Messaging等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t225003": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签三组，含Mac OS X、Linux",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t20178": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "手机规格项Baseband、Ringtone、Multimedia Processor等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t73856": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "手机规格项Modes、Side Keys、Packet Data、FM Radio",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t133674": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，含Sound hardware与Macintosh",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t128539": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏系统需求行标签，平台标题MS-DOS",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t95856": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "平板型号规格项SoC、Wi-Fi+3G/4G、Mechanical keys等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227157": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA一级联盟全表，含America East、Horizon、Summit",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t3921": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1980-90年代NCAA联盟，含American South、Metro、Big Eight",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227139": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1980年代NCAA联盟，含ECAC North Atlantic、Trans America",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t228258": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟，含Big 12、Conference USA、Ivy、Mid-Continent",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227127": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期NCAA联盟，含Eastern 8、Pacific Coast、East Coast",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227143": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟30个，含North Atlantic、Midwestern、Patriot",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t2278": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟缩写混用ACC、MAAC、SEC，含High Country",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t4035": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟重复出现，含North Star、ACC、SEC",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t214037": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "FBS联盟Mountain West、Pacific-12、Conference USA等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t2025": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "女子篮球联盟Western Collegiate、Cosmopolitan、MEAC等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t153399": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA一级联盟全表，含Pacific-12、Summit、Horizon",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t6568": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟15个，含Big Eight、Southwest、Metro",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227151": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1990年代NCAA联盟，含Mid-Continent、Trans America",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t2415": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟缩写与全称混用，含Great Midwest、High Country",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227147": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟30个，含American West、Great Midwest",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227125": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期NCAA联盟，含Eastern 8、MEAC、Pacific Coast",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227141": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟29个，含American South、North Atlantic",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t172607": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "当代NCAA联盟缩写SEC、Pac 12、NEC、SWAC",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t139191": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "橄榄球联盟ACC、Big 8、PAC-10、WAC及Independent",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227131": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期NCAA联盟，含ECAC North、Ivy League Playoff",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t105118": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA一级联盟全表，含WCC、Southwestern、Summit",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t2132": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "女子篮球联盟Western Collegiate、Metro、Independent等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t170008": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "摔跤联盟EIWA、EWL、CAA、C-USA等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t6567": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟重复出现，含Great Midwest、North Atlantic",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t40019": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟16个，含Conference USA、West Coast",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227149": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟30个，含American West、Ivy League Playoff",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t194481": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "女篮联盟SEC、Pac-12、Western Collegiate、American South",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t112158": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟Great West、Colonial Athletic等，加一行Overall",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t105647": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟含改名注释New Big East、Pac-12 (formerly Pac-10)",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227135": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1980年代NCAA联盟，含ECAC North Atlantic、East Coast",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t2131": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "女篮联盟Northern Pacific、Western Collegiate、High Country",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t3875": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟15个，含American South、Metro Atlantic",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t3920": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟重复出现，含American South、Independent",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t36649": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA一级联盟全表加Independent，含WCC、Summit",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227133": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期NCAA联盟，含Eastern 8、ECAC North、Pacific Coast",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t9": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "女篮联盟Western Collegiate、SEC、ACC，Independent占8格",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t154978": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "FBS联盟，含Big East/AAC、Pacific-12、Mountain West",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227153": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1990年代末NCAA联盟，含Mid-Continent、Trans America",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t75751": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA一级联盟全表，含Pacific 10、WCC、Summit",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227155": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "2000年代NCAA联盟，含Mid-Continent、Atlantic Sun",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227129": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期NCAA联盟，含Eastern 8、Ivy League Playoff",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t4036": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟15个，含North Star、Pacific Coast",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t86697": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟缩写C-USA、MAAC、SWAC、WAC等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t36648": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟缩写A-Sun、MWC、Ivy Group、SoCon等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t34474": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟，含Great Midwest、Midwestern Collegiate",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t163724": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟14个，加分组标签One and done leagues",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t4106": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟重复出现，含American South、Patriot",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227145": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟30个，含Great Midwest、North Atlantic",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t86544": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "NCAA联盟缩写MVC、CAA、OVC、NEC等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227137": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1980年代NCAA联盟，含ECAC North Atlantic、Mid-Continent",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t177494": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队，含Åtvidabergs FF、Syrianska FC、Mjällby AIF",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t5729": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞典俱乐部GAIS、Örgryte IS、Malmö FF等重复，像冠军列表",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t160820": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞甲Superettan球队Östersunds FK、Varbergs BoIS等，加表头League",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t57794": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队，含Trelleborgs FF、Örebro SK、GAIS",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t20455": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超14队，含Enköpings SK、Östers IF",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t30029": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队，含Ljungskile SK、GIF Sundsvall",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t35046": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Superettan16队，含Ängelholms FF、IFK Värnamo",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t162436": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "全欧各国豪门俱乐部，瑞典的AIK、Örgryte等只占一小部分",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t228283": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期瑞超12队，含Västerås IK、IFK Malmö、IK Sleipner",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t141082": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞典足球俱乐部I字头名录IF Allians、IFK Arvidsjaur等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t107676": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超历史球队简称Billingsfors、Reymersholm、Westermalm等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t138382": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞典杯参赛队Ljungby IF、Rynninge IK、Qviding FIF等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t52430": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超14队，含Västra Frölunda IF、Örgryte IS",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t38209": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期瑞超12队，含Westermalms IF、IK Sleipner、IFK Malmö",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t138402": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞典杯参赛队Gerdskens BK、Bunkeflo IF、Väsby IK等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t52427": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期瑞超12队，含Sandvikens IF、Stattena IF",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t102236": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Superettan16队，含FC Trollhättan、FC Väsby United",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t33912": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超14队，含BK Häcken、Trelleborgs FF",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t160522": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队加表头League，含Syrianska FC、Gefle IF",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t9416": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超14队，含Kalmar FF、Landskrona BoIS",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t146171": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超历史参赛俱乐部全表，含Lessebo GOIF、Ramlösa Södra FF",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t23521": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超14队，含Landskrona BoIS、GIF Sundsvall",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t91216": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队，含Åtvidabergs FF、Mjällby AIF",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t113958": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队，含Syrianska FC、Gefle IF",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t113954": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队部分简称Elfsborg、Gefle、Mjällby",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t9622": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期瑞超12队，含Stattena IF、IK Sleipner",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t382": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期瑞超12队，含IK City、IFK Uddevalla",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t160520": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队，Djurgårdens IF出现两次",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t160826": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Superettan16队，含Assyriska FF、IK Brage",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t107386": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "球员所属瑞典俱乐部简称，多格含“A , B”多队",
+   "src": "",
+   "note": "单元格有逗号拼接多队",
+   "batch": 2
+  },
+  "q18_t228294": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超14队，含Hammarby IF、Örgryte IS",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t91215": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队，含Trelleborgs FF、Åtvidabergs FF",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t137926": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队，含GIF Sundsvall、Syrianska FC",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t40843": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期瑞超12队，含Hammarby IF、IFK Malmö",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t52429": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期瑞超12队，含Hallstahammars SK",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t57793": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队，含Brommapojkarna、Örebro SK",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t137929": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队加表头League，含Gefle IF FF",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t160821": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Superettan16队按字母序，含Falkenbergs FF",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t137930": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队积分序，Elfsborg居首",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t5728": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队，含Östers IF、Halmstads BK",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t68507": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超冠军/历史榜，含Fässbergs IF、Brynäs IF",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t180803": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超15队，含Falkenbergs FF、Örebro SK",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t160523": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队积分序，Malmö FF居首",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t210498": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞典队与Barcelona、Arsenal等外国豪门混列",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t138366": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞典杯参赛队Visby IF Gute、Topkapi IK等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t34429": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "全欧各联赛俱乐部，瑞典队仅AIK、GAIS等6个",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t113957": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超16队积分序，Helsingborgs IF居首",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t52428": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "早期瑞超12队，含Redbergslids IK、Sandvikens IF",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t60124": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超历史榜22队，含Råå IF、Degerfors IF",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t146208": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞超历史榜25队，含BK Kenty、Assyriska FF",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t57766": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球首发位置，含Five-Eighth、Interchange、18th man",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t7088": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容位置，含2nd Row、Lock、18th man",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t176332": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "英式橄榄球（union）位置No. 8/Flanker、Fly-half",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t204492": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容位置，Second Row、大写COACH",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t174498": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union位置Flanker/Lock、Fly-half/Centre",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t56481": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球位置，含Loose forward、Reserve",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t174536": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union位置，Flanker出现3次",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t86599": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容，Lock排在Second Row前，有COACH",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t7092": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容，Five-Eighth、2nd Row、Coach",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t161739": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "超级联赛式写法Stand Off、Scrum Half、Loose Forward / Lock",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t42206": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球位置Stand-off、Loose forward，替补写作Bench",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t176330": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union位置Flanker×3、Centre/Fly-half",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t174539": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union位置Flanker/No. 8、Winger/Fullback",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t26795": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容Five-eighth、Second Row、Coach",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t210331": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容，Interchange仅3个，有COACH",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t174504": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union阵容，Lock×3、Centre/Winger、无Five-eighth",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t144295": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容，Interchange达7个",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t50301": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球位置Half Back、Loose Forward、Interchange×5",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t171522": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容Stand Off、2nd-row、18th man",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t174545": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union位置No. 8、No. 8/Flanker、Scrum-half",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t212341": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union队名单Outhalf、Number 8加Mascot、Manager",
+   "src": "",
+   "note": "含教练与工作人员角色",
+   "batch": 1
+  },
+  "q38_t20587": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容Stand Off、Loose Forward、2nd Row",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t7084": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球13人加Interchange，无Coach",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t130159": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "澳式足球位置Half Forward、Followers、Vice-Captain",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t191152": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容Second-row、18th Man、Coach",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t175505": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容Five-eighth、Second-row，另有Manager",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t189929": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容，Prop与Front Row各1、2nd Row",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t177210": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容，Wing仅1个，含18th Man",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t140866": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式球员位置Stand-off、Loose Forward、Hooker/Back row",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t6471": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球标准阵容Five-Eighth、Second Row、Coach",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t25763": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式阵容Five-Eighth、Lock，替补写作Replacement×4",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t193668": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容Five-eighth、Second-row、Interchange",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t128329": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式橄榄球阵容2nd Row、18th Man、Coach",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t174495": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union位置Flanker×3、Fly-half、Scrum-half",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t154770": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式阵容Stand Off、Scrum Half、2nd Row、18th Man",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t163758": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式13人首发Stand-off、Loose forward，无替补",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t26653": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式阵容Five-eighth、Lock，Replacement×2",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t154800": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式阵容Stand off、Prop forward、2nd-row",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t176338": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union位置No. 8/Flanker/Lock、Fly-half×2",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t88380": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式阵容双写法Stand Off / Five-eighth，只把Winger写作Wing",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t212344": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union大名单Outhalf、Flanker、Number 8及Assistant Manager",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t57762": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式阵容Five-Eighth、Second Row、18th Man",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t61576": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式阵容Five-eighth、Second-row，替补写作Bench",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t174523": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union位置Flanker×2、Fly-half、Fullback/Winger",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t154772": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式阵容Stand Off、Prop forward、18th man",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t64170": {
+   "state": "oneof",
+   "readings": [
+    "r1",
+    "other"
+   ],
+   "tg": "unsure",
+   "sv": "yes",
+   "why": "Back Row、Lock×2、Scrum Half/Back Row，联盟或union难分",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t7096": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式阵容，含18th Man与19th Man",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t174526": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union位置Flanker/No. 8、Fly-half/Centre",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t6478": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "联盟式阵容，Interchange只有2个",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t174511": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "union位置Flanker×2、Fly-half×2、Scrum-half×2",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t133550": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作曲家作品体裁，含Melodrama、Incidental music、Harmonium",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t36488": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，键盘细分为Keyboard: organ/piano",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t147829": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "打击乐器名录Agogô、Djembe、Timpani，Piano只是乐器",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t158512": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁以Piano为主，含拼错的Pedigogical",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t50284": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "管弦乐编制2 Flutes、4 Horns (E♭)、Harp",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t166591": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，含Film score、Band、Keyboard",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t81876": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "流行乐手乐器Bass、Electric Guitar、Ukulele",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t83397": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁Chamber、Instrumental、Choral×10",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t125114": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "人物所习乐器Piano, violin、Piano, violin, composing",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t46179": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁9类，Choral多达72项",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t104443": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "爵士乐手专长Saxophone、Guitar, Vocal、Education",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t51101": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品类别Pedagogical×10、Literature、Concertante",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t51130": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁细分Choral: sacred、Vocal: sacred、Incidental",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t124848": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "单件乐器Flute、Horn、Tuba、Bassoon",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t199182": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁Song、Song Cycle、Piano Duet、Opera-Ballet",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t198959": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，舞台作品写作Stage",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t88472": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "乐手乐器Bass×16、Acoustic Guitar、Mandolin",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t112970": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，含Brass ensemble、Film score",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t132126": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "管风琴作曲家作品体裁，Keyboard: organ占47",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t51357": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁5类，Vocal占54",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t214954": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "音乐院系专业Guitar Performance、Early Music、Woodwinds",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t61762": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "乐团声部s Violin、s Oboe、Harpsichord",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t47614": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，Piano多达90项",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t119161": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁含Ballet、Band、Concertante",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t159439": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "才艺表演项目Popping、Contortion、Regurgitation",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t82781": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁8类，含Film score×3",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t114017": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，含Chamber/ Instrumental、Brass Band",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t33564": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁12类，含Incidental music、Miscellaneous",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t9723": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁含Radio scores、Television scores、Electronic",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t47936": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，Chamber music占45、含Stage",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t136581": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，Vocal多达135项",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t103754": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，管弦乐写作Orchestra",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t198858": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "外语借词释义Almond、Lawyer, advocate、Teapot",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t168387": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "乐队成员担当Synthesizer、Vokal/Guitar、Drums",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t217936": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，Choral占114、含Band",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t107544": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，Chamber music占61、含Incidental",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t96484": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁含Transcription×27、Pedigogical",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t7735": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，Vocal占72、Piano占43",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t98532": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁含Orchestral / choral、Orchestral / vocal",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t124831": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "乐器Euphonium、Percussion、Tuba",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t124856": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "乐器Recorder、Flute×4、Viola",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t51927": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁含Melodrama×9、Incidental music×21",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t106917": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "管风琴家作品体裁，Organ占20",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t124835": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "乐器French horn、Saxophone、Organ",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t119908": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，Ballet×16、Transcription×14",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t28524": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁，Opera×16，另有一格Chamber",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t7200": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁7类，规模小，含Stage×3",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t26062": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁6类，Piano占29",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t124844": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "乐器French Horn×3、Harp×2、Percussion×5",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t140636": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "作品体裁含Arrangement、Transcription，室内乐为主",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t173461": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法甲球队所在城市，Evian写Annecy、Lille写Villeneuve-d'Ascq",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t72263": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队，含Boulogne、Grenoble、Lille OSC",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t9784": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队积分序，Marseille居首，含Strasbourg",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t9790": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队字母序，含Caen、Metz、Lille OSC",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t194867": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "全欧有轨电车城市Gmunden、Minsk、Bochum等",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t99252": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "航线目的地城市Algiers、Luanda、Basel / Mulhouse",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t41344": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队积分序，PSG缩写，含Le Havre",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t41351": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队字母序，含Le Havre、Grenoble",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t37091": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法航通航城市Aberdeen、Abuja、Calvi、Figari",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t173468": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "2013-14法甲20队积分序，PSG居首，含Evian",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t148914": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队，含Brest、Troyes、Évian",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t148921": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队积分序，ParisSaint-Germain连写",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t148922": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队字母序，含Brest、Troyes、Nancy",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t178034": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法国俱乐部大名单，含Brest Reserves、Red Star",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t126715": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "球队主场城市Tomblaine、Montbéliard、Villeneuve-d'Ascq",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t9789": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队，Monaco不带AS，含Metz、Strasbourg",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t9786": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队，PSG写作Paris SG",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t101739": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队，含Arles-Avignon、Brest",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t177443": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "球场所在地Fontvieille , Monaco、Villeneuve d'Ascq",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t101742": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队含Arles-Avignon，ParisSaint-Germain连写",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t72266": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队含Boulogne、Grenoble，写作PSG",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t72270": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队含Boulogne，Monaco不带AS",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t148917": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队，含Evian、Troyes、Brest",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t206809": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲冠军俱乐部，含Stade Reims、Racing Paris、Sedan",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t148915": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "球场城市Annecy、Tomblaine、Montbéliard、Paris",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t173469": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "2013-14法甲20队字母序，ParisSaint-Germain连写",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t212637": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国历史主教座城市Alet-les-Bains、Glandèves、Senez",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t51976": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国地点Champaubert、Mézin , Lot-et-Garonne等",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t126714": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队，含Dijon、Caen、Evian",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t41346": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队字母序，含Le Havre，PSG缩写",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t18133": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国人口前25大城市，Paris居首，含Toulon、Tours",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t53807": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "全欧俱乐部Milan、Real Madrid等，法国队只占一部分",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t173463": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "2013-14法甲20队，AS Monaco、Paris Saint-Germain全称",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t126720": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队含Dijon，ParisSaint-Germain连写",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t68782": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法国俱乐部含Gueugnon、Niort、Olympique Lyonnais",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t72261": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队含Boulogne、Grenoble，PSG缩写",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t91320": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国事件地点，含巴黎各区与“Nantes , quartier Malakoff.”",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t173460": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "2013-14法甲20队，Évian带重音",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t41039": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国城市/地区Cap Ferrat、Provence、Angers - Nantes",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t212636": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国天主教教区Tarbes et Lourdes、Military Ordinariate",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t198635": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国旧大区首府Châlons-en-Champagne、Orléans、Poitiers",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t76582": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国市镇人口排名439个，含Vélizy-Villacoublay",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t13598": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国大城市人口榜，Limoges出现两次",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t53641": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧洲赛俱乐部Hamburg、Segesta、Pasching，法国队为一部分",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t177520": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国市镇人口表，含Bois-Guillaume-Bihorel、Halluin",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t41350": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法甲20队含Le Havre，Monaco不带AS",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t188526": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国市镇人口表带注脚Lille [²]、Saint-Martin [³]",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t173923": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "2013-14法甲20队，Monaco居首、PSG缩写",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t70809": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "欧洲宗座圣殿所在地Absam、Lourdes、Kraków",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t101740": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "球场所在地Fontvieille、Tomblaine、Avignon",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t32839": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "一战时期英国官职，含Minister of Blockade",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t69111": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1980年代英国官职，含Secretary of State for Energy",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t26560": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "维多利亚时期英国官职，含President of the Poor Law Board",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t76462": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "19世纪初英国官职，含Clerk of the Ordnance",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t16937": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "19世纪中叶英国官职，含Chief Equerry and Clerk Marshal",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t103193": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1960年代英国官职，含Minister of Technology",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t18615": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "19世纪末英国官职，含Lord Chancellor of Ireland",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t19634": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1820年代英国官职，含Lord High Admiral、Secretary at War",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t7218": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "二战英国官职，含Minister of Aircraft Production",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t70607": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "19世纪英国官职，含Board of Control联合秘书5人",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t94548": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1950-60年代英国官职，含Minister of Science",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t172587": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "英国官职夹杂自治领Minister of Militia and Defence",
+   "src": "",
+   "note": "Prime Minister×6为各自治领总理",
+   "batch": 2
+  },
+  "q45_t93087": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1950年前后英国官职，含Minister of Materials",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t188378": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "19世纪初英国官职，含Chief Justice, King's Bench",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t17991": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1930年代末英国官职，含Minister of Supply",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t25635": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1850年代英国官职，含President of the Board of Health",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t76790": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1830年代英国官职，含Board of Control联合秘书",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t26056": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1880年代英国官职，含Extra Lord in Waiting",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t7215": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "二战联合政府官职，含Secretary for Petroleum",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t19098": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1900年代英国官职，含President of the Board of Agriculture",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t7359": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱德华时代英国官职，含上院Government Chief Whip",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t218157": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1850年代英国官职，含Storekeeper of the Ordnance",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t16965": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1860年代英国官职，含教育委员会副主席、Poor Law Board",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t211342": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1970年代英国官职，含Prices and Consumer Protection大臣",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t6861": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1990年代英国官职，含National Heritage大臣",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t189460": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1827-28年英国官职，含Lord High Admiral",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t217169": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1930年代英国官职，每职一人，含Secretary for Mines",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t69102": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1980年代英国官职，含Minister for the Arts、Defence Support",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t69212": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1950年代英国官职，内政大臣兼管Welsh Affairs",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t1209": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "撒切尔时期英国官职578格，含Minister for Corporate Affairs",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t76722": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1830年代英国官职，每职一人，含Treasurer of the Ordnance",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t93869": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "19世纪初英国官职，含Surveyor General of Woods, Forests",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t90278": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1940年代英国官职，含Minister of Civil Aviation",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t33324": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "一战后英国官职，含President of the Air Board",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t69087": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1979年后英国官职，含Minister for Consumer Affairs",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t17994": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1939-40年英国官职，含Minister for Home Security",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t40727": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1930年代英国官职，含Minister of Pensions、Secretary for Mines",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t77552": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1870-80年代英国官职，含Extra Lord in Waiting、Mistress of the Robes",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t19082": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1890年代英国官职，首相兼上院领袖，含Secretary for Scotland",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t16242": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1830-40年代英国官职，陆军与殖民地合署，含Clerk of the Ordnance",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t16232": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1830年代英国官职，含Captain of the Gentlemen Pensioners",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t16419": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1850年代英国官职，Board of Health主席出现4次",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t172535": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1970年代初英国官职，含Minister for Aerospace",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t71003": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1854-55年英国官职，陆军殖民地拆分前后两种写法并存",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t18807": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1880年代英国官职，殖民大臣兼上院领袖",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t35070": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1920年代英国官职，含Paymaster-General办公室议会秘书",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t69287": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1930年代英国官职，陆军大臣兼上院领袖",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t19087": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1890年代英国官职，含Board of Agriculture主席",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t40724": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1930年前后英国官职，外交大臣兼下院副领袖",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t33901": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "1920年代英国官职，含Office of Works议会秘书、苏格兰卫生部秘书",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q46_t47759": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Hate crimes laws、Same-sex marriage",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t183224": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Equal access to IVF and surrogacy",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t47978": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标16项，含Pride parade、Laws against hate speech",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t188552": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Gay conversion therapies banned",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t188548": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，标准项外加Commercial surrogacy",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t182363": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "俄罗斯LGBT权利指标，含收养Russian children条款",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t207564": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Fostering by same-sex couples",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t188546": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Transvestism declassified as an illness",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t149018": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标10项，含Hate crimes and hate speech laws",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t19550": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Civil Partnerships、MSMs写法",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t207567": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Immigration rights与商业代孕",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t46144": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，收养拆为Step和Joint两项",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t47760": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Immigration rights，无商业代孕",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t147205": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含跨性别者服役一项",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t207568": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Formal approval of sex reassignment",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t188551": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Transexuality declassified as an illness",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t225151": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Single gay adoption",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t67629": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "芬兰LGBT权利指标，含Joint last name、Registered partnership",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t47715": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标带年份，如Equal age of consent since 1998",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t65536": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含同性同居家暴保护一项",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t157414": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标20项，含Hospital & Prison visitation rights",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t66145": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利标准11项，Same-sex marriage(s)写法",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t188547": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Homosexuality legal、去病化",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t207566": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含跨性别身份反歧视法",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t57319": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含IVF与代孕平等、商业代孕",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t207563": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Adoption by single homosexuals",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t146963": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，伴侣承认拆为de facto与civil partnership",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t67630": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "芬兰LGBT权利指标，含继承等All economic aspects",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t67628": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "芬兰LGBT权利指标，民事同性婚姻一项重复6次",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t67631": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "芬兰LGBT权利指标，另有两格“(under consideration)”",
+   "src": "",
+   "note": "两格状态值混入",
+   "batch": 2
+  },
+  "q46_t207637": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Same-sex sexual activity legal",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t148509": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "英国LGBT权利指标，夹多个分组标题如Military service",
+   "src": "",
+   "note": "含长注释文本",
+   "batch": 2
+  },
+  "q46_t78949": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "以色列LGBT权利指标，含Law of Return移民权",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t120175": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "美国州级LGBT权利指标，含Hate crime laws、domestic partners",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t119175": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，伴侣承认为domestic partners",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t157674": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Marriage for same sex couples、MSM全称",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t197990": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "墨西哥LGBT权利指标，多项附各州适用说明",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t207562": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，标准项加商业代孕，共有10项",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t217382": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Civil marriage for same sex couples",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t190266": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Automatic parenthood for both spouses",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t47763": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含单身同性恋收养、变性去病化",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t59059": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "LGBT权利指标，含Hate crimes laws与商业代孕",
+   "src": "",
+   "note": "",
+   "batch": 2
+  }
+ }
+}

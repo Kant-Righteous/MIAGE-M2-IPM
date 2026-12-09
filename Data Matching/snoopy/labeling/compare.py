@@ -1,17 +1,20 @@
-"""比对两家模型的标注，把分歧输出成 CSV（GUIDELINE 第 5、7 节）。
+"""比对几家模型的标注（2 或 3 家），把不一致的对输出成 CSV（GUIDELINE 第 5、7 节）。
 
-用法：python compare.py A.json B.json
-  第一次运行：生成 align.csv（两家的解释清单），在 final 列填最终 id，然后再运行。
-    - final 填最终清单里的 id（如 r1）；两家指同一种解释就填同一个 id。
-    - 填 - 表示这条解释不要。
-  第二次运行：生成 disagree.csv，在 verdict 列填 A / B / C。
-    - 选 C 时在 c_state、c_readings（最终 id，空格分隔）、c_same、c_tg、c_sv 填自己的标签。
+用法：python compare.py A.json B.json [C.json]
+  按参数顺序，各家记为 A、B、C。
+  第一次运行：生成 align.csv（各家的解释清单），在 final 列填最终 id，然后再运行。
+    - 同一种解释填同一个 id；不要的解释填 -。
+    - 两家都只有一种解释时，已经按 A 的 id 预填，看一眼对不对就行。
+  第二次运行：生成 disagree.csv，在 verdict 列填 A / B / C，或者 X（都不对，自己填）。
+    - 选 X 时，在 x_state、x_readings（最终 id，空格分隔）、x_same、x_tg、x_sv 填自己的标签。
 """
-import csv, json, os, re, sys
+import csv, itertools, json, os, sys
+from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ALIGN = os.path.join(HERE, "align.csv")
 OUT = os.path.join(HERE, "disagree.csv")
+TAGS = "ABC"
 
 
 def bag(s):
@@ -32,18 +35,23 @@ def mode_of(card):
     return "readings"
 
 
-def write_align(A, B, queries):
+def write_align(M, queries):
     with open(ALIGN, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["query", "model", "mode", "id", "name", "final"])
         for q in queries:
-            a_names = {r["name"]: r["id"] for r in A["cards"][q]["readings"]}
-            for tag, M in (("A", A), ("B", B)):
-                c = M["cards"][q]
+            ra = M["A"]["cards"][q]["readings"]
+            for tag, x in M.items():
+                c = x["cards"][q]
                 for r in c["readings"]:
-                    guess = r["id"] if tag == "A" else a_names.get(r["name"], "")
+                    if tag == "A":
+                        guess = r["id"]
+                    elif len(ra) == 1 and len(c["readings"]) == 1:
+                        guess = ra[0]["id"]
+                    else:
+                        guess = next((a["id"] for a in ra if a["name"] == r["name"]), "")
                     w.writerow([q, tag, mode_of(c), r["id"], r["name"], guess])
-    print(f"已生成 {ALIGN}，请在 final 列填最终 id（不要的填 -），填完再运行一次。")
+    print(f"已生成 {ALIGN}，请检查并填好 final 列（不要的填 -），然后再运行一次。")
 
 
 def read_align():
@@ -54,7 +62,7 @@ def read_align():
             if not fin:
                 missing.append(f"Q{row['query']} {row['model']}.{row['id']}")
             amap[(row["query"], row["model"], row["id"])] = None if fin == "-" else fin
-            if fin != "-":
+            if fin and fin != "-":
                 names.setdefault((row["query"], fin), row["name"])
     if missing:
         sys.exit("align.csv 里这些行的 final 还没填：" + "，".join(missing))
@@ -88,8 +96,7 @@ def kappa(xs, ys):
     if not n:
         return float("nan")
     po = sum(x == y for x, y in zip(xs, ys)) / n
-    cats = set(xs) | set(ys)
-    pe = sum((xs.count(c) / n) * (ys.count(c) / n) for c in cats)
+    pe = sum((xs.count(c) / n) * (ys.count(c) / n) for c in set(xs) | set(ys))
     return (po - pe) / (1 - pe) if pe < 1 else 1.0
 
 
@@ -99,29 +106,34 @@ def short(vals, limit=400):
 
 
 def main():
-    if len(sys.argv) != 3:
+    files = sys.argv[1:]
+    if len(files) not in (2, 3):
         sys.exit(__doc__)
-    A, B = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:3])
+    M = {TAGS[i]: json.load(open(p, encoding="utf-8")) for i, p in enumerate(files)}
+    for t, x in M.items():
+        print(f"{t} = {x['annotator']}")
     queries, targets, pairs = load_data()
     if not os.path.exists(ALIGN):
-        return write_align(A, B, queries)
+        return write_align(M, queries)
     amap, names = read_align()
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8-sig") as f:
+            if any((r.get("verdict") or "").strip() for r in csv.DictReader(f)):
+                sys.exit(f"{OUT} 里已经有裁决，不覆盖。要重新生成，先把它改名备份。")
 
-    # 每个查询的最终清单；模式以两家一致为准，不一致时只比无意图分数
-    finals, modes = {}, {}
-    for q in queries:
-        finals[q] = sorted({v for (qq, _, _), v in amap.items() if qq == q and v})
-        modes[q] = (mode_of(A["cards"][q]), mode_of(B["cards"][q]))
-    mism = [f"Q{q}" for q, m in modes.items() if m[0] != m[1]]
+    # 每个查询的最终清单；各家模式都一样时才比每种解释下的分数，否则只比无意图分数
+    finals = {q: sorted({v for (qq, _, _), v in amap.items() if qq == q and v}) for q in queries}
+    modes = {q: {t: mode_of(x["cards"][q]) for t, x in M.items()} for q in queries}
+    mism = [f"Q{q}" for q, m in modes.items() if len(set(m.values())) > 1]
     if mism:
-        print("注意：两家模式不同（只比无意图分数）：" + "，".join(mism))
+        print("注意：这些查询各家模式不同，只比无意图分数：" + "，".join(mism))
 
-    rows, k = [], {"ni": ([], []), "state": ([], []), "tg": ([], []), "sv": ([], [])}
-    missing = []
+    fields = ("ni", "state", "tg", "sv")
+    seq = {t: {f: [] for f in fields} for t in M}
+    rows, missing, split = [], [], Counter()
     for p in pairs:
         q, uid = str(p["q"]), p["uid"]
-        la, lb = A["labels"].get(uid), B["labels"].get(uid)
-        if not la or not lb:
+        if any(uid not in x["labels"] for x in M.values()):
             missing.append(uid)
             continue
         qkeys = {bag(v) for v, _ in queries[q]["values"]}
@@ -129,33 +141,37 @@ def main():
         shared = [v for v, _ in cand if bag(v) in qkeys]
         n_shared = len({bag(v) for v in shared})
         res = {}
-        for tag, lab, M in (("A", la, A), ("B", lb, B)):
-            mode = modes[q][0 if tag == "A" else 1]
-            mapped = dict(lab, readings=[amap.get((q, tag, r)) for r in lab["readings"]])
-            mapped["readings"] = [r for r in mapped["readings"] if r]
-            res[tag] = (mapped,) + grades(mapped, mode, finals[q], n_shared)
-        (ma, pa, na), (mb, pb, nb) = res["A"], res["B"]
-        for f, (xa, xb) in k.items():
-            xa.append(na if f == "ni" else ma[f])
-            xb.append(nb if f == "ni" else mb[f])
-        same_mode = modes[q][0] == modes[q][1]
-        if na == nb and (not same_mode or pa == pb):
+        for t, x in M.items():
+            lab = x["labels"][uid]
+            mapped = dict(lab, readings=[r2 for r2 in (amap.get((q, t, r)) for r in lab["readings"]) if r2])
+            res[t] = (lab, mapped) + grades(mapped, modes[q][t], finals[q], n_shared)
+            for f in fields:
+                seq[t][f].append(res[t][3] if f == "ni" else mapped[f])
+        same_mode = len(set(modes[q].values())) == 1
+        nis = [res[t][3] for t in M]
+        key = [(res[t][3], tuple(res[t][2].items()) if same_mode else ()) for t in M]
+        split[len(set(key))] += 1
+        if len(set(key)) == 1:
             continue
-        fmt = lambda per: " ".join(f"{r}={g}" for r, g in per.items()) if same_mode else ""
-        lab_s = lambda m: f"{m['state']} [{' '.join(m['readings'])}] same={m.get('same') or ''} tg={m['tg']} sv={m['sv']}"
-        rows.append({
+        top, cnt = Counter(nis).most_common(1)[0]
+        row = {
             "uid": uid, "query": q,
             "query_values": short([v for v, _ in queries[q]["values"]]),
             "final_readings": "; ".join(f"{r}={names[(q, r)]}" for r in finals[q]),
             "shared_values": short(shared), "n_shared": n_shared,
             "cand_values": short([v for v, _ in cand]), "cand_distinct": len(cand),
-            "A_noint": na, "B_noint": nb, "A_grades": fmt(pa), "B_grades": fmt(pb),
-            "A_label": lab_s(ma), "B_label": lab_s(mb),
-            "A_why": la.get("why", ""), "B_why": lb.get("why", ""),
-            "A_src": la.get("src", ""), "B_src": lb.get("src", ""),
-            "A_note": la.get("note", ""), "B_note": lb.get("note", ""),
-            "verdict": "", "c_state": "", "c_readings": "", "c_same": "", "c_tg": "", "c_sv": "", "comment": "",
-        })
+            "majority_noint": top if cnt > len(M) / 2 else "",
+        }
+        for t in M:
+            lab, m, per, ni = res[t]
+            row[f"{t}_noint"] = ni
+            row[f"{t}_grades"] = " ".join(f"{r}={g}" for r, g in per.items()) if same_mode else ""
+            row[f"{t}_label"] = f"{m['state']} [{' '.join(m['readings'])}] same={m.get('same') or ''} tg={m['tg']} sv={m['sv']}"
+        for k in ("why", "src", "note"):
+            for t in M:
+                row[f"{t}_{k}"] = res[t][0].get(k) or ""
+        row.update({"verdict": "", "x_state": "", "x_readings": "", "x_same": "", "x_tg": "", "x_sv": "", "comment": ""})
+        rows.append(row)
 
     if missing:
         print(f"注意：{len(missing)} 对至少一家没有标签，已跳过（如 {missing[0]}）。")
@@ -163,11 +179,15 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["uid"])
         w.writeheader()
         w.writerows(rows)
-    n = len(k["ni"][0])
-    print(f"A = {A['annotator']}，B = {B['annotator']}，比较了 {n} 对，分歧 {len(rows)} 对 → {OUT}")
-    for f, (xa, xb) in k.items():
-        agree = sum(x == y for x, y in zip(xa, xb))
-        print(f"  {f:6s} 一致 {agree}/{n}  kappa = {kappa(xa, xb):.3f}")
+    n = sum(split.values())
+    desc = "，".join(f"{'完全一致' if k == 1 else f'{k} 种答案'} {v}" for k, v in sorted(split.items()))
+    print(f"比较了 {n} 对：{desc}。不一致的 {len(rows)} 对 → {OUT}")
+    for a, b in itertools.combinations(M, 2):
+        parts = []
+        for f in fields:
+            xa, xb = seq[a][f], seq[b][f]
+            parts.append(f"{f} {sum(i == j for i, j in zip(xa, xb))}/{n} κ={kappa(xa, xb):.3f}")
+        print(f"  {a} vs {b}：" + "；".join(parts))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+{
+  "id": "adamchenzy/snoopy-wikitable-label-report",
+  "title": "snoopy-wikitable-label-report",
+  "code_file": "snoopy-wikitable-label-report.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["adamchenzy/snoopy-wikitable-labels"],
+  "competition_sources": [],
+  "kernel_sources": ["adamchenzy/snoopy-wikitable-model"]
+}

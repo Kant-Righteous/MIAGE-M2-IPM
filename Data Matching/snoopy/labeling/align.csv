@@ -1,0 +1,46 @@
+﻿query,model,mode,id,name,final
+3,A,readings,r1,职业足球俱乐部（荷兰、英格兰联赛球队）,r1
+3,B,readings,r1,职业足球俱乐部（球队）,r1
+3,C,readings,r1,男子职业足球俱乐部队,r1
+7,A,readings,r1,职业足球俱乐部（主要为爱尔兰联赛球队）,r1
+7,B,readings,r1,职业足球俱乐部（球队）,r1
+7,C,readings,r1,男子足球俱乐部队,r1
+15,A,readings,r1,新西兰的地理区域（如 Bay of Plenty、Taranaki、Northland、East Coast、South Island）,r1
+15,B,readings,r1,新西兰地理区域与大区（含多区域组合项）,r1
+15,C,readings,r1,新西兰境内的地理区域，包括并列列出的多个地区,r1
+17,A,readings,r1,职业足球俱乐部（意大利、法国、俄罗斯联赛球队）,r1
+17,B,readings,r1,职业足球俱乐部（球队）,r1
+17,C,readings,r1,男子职业足球俱乐部队,r1
+27,A,readings,r1,电子游戏开发商/发行商公司,r1
+27,B,readings,r1,电子游戏开发商与发行公司,r1
+27,C,readings,r1,参与电子游戏开发或发行的公司,r1
+1,A,readings,r1,瑞士的州（canton）,r1
+1,B,readings,r1,瑞士联邦州（Cantons of Switzerland）,r1
+1,C,readings,r1,瑞士的州,r1
+4,A,readings,r1,爱尔兰岛的四个省（Munster、Connacht、Leinster、Ulster）,r1
+4,B,readings,r1,爱尔兰四大传统省份,r1
+4,C,readings,r1,爱尔兰岛的四个传统省份,r1
+6,A,readings,r1,电脑游戏/软件系统需求的项目名（操作系统、CPU、内存等）,r1
+6,B,readings,r1,软件与电子游戏系统配置需求项目名称,r1
+6,C,readings,r1,计算机软件系统要求的配置项目,r1
+13,A,readings,r1,美国大学体育分区联盟（NCAA 等的 athletic conference）,r1
+13,B,readings,r1,美国大学体育联盟（NCAA 分区赛会，含独立校）,r1
+13,C,readings,r1,美国大学体育的校际联盟,r1
+18,A,readings,r1,瑞典足球俱乐部,r1
+18,B,readings,r1,瑞典足球俱乐部（瑞典足球超级联赛球队）,r1
+18,C,readings,r1,瑞典足球俱乐部队,r1
+38,A,readings,r1,联盟式橄榄球（rugby league）的场上位置,r1
+38,B,readings,r1,联盟式橄榄球（Rugby League）场上位置与教练角色,r1
+38,C,readings,r1,十三人制橄榄球队的球员位置及阵容角色,r1
+43,A,readings,r1,古典音乐作品的体裁（歌剧、芭蕾、管弦乐、室内乐、声乐等）,r1
+43,B,readings,r1,西方古典音乐作品体裁与编制类别,r1
+43,C,readings,r1,古典音乐作品按体裁或演出编制划分的类别,r1
+44,A,readings,r1,法国足球俱乐部（法甲球队）,r1
+44,B,readings,r1,法国足球俱乐部（法甲联赛球队）,r1
+44,C,readings,r1,参加法国足球联赛的男子俱乐部队,r1
+45,A,readings,r1,英国政府的部长/官职（内阁与非内阁职位）,r1
+45,B,readings,r1,英国政府内阁大臣、政务次官及王室官职,r1
+45,C,readings,r1,英国政府的政治任命职务，包括大臣、次官和王室相关官职,r1
+46,A,readings,r1,LGBT 权利的法律指标（同意年龄、反歧视、同性伴侣承认、收养、从军、变更性别等）,r1
+46,B,readings,r1,LGBT 法律权利与政策评估项目,r1
+46,C,readings,r1,比较各司法辖区 LGBT 权利状况的法律政策事项,r1

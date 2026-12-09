@@ -1,0 +1,13 @@
+{
+  "id": "adamchenzy/snoopy-wikitable-model",
+  "title": "snoopy-wikitable-model",
+  "code_file": "snoopy-wikitable-model.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["adamchenzy/snoopy-wikitable-labels", "adamchenzy/snoopy-wikitable-lake"],
+  "competition_sources": [],
+  "kernel_sources": []
+}

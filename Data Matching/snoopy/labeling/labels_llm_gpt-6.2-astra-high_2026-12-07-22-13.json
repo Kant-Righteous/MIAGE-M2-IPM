@@ -1,0 +1,9184 @@
+{
+ "annotator": "llm:gpt-6.2-astra-high",
+ "source": "agent_pack",
+ "dataVersion": 1,
+ "batching": {
+  "maxPairs": 25,
+  "maxChars": 40000,
+  "batches": 33
+ },
+ "search": {
+  "cards": "allowed",
+  "pairs": "allowed"
+ },
+ "complete": true,
+ "exported": "2026-12-07T22:13:08.178Z",
+ "cards": {
+  "3": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "男子职业足球俱乐部队",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "运动队",
+   "intent": "按效力球队连接球员履历和俱乐部赛季记录。",
+   "why": "Willem II、AZ 和 Swansea City 都是足球俱乐部，loan 标明租借经历，Career total 是合计行。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "7": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "男子足球俱乐部队",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "运动队",
+   "intent": "按照球员效力过的俱乐部关联出场数据和球队记录。",
+   "why": "Sporting Fingal、Bray Wanderers 和 Shelbourne 的组合将 UCD 界定为足球队，澳大利亚的 Ballarat Red Devils 也属于这一类。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "15": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "新西兰境内的地理区域，包括并列列出的多个地区",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "地名 / 行政区",
+   "intent": "按所属或分布地区与新西兰的地理资料关联。",
+   "why": "Taranaki、Waikato、Bay of Plenty 与 South Island 同现，逗号分隔的格子列出数个区域，粒度涵盖地方和全岛。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "17": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "男子职业足球俱乐部队",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "运动队",
+   "intent": "关联球员逐季履历、球队名录及比赛统计。",
+   "why": "Sampdoria 与 Avellino、Bari、Monaco、Krasnodar 和 Ural 并列且末行汇总职业生涯，符合跨国足球俱乐部效力记录。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "27": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "参与电子游戏开发或发行的公司",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "机构 / 俱乐部 / 公司",
+   "intent": "按公司名称关联游戏目录、开发发行署名与企业资料。",
+   "why": "Aicom、Coreland、Probe Entertainment 与 Sega、Capcom 都出现在电子游戏制作发行署名中，还有一个单元格合列公司名称。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "1": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "瑞士的州",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "地名 / 行政区",
+   "intent": "按州关联瑞士各地的地理或统计资料。",
+   "why": "Valais、Ticino、Uri、Graubünden、Schwyz 等九个名称均可对应瑞士州。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "4": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "爱尔兰岛的四个传统省份",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "地名 / 行政区",
+   "intent": "把记录按爱尔兰传统省份与区域资料连接。",
+   "why": "Munster、Connacht、Leinster 和 Ulster 恰为四个传统省，混入的两种完工状态另有所指。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "6": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "计算机软件系统要求的配置项目",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "类别 / 标签",
+   "intent": "按配置项目对照不同软件或平台的系统要求。",
+   "why": "CPU、Memory、Hard drive space 到 Input device(s) 构成配置要求字段，大多数项目成对重复，Mac OS X 是其中一个平台名。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "13": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "美国大学体育的校际联盟",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "机构 / 俱乐部 / 公司",
+   "intent": "按所属联盟关联美国高校参赛队与赛事统计。",
+   "why": "Big Eight、Big Ten、Atlantic 10、Sun Belt 与 Ohio Valley 的组合指向美国大学体育联盟，Independent 表示独立参赛。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "18": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "瑞典足球俱乐部队",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "运动队",
+   "intent": "以俱乐部为键关联瑞典足球联赛排名和历史赛绩。",
+   "why": "IFK Göteborg、Landskrona BoIS、IK Sleipner 和 Örgryte IS 与其余名称共同构成瑞典足球队名单。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "38": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "十三人制橄榄球队的球员位置及阵容角色",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "职位 / 角色",
+   "intent": "按位置或教练、替补身份连接十三人制橄榄球队阵容。",
+   "why": "Stand Off / Five-eighth、Loose Forward / Lock 及四个 Interchange 符合十三人制阵容的术语和配置。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "43": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "古典音乐作品按体裁或演出编制划分的类别",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "类别 / 标签",
+   "intent": "按体裁和编制关联合唱、室内乐、管弦乐等作品目录。",
+   "why": "Opera、Concertante、Chamber music 与 Organ、Piano、Choral 并列，是以体裁和演奏媒介分类的曲目标签。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "44": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "参加法国足球联赛的男子俱乐部队",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "运动队",
+   "intent": "按俱乐部连接法国联赛的赛程、积分和球队资料。",
+   "why": "AS Monaco 和 Paris Saint-Germain 将相邻的 Lyon、Lille、Evian 等地名锁定为球队简称，部分队名带脚注字母。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "45": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "英国政府的政治任命职务，包括大臣、次官和王室相关官职",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "职位 / 角色",
+   "intent": "按官职关联英国历届政府的任职人和任期。",
+   "why": "Chancellor of the Exchequer、First Lord of the Admiralty 与 Lord Advocate 等同现，涵盖英国多个历史政府部门及王室职务。",
+   "src": "",
+   "note": "",
+   "done": true
+  },
+  "46": {
+   "readings": [
+    {
+     "id": "r1",
+     "name": "比较各司法辖区 LGBT 权利状况的法律政策事项",
+     "addedLate": false
+    }
+   ],
+   "ambiguity": "clear",
+   "enumerable": null,
+   "etype": "类别 / 标签",
+   "intent": "按权利事项对照各地同性伴侣、反歧视及性别承认政策。",
+   "why": "同意年龄、同性伴侣收养、就业反歧视、变更法定性别和献血资格等共同构成 LGBT 权利比较指标。",
+   "src": "",
+   "note": "",
+   "done": true
+  }
+ },
+ "labels": {
+  "q3_t5708": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "鹿特丹斯巴达、阿贾克斯与威廉二世均为荷兰足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t76552": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瓦尔韦克和罗达与AZ同列，均为荷兰联赛俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t86542": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "英格兰联赛球队履历夹有雷丁小计，共有项也含生涯合计。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t40872": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "福伦丹、埃因霍温和AZ组成荷兰俱乐部名单。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t81594": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "乌得勒支等职业队之外还有带青年队或业余标记的队名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t126077": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "切尔西及数支租借球队旁有生涯合计，共有的三项均是球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t5706": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "费耶诺德、罗达和威廉二世的组合指向荷兰联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t103631": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Juvisy与Torres指向欧洲女足球队，另混入资格赛阶段。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t46928": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "罗森达尔、兹沃勒与威廉二世都是荷兰男子足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t150332": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "海牙、兹沃勒和瓦尔韦克与AZ均以联赛队名列出。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t102959": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "布雷达、格拉夫夏普和SBV精英与查询同属荷兰足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t205448": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "ADO、RKC等简称与阿贾克斯同现，指荷兰俱乐部队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t150336": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "尽管海牙队名连写，整列仍是埃因霍温等荷兰球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t34572": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "特温特、福伦丹和兹沃勒等均是荷兰联赛俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t84873": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "荷兰历史冠军包含职业队AZ及HVV等业余时代俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t102964": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "海伦芬、赫拉克勒斯与重复的威廉二世都指球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t205447": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "鹿特丹斯巴达、瓦尔韦克与阿尔克马尔均指荷兰足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t19735": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "巴塞罗那及荷兰球队构成履历，共有AZ与生涯合计。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t20097": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "NJ、NY与GU表明这些是美国邮政地区代码，AZ指亚利桑那州。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t27180": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "芬丹、特温特等是球队，Coach却是角色标题。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t191867": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "克拉科夫和纽卡斯尔喷气机等足球队中夹有Total。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t140293": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "斯旺西和布莱顿与伯恩利等同属英格兰联赛体系的俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t76549": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "海伦芬、奈梅亨与重复出现的AZ和威廉二世均为球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t96234": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "CA、TX、WY均是美国州代码，此处AZ也指州。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t190045": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "罗森达尔、海牙及鹿特丹斯巴达表明是荷兰职业球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q3_t23386": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "拜仁、AZ等欧洲俱乐部之间夹有抽签分档Pot 4。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t5712": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "罗达、格罗宁根和AZ都是荷兰男子足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t40878": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "福伦丹与费耶诺德等队同列，海牙的连写仍是队名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t45163": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "TN、DC和AZ为美国邮政缩写，分别指州或特区。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t76546": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "芬洛、威廉二世与RKC都属于荷兰联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t136330": {
+   "state": "oneof",
+   "readings": [
+    "r1",
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "海牙、AZ等均设过男足和女足，六个队名本身未区分。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t136331": {
+   "state": "oneof",
+   "readings": [
+    "r1",
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "罗达、海伦芬等荷兰俱乐部也有过女足，同名队难分。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t136019": {
+   "state": "oneof",
+   "readings": [
+    "r1",
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "兹沃勒、芬洛等均有过男女足队，仅凭俱乐部简称难分。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t159968": {
+   "state": "unknown",
+   "readings": [],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "S4与多组双字母代码并列，不能确定AZ具体编码对象。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t26995": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "邓博施、瓦尔韦克和罗森达尔均为荷兰足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t136925": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "伯明翰、布莱顿等组成效力履历，重合项含生涯合计。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t37550": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "冰岛阿克雷里、AZ及英国球队之后列有共有的生涯合计。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t177467": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "坎布尔、前进之鹰与AZ同为荷兰联赛参赛队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t102967": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "精英队、格拉夫夏普和AZ组成荷兰俱乐部名单。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t66971": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "马德里竞技、斯托克城和AZ等均为欧洲足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t204749": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "莫斯科斯巴达与荷兰队名之间夹有两种合计，其中生涯合计重合。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t150163": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "布莱顿、斯旺西与利兹联等均属英格兰联赛体系。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t210855": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "富勒姆、热刺及荷兰俱乐部构成履历，末行生涯合计也重合。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t21585": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "多支荷兰球队之后的Average是汇总统计。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t148696": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "TX、AK及DC显示全列在列美国州及特区缩写。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t152904": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "NY、NJ、MA与AZ的组合是美国州邮政缩写。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t106382": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "利物浦、多特蒙德和AZ均为欧洲俱乐部队名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t150335": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "兹沃勒、瓦尔韦克、罗达与AZ均为荷兰足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t5711": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "赫拉克勒斯、鹿特丹斯巴达等荷兰队与查询粒度相同。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q3_t56667": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "TX、NM、CO、KS均为美国州缩写，AZ对应亚利桑那。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t33342": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "德里城等名称虽连写，与谢尔伯恩并列的是爱尔兰足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t61909": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "三叶草流浪者、谢尔伯恩与地方小俱乐部均为爱尔兰球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t3228": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "芬格尔及UCD之间夹有Total，末行生涯合计也重合。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t217525": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "科克城和谢尔伯恩同列，都柏林大学以全名出现。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t49705": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "布雷、租借的谢尔伯恩等为球队，生涯合计也是共有项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t119347": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "邓多克和布雷流浪者等构成爱尔兰联赛队名单。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t73884": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "维尔港和沃特福德联是效力球队，谢尔伯恩及合计均重合。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t31773": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "基尔代尔、芬格尔和莫纳汉等均为爱尔兰足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t217960": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "UCD与德里城、波希米亚人并列，指爱尔兰足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t96865": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "朗福德、莫纳汉与韦克斯福德青年同为联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t214483": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Old Wesley和贝尔法斯特丑角是橄榄球队，UCD也指该项目队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t194452": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "都柏林叛军等是美式足球队，另混入IAFL南区标题。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t96864": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "芬格尔与三叶草流浪者并列，UCD也是足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t96861": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "莫纳汉、科克城与萨尔特希尔德文均是爱尔兰球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t166892": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "埃克塞特城及爱尔兰俱乐部后有与查询相同的生涯合计。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t117542": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "特温特、埃尔夫斯堡与圣帕特里克均为欧洲足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t139429": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "莫纳汉联、德罗赫达联与谢尔伯恩属于同一联赛体系。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t94389": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "伯恩利租借经历与莫纳汉等队名同列，合计也重合。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t202017": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "谢尔伯恩、德里城和斯莱戈等均以爱尔兰俱乐部名出现。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t189341": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "拜仁、罗马与维也纳快速使UCD可识别为欧洲足球参赛队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t89374": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "加尔韦联、朗福德及芬格尔都是男子足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t139432": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "邓多克、德里城与重合的莫纳汉等均是爱尔兰球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t91884": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "基辅迪纳摩、马尔默与谢尔伯恩同为欧洲足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t226613": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "索利赫尔与沃特福德租借项是球队，共有项另含生涯合计。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t119340": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "加尔韦联与邓多克表明布雷、UCD指联赛足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q7_t46803": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Home Farm与三叶草流浪者等均为爱尔兰足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t33340": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "福特森、芬格尔与UCD AFC等构成历代足球俱乐部名单。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t188352": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "乍得政党名单含无效票和来源行，UCD是政治组织缩写。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t158112": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "科克希伯尼安、德拉姆康德拉与谢尔伯恩均为足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t17987": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "芬哈普和布雷流浪者使UCD可定位为大学足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t202011": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "基尔肯尼城、都柏林城与莫纳汉联都是俱乐部队名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t222266": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "UCD和十字军是足球队，另有多家俱乐部下属预备队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t69768": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "林菲尔德、科克城与谢尔伯恩同属爱尔兰岛足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t61616": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "从圣詹姆斯门到芬格尔，均能识别为爱尔兰足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t171691": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "谢尔伯恩等足球队与阿克洛同一俱乐部的A、B分队并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t119337": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "斯莱戈和德罗赫达同列，UCD与布雷均指爱尔兰足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t119344": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "梅尔维联、莫纳汉联和谢尔伯恩均为联赛俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t218566": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "沃特福德联与加尔韦联等队将UCD限定为足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t115160": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "谢菲联及租借球队构成履历，重合项含生涯合计。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t61605": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "都柏林大学以全名与芬格尔、沃特福德等足球队并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t13397": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "基尔肯尼、奥法利等郡代表队指向盖尔运动，UCD为大学代表队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t32315": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "德里城、芬格尔和Home Farm均属爱尔兰足球。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t61604": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "基尔代尔和利默里克与重合的莫纳汉联同为足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t31776": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "连写的科夫漫步者与布雷及UCD都是爱尔兰联赛队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t119341": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "朗福德、韦克斯福德青年等与谢尔伯恩为同类俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t61600": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "波希米亚人和斯莱戈流浪者等皆为联赛足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t31202": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "利默里克城、阿斯隆镇与圣帕特里克均指足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t165521": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "布雷、谢尔伯恩与邓多克等均以球队名出现。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t31777": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "利默里克37、莫纳汉联和芬格尔指爱尔兰俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q7_t96858": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "加尔韦联与芬格尔等联赛球队说明UCD是足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t56339": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "丰盛湾等为地区，多数格子细到湖泊或某镇以东的位置。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t72542": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "奥克兰中央和毛利选区说明是议会选区，首行是合计。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t224390": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "哈密尔顿东西区与毛利选区并列，同名丰盛湾按选举边界划分。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t160153": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "图基图基与惠灵顿中央等是选区，北地也按选区计。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t208351": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Counties Manukau与North Harbour并列，指省级橄榄球代表队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t56337": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "坎特伯雷与具体河段、城区和城镇附近地点混列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t108497": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "怀塔克雷市与北港、Counties Manukau的组合指地区代表队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t168290": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Team和积分说明确定是球队，另混入组别标题及图例。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t225588": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "丰盛湾等地区与基督城等城市混列，还有低功率电台说明。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t89987": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "惠灵顿分东南西北多席并列毛利席位，塔拉纳基是历史选区。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t56342": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "北地和塔拉纳基指地区，但多数项精确至市郊、园区或镇。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t174220": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "纳尔逊湾、国王乡与斐济、新西兰并列，指地方和国家代表队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t156565": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "坎特伯雷等为球队，Championship及赛季积分说明混入队名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t127647": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "博塔尼和毛利席位等是选区，Total为汇总项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t60181": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "新西兰毛利队、昆士兰与澳大利亚同列，地区名指运动代表队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t157064": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "Capital and Coast、Lakes等指新西兰卫生辖区，边界另定。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t160452": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "地区名与陶朗加、蒂马鲁等单个城市混列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t72102": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Waitaha、Murihiku等毛利地名与塔拉纳基同指新西兰地方。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t108160": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Auckland Colts明确是球队，塔拉纳基等也是地区代表队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t60722": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "Overall以外是普通及毛利选区，包括哈密尔顿东西两个席位。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t68473": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Hanan Shield XV指橄榄球代表队，地名在此标识球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t194499": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "奥克兰中央与Te Tai Tonga等是选区，北地在此指一个席位。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t60721": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "旺加雷等选区与毛利选区并列，Overall是总计。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t89980": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "Electorate和毛利选区标题夹在历史议会选区名中。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t203210": {
+   "state": "oneof",
+   "readings": [
+    "r1",
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "坎特伯雷与西海岸也以联合名出现，可指地区或联合代表队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q15_t58142": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Central Vikings与北港等是橄榄球代表队，队名借用地区名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t112201": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "新西兰毛利代表队与西海岸联队并列，丰盛湾也是球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t120295": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "吉斯伯恩、塔斯曼和马纳瓦图－旺加努伊均为新西兰地区。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t81637": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "哈密尔顿分东西选区，另有毛利席位及Total。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t198986": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "北地、东角及沿海与中部奥塔哥等均指新西兰地域。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t139386": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "城市及周边区域合写，如汉密尔顿与怀卡托，表示地理覆盖范围。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t211930": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Wins与北港、马纳韦努阿并列，是胜场表里的代表队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t109131": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Team、赛季积分说明与北港等省队混排。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t63470": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "北港、Counties Manukau与塔斯曼是省级橄榄球队组合。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t63465": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "奥克兰和北港分列，加上Counties Manukau指省队名录。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t72101": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "吉斯伯恩区、尼尔森市和查塔姆群岛列在新西兰地区序列中。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t132448": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "基督城中央和东区分别成项，是议会选区的划分。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t208783": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "总列为议会选区，夹有毛利选区分组标题。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t89971": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "四个毛利席位与但尼丁各席位同现，指历史选区。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t167743": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "新西兰与Counties、北奥克兰并列，表明是国家及省代表队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t172290": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "高地人、飓风和莱斯特虎均为橄榄球队，地区名标识所属队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t163756": {
+   "state": "oneof",
+   "readings": [
+    "r1",
+    "other"
+   ],
+   "tg": "unsure",
+   "sv": "yes",
+   "why": "五个名称既可指地区，也用于同名省队，缺少区分线索。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t173006": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Hanan Shield XV与新西兰队将塔拉纳基限定为参赛队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t140481": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "北港和Counties Manukau与丰盛湾并列，符合新西兰省队名单。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t63887": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "普通与毛利选区间混有Electorate字段名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t83637": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "北港、Counties Manukau和怀卡托同列为省际球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t115574": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "查塔姆群岛、亚南极群岛与南北岛地区均为新西兰地理范围。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t52466": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "北地和丰盛湾指同一地区，其余跨国且含湖泊、国家等层级。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t86493": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "南北岛和丰盛湾等是地区，Nelsonian等居民称谓也混入。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q15_t89986": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "东部毛利席位与惠灵顿郊区席位表明是按选区列地名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t3937": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "科莫、普罗帕特里亚与巴里均是意大利足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t19012": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "罗马、尤文等俱乐部末尾混有TOTALS。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t223779": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "国际米兰与切沃说明巴里和桑普多利亚均是球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t199739": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "基耶蒂、都灵等球队之外还列有生涯总计。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t185533": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "连写的布拉格斯巴达和米兰等指跨国足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t3454": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "利沃诺、卢凯塞与桑普多利亚同为意大利联赛队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t128094": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "古比奥、萨索洛与佩斯卡拉等均为意大利职业球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t68947": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "卡塔尼亚与巴勒莫同列，巴里也是意大利俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t45870": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "大写INTER与尤文、莱切均为球队标识。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t168690": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "纽卡斯尔联、布达佩斯捍卫者和阿韦利诺均指足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t102754": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "河床、巴塞罗那等效力球队后有共有的生涯合计。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t128091": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "奇塔代拉、克罗托内和桑普多利亚均为意大利球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t34534": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "普罗韦尔切利、热那亚与桑普多利亚是意大利足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t119287": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "维琴察和帕尔马等是队名，TOTALS是汇总项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t199530": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "特雷维索及多支租借队同列，另含两种合计，仅队名重合。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t188656": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "沙尔克、马里博尔与桑普多利亚均指欧洲足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t115002": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "皇马、拜仁等欧洲队使摩纳哥可确定为足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t19343": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "曼托瓦、斯帕尔和桑普多利亚均为意大利联赛队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t2309": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "亚历山德里亚、威尼斯与巴里同为足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t221268": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "维琴察、维罗纳及巴勒莫表明巴里也是俱乐部名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t19013": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "福贾、比萨等意大利球队之后列有汇总项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t102394": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "切塞纳、切沃与巴里均为意大利足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t4881": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "佩斯卡拉、锡耶纳与桑普多利亚列为联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t42795": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "里米尼、蒙扎及重合的三队均为意大利俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t26784": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "莱斯特城与意大利效力球队并列，共有项另含生涯合计。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q17_t41654": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "安科纳、科森扎与巴里同为意大利联赛俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t120374": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "国际米兰、罗马与桑普多利亚均是男子足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t192180": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "热那亚、普罗帕特里亚与众多意大利历代球队同列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t13986": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "维琴察、斯帕尔与巴里等均指意大利俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t4779": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "莱尼亚诺和卢凯塞与桑普多利亚均是足球队名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t209917": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "巴里、皇马和米兰是球队，另有非共有的生涯合计。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t220326": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "梅赫伦、不来梅与桑普多利亚同为欧洲足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t35736": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "圣洛伦索等租借球队之末有Total，共有项是桑普多利亚。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t102397": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "卡利亚里、卡塔尼亚与巴里并列为联赛足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t16921": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "布拉加、奥尔堡与桑普多利亚均是欧洲俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t128097": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "尤韦斯塔比亚、古比奥和巴里均指意大利球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t13987": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "莱科、帕多瓦和桑普多利亚是意大利足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t213487": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "都灵、恩波利和重合的阿韦利诺均是俱乐部队名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t217356": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "雷吉亚纳、科森扎与巴里属于意大利足球联赛体系。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t13943": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "亚历山德里亚、的里雅斯特与巴里均为足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t221267": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "福贾、瓦雷泽与桑普多利亚均指意大利联赛队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t28584": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "巴伊亚、拜仁和摩纳哥等名称构成跨国足球队名单。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t68944": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "锡耶纳、切沃与桑普多利亚均是意大利俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t3255": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "萨勒尼塔纳、摩德纳与巴里等都是意大利球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t172565": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "赫尔辛基、布隆德比与桑普多利亚列为欧洲俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t15233": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "曼托瓦、墨西拿与巴里均是意大利联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t44363": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "阿韦利诺、热那亚等球队间插有第一至第三轮标题。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t41655": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "莱切、特尔纳纳和桑普多利亚指意大利足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t40100": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "洛杉矶银河和拜仁等俱乐部与巴里同列，摩纳哥用全称。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q17_t40103": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "汉堡、流浪者和皇马与巴里均为职业俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t3772": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Mirrorsoft、Taito与世嘉均是游戏开发发行商。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t3776": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉、Technos Japan等游戏公司中夹有问号占位。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t215661": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "任天堂、SNK、诺基亚等游戏平台厂商也参与游戏发行。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t133769": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "游戏工作室间夹有Robert Busey等个人署名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t57652": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉与雅达利属于游戏公司，Hyperkin等以兼容机硬件为主。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t107703": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "SCEE、科乐美、THQ等都是游戏发行机构。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t215660": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "任天堂、世嘉等游戏商与松下等以主机硬件入列的厂商并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t3778": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Graftgold、EA Sports及重合的四家公司均为游戏业署名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t22072": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉与全日空、日本铁路等跨行业机构并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t220596": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "光荣、哈德森、南梦宫和卡普空均为日本游戏公司。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t182440": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "任天堂、雅达利、NEC等主机厂商也经营电子游戏发行。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t3769": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "南梦宫与雅达利等开发商中夹有未知署名问号。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t204816": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "动视、世嘉与Sonic Team等内部开发团队或品牌并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t124428": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "丰田、高盛与世嘉、Nexon等游戏公司混列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t25616": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Gameloft、Digital Leisure等与世嘉同为游戏开发发行商。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t129988": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Jaleco、Kemco和卡普空等均为游戏公司。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t180471": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "卡普空、Rare等开发商与设计师Al Lowe并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t129990": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Sunsoft、育碧、Natsume与卡普空均参与游戏制作发行。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t212504": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "日本企业名录兼有世嘉、史克威尔艾尼克斯及银行、铁路公司。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t63281": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Data East、光荣和卡普空等均见于游戏厂商署名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t171956": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Marvelous AQL、光荣特库摩与卡普空是游戏公司。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t130032": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Arc System Works和Hamster等与卡普空同属游戏厂商。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t212519": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "卡普空和Cave是游戏商，同列还有相机公司及地方银行。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t3774": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Epyx、艺电和Codemasters等均是游戏制作发行商。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t167713": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "卡普空等独立公司与任天堂R&D1等内部研发部门同列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q27_t36416": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "雅达利、SNK与世嘉均为游戏平台厂商，也参与游戏发行。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t89879": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "世嘉和游戏开发公司与Team Ico等内部团队及联合署名并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t94511": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Imagic、Tigervision与派克兄弟都是早期电子游戏发行商。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t21982": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Wii、NES及Windows指运行平台，Sega在此代指平台。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t167712": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Tozai、特库摩光荣和卡普空均属游戏开发发行企业。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t84751": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Codemasters与动视等为游戏公司，另列广告公司智威汤逊。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t180475": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "卡普空及多家游戏厂商署名中夹有未知项(?)。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t130157": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Hamster、Enterbrain及史克威尔艾尼克斯均参与游戏发行。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t36413": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "索尼电脑娱乐、任天堂与世嘉等均涉足主机和游戏发行。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t171958": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Arc System Works、Tozai和卡普空都是游戏厂商。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t215547": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "Midway等公司与任天堂EAD部门及联合制作单位并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t63280": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Westwood、Ocean和卡普空等是电子游戏制作署名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t54272": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Interplay、Game Freak与世嘉、卡普空均为游戏企业。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t180478": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Sierra、Eurocom以及按平台合列的公司均为游戏制作发行署名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t204817": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "艺电、动视与世嘉为游戏公司，EA Sports Big为旗下品牌。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t130037": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "科乐美、光荣特库摩及重合的两家均是游戏厂商。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t63285": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Probe与Beam、Game Freak等同为电子游戏开发商。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t133770": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉、卡普空等游戏厂商中夹有Unknown与TBA。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t36414": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "雅达利、任天堂、索尼电脑娱乐等都参与主机及游戏业务。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t215659": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉、任天堂等游戏商与Magnavox等主机硬件厂商同列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t141181": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "卡普空、Valve等开发商与任天堂EAD内部部门并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t89880": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Atlus、世嘉及合列的地区发行商均是游戏厂商署名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t84750": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Firaxis、Treyarch与Midway均为游戏开发公司。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t180473": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Sierra、WayForward和卡普空均可关联游戏开发资料。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q27_t36415": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "世嘉、任天堂、索尼电脑娱乐等均为游戏业企业。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t32392": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "印第安纳波利斯、南本德等是印第安纳州城镇，Berne也是当地城市。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t169208": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "单列或斜线并列的瓦莱、乌里等均指瑞士州，组合项需拆分。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t104440": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "乌里、施维茨等州名与全国层级Switzerland并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t182958": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "斯波坎谷、罗伯茨角等是华盛顿州地方，Berne也是聚落名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t127701": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "苏黎世、伯尔尼等瑞士州之后夹有Overall汇总项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t219409": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "提契诺和图尔高是瑞士州，同列还含托斯卡纳等外国地区。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t195825": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "两个阿彭策尔等为州，末行瑞士为国家。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t36128": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "格劳宾登、瓦莱等均是州，逗号项合列两个州。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t66744": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "瑞士州与欧洲国家、市镇及总计、破折号混列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t79424": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "从阿尔高到苏黎世均为瑞士州，Grisons也是格劳宾登。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t87099": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "多个名称明写Canton，末行Switzerland为全国层级。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t73832": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "奥尔巴尼、萨拉托加泉等指纽约州地方，Berne是当地镇。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t73539": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "多数为单州或跨州组合，部分边境项还并列法国、意大利。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t224071": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "伯尔尼、瓦莱与两州组合都是瑞士州名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t104439": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "两个巴塞尔州、汝拉及沃州均属瑞士州级区划。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t48347": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "格拉鲁斯、楚格及两个阿彭策尔构成瑞士各州名录。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t49232": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "提契诺与若干瑞士州混在世界各地不同层级的行政区及湖泊中。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t73542": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "提契诺等单州重合，但部分组合将瑞士州与邻国并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t219417": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "格劳宾登是瑞士州，另有加斯科涅、两个加利西亚等欧洲地区。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t120745": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "瓦莱州与伊普尔等城市及待定标记TBA混排。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t3815": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "塔纳罗河、塞西亚河表明Ticino指提契诺河。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t100335": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Grisons、St-Gall与提契诺、瓦莱共同指瑞士各州。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t66741": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "伯尔尼等瑞士州与安道尔等国家及地方组合混列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t31727": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Basel-City和Basel-Country等是瑞士州的不同写法。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t52464": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "瓦莱和伯尔尼州与外国各级行政区、湖泊及公园混列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q1_t129735": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "柏林－华沙快车与多趟Talgo列车同列，Ticino是列车名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t159344": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "提契诺和日内瓦州与外国地区及塞尔维亚人等族群混列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t228140": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "La Suisse、Simplon与Général-Guisan指日内瓦湖船队，Valais为船名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t218519": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "泰晤士河、台伯河等将Ticino限定为河流。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t104438": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "Espace Mittelland与瑞士西北是统计大区，提契诺也按大区列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t109194": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "提契诺等州名后混入有效票、空白票及绝对多数等统计行。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t219413": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瓦莱、沃州与威尼托、旺代等欧洲地区并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t52465": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "格劳宾登为瑞士州，其他项跨多国行政层级且包括湖泊。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t37833": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "阿尔高、施维茨、内阿彭策尔等都是瑞士州。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t169804": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "全列州名后另有带前缀的瑞士全国项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t163456": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "瑞士州仅为一组，其他组包括国家、属地和外国省州。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t115593": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "州名末尾混有关于当选者及联邦总理府来源的脚注。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t208593": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "乌里等为瑞士州，巴塞尔等按历史组合并注明分州。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t176476": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "格劳宾登与提契诺有时合列，其余名称也是瑞士州。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t213125": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "沃州等州名间夹有法国地点说明及军用机场标题。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t175883": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "乌里、瓦莱等州与城市、历史地区及来源说明并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t19226": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "韦恩堡、迪凯特与Berne同为印第安纳州地方。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t73545": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "伯尔尼等州可直接对应，部分格子跨州甚至合列意大利。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t136366": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "索洛图恩、卢塞恩与瓦莱均是瑞士州，阿尔高有拼写变体。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t216377": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Appenzell AI与AR指两个州，末行另有连任脚注。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t71223": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "巴塞尔城乡两州与伯尔尼、提契诺均指瑞士州。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t115592": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "两个巴塞尔州等指州级区域，末行另列全国。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t200891": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Graubünden与Grisons是同州异名，整列仍属瑞士州。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t57805": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "两个阿彭策尔用简称，州名之后还列有国家瑞士。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q1_t49572": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "从苏黎世、伯尔尼至日内瓦、汝拉均为瑞士州。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t278": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "四省与凯里、梅奥等下属郡并列，地理层级混合。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t126184": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "伦敦黄蜂、鱼鹰与图卢兹表明Leinster是橄榄球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t66664": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Esher RFC和康沃尔海盗与四支爱尔兰省级橄榄球队同列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t128733": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Phoenix、Pembroke与The Hills表明Leinster是板球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t126178": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "撒拉逊人、莱斯特虎等组合为球队履历，芒斯特指橄榄球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t71167": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "卡尔古利、莱奥诺拉等西澳矿区地点表明Leinster是当地城镇。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t126173": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "莱斯特虎、法兰西体育场与阿尔斯特等均为橄榄球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t52466": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "伦斯特和康诺特为地理省，其他项跨国且含湖泊和国家。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t52839": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "西威尔士十五人队与野蛮人队同现，芒斯特和阿尔斯特指标队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t221045": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "泰坦尼克、卢西塔尼亚与玛丽皇后等均为船名，Leinster也指船。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t192792": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "北安普顿圣徒与伦敦黄蜂将三个爱尔兰省名限定为球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t100846": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "格拉斯哥勇士和埃布韦尔与四支爱尔兰省队同列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t4481": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "卡迪夫蓝与纽波特龙是橄榄球队，四省名也代表球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t74320": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "黑德兰港、卡尔古利等为西澳城镇，布鲁姆一项还夹杂年份。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t174524": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "南方国王、图隆与伦斯特列为橄榄球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t43875": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "绯红、鱼鹰和格拉斯哥勇士表明爱尔兰四名均指省队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t37268": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "四个爱尔兰省与加拿大省、美国州等世界各地的区划并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t71171": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "黑德兰港与芒特马格尼特说明Leinster为西澳矿镇。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t43793": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "多项合列球队及第二段任期，伦斯特指履历中的橄榄球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t126176": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "莱斯特虎与巴斯、伦敦黄蜂等组合说明芒斯特是球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t206170": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "边境掠夺者和纽波特龙与四支爱尔兰橄榄球省队并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t51371": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "芒斯特、阿尔斯特为省，另有伊利湖、海地等异类地名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t169196": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "野蛮人、法国B队及大学队说明爱尔兰省名在此均指代表队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t151816": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "彭布罗克、梅里昂等是爱尔兰板球俱乐部，伦斯特也是队名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t43791": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "贝纳通特雷维索、丑角与爱尔兰省队均指橄榄球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q4_t172290": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "高地人、飓风与莱斯特虎均为橄榄球队，伦斯特也是队名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t3986": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "格拉斯哥勇士与拉内利绯红使四省名可定位为球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t128195": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "沃林斯敦、北唐与Railway Union将伦斯特定位为板球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t172906": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Pontypool RFC与野蛮人队同现，四省在此为橄榄球代表队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t173033": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "威尔士B队及Neath RFC表明康诺特等指橄榄球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t126182": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "芒斯特与撒拉逊人合列，是橄榄球队的组合署名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t3984": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "鱼鹰与卡迪夫蓝均为橄榄球队，四省名也指参赛队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t150865": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "伦斯特为省，但同列含外国州省、都会区和城市。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t217993": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "意大利斑马与贝纳通特雷维索同四支爱尔兰省队并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t126174": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "图卢兹、伦敦黄蜂及阿尔斯特均为欧洲橄榄球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t99769": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "Aironi与绯红表明四省名指同一赛事体系的球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t188583": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "都柏林单列且康诺特与阿尔斯特合并，配合语言区指欧洲议会选区。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t59914": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "蒙特利尔东西区与魁北克上下城区并列，Leinster是加拿大历史选区。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t106230": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "布里真德RFC与斯旺西等橄榄球队将四个省名限定为队名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t154231": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "爱丁堡、斑马及卡迪夫蓝与爱尔兰四省代表队同列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t126180": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "多格合列橄榄球俱乐部，芒斯特和阿尔斯特也是球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t146685": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "加斯佩、蒙特利尔县及三河市指加拿大选区，伦斯特为同名选区。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t4486": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凯尔特勇士、边境掠夺者和四省名均指橄榄球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t54516": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "撒拉逊人、黄蜂及Dragon CrossFit均为参赛队伍标识。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t57318": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "野蛮人、联合军队与加州明星队表明芒斯特是比赛代表队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t103345": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "橄榄球俱乐部列夹有Club表头和截至日期。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t4479": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "爱丁堡枪手和格拉斯哥勇士与四支爱尔兰省队并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t176333": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "埃克塞特酋长、墨尔本叛逆者与伦斯特均是橄榄球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t209678": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "魁北克上下城和蒙特利尔东西区说明伦斯特指加拿大选区。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q4_t173100": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "意大利A队和野蛮人队同列，康诺特等省名指橄榄球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t47390": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "网络、内存可对照配置，相机、通知、短信则是手机功能。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t185668": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "处理器和操作系统是通用配置项，但尺寸、重量属于整机规格。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t132829": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "显卡、声卡与硬盘空间均为需求字段，Macintosh为平台分组。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t63804": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "CPU与内存为配置项，图片、美国上市时间等是产品资料字段。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t108404": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "系统需求项目后另列Macintosh平台名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t43010": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "声音硬件与CPU等是配置要求，OS X指具体平台。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t186686": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "硬盘空间、网络等需求项目与Win32平台名并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t189497": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "CPU、GPU、内存可对应配置，但主机售价及销量是商业信息。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t158201": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "网络和显卡等要求后列出具体平台OS X。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t186776": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "笔记本规格含CPU与内存，也含摄像头、机身尺寸和重量。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t189954": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "主机对照含CPU等硬件指标，还列商标、销量和零售价。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t90351": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "触摸屏、相机和消息是手机特性，仅网络和内存等配置项相通。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t184968": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "输入设备等是需求项，两种游戏平台名作分组，Mac OS X也重合。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t185394": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "主机规格中CPU和内存可比，售价与畅销游戏属于产品资料。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t77394": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "配置要求含显卡、网络等，Mac是夹在项目中的平台名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t215056": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "CPU、显卡与介质为需求项目，Mac OS指具体操作系统。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t134688": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "内存等是系统需求字段，重合的Mac OS X是平台分组。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t215457": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "手机参数包括CPU及内存，也列视频通话和一键通等功能。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t37980": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "图形硬件等是配置要求，共有项中Mac OS X充当平台标题。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t179660": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "音效硬件、网络等为要求字段，Macintosh则是平台标签。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t144269": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "CPU、内存与音视频为配置项，厂商与热门游戏另指主机资料。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t166129": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "主机资料兼有硬件项及停产日、销量等非需求字段。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t100978": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "CPU与显卡等配置字段后列有Mac、Linux两种平台。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t121492": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "声音硬件与内存等指配置要求，末项Mac为平台。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t31957": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "网络、音频等是系统要求项目，Mac标识平台分组。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q6_t201119": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "硬盘空间、声音硬件等是需求项，Mac为平台名称。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t145009": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "CPU、显卡等需求字段与OS X、Linux、Android平台并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t157383": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "配置项之外列出两种平台，其中Mac OS X也是共有分组项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t159425": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "声卡与内存等为系统要求，OS X指具体平台。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t141673": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "CPU、磁盘和显卡等字段之外列有Macintosh。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t132830": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "网络与音效硬件等需求项目后接Macintosh平台标签。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t82857": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "输入设备与介质是配置字段，Mac OS标识适用平台。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t120320": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "CPU和网络可对照配置，GPRS、通话时长等为手机产品参数。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t218091": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Macintosh夹在声音硬件与硬盘空间等配置字段之间。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t101184": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "处理器、内存、声卡等配置项目之后另列Mac平台。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t95855": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "CPU和操作系统等是配置，上市价、型号与碳排放是产品指标。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t141671": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "显卡、声卡和磁盘空间是需求项，Macintosh为平台分组。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t26756": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "手机规格含CPU及系统，也有镜头盖、待机时间等专属参数。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t113694": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "输入设备及网络等是要求字段，OS X与Linux为平台。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t67267": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "处理器、内存与网络可比，公司、应用商店及产国是产品信息。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t143615": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Linux为具体平台，其余为处理器、存储和音视频要求。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t45873": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "设备规格兼有内存、系统与图片、发布日期等展示字段。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t210817": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "介质、输入设备为需求项，重合的Mac OS X是分组标签。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t47441": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "网络和内存也属配置项，短信、通知和相机指手机功能。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t225003": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "显卡、网络等需求项与两种系统名混列，共有Mac OS X分组。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t20178": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "手机硬件中CPU可比，同时列有铃声、通话和待机等功能。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t73856": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "CPU、内存可对应需求，侧键、收音机与电池寿命指设备规格。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t133674": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "操作系统、显卡和声音硬件是要求项目，Macintosh是平台名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t128539": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "MS-DOS是平台标签，CPU、内存、硬盘空间是要求字段。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q6_t95856": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "芯片、内存等配置与上市日期、排放量、型号等产品字段混排。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227157": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Horizon、Patriot及Big Ten都是美国大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t3921": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Pacific-10、Big Eight与Metro指美国大学校际联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227139": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "ECAC North Atlantic与Ohio Valley等同属大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t228258": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "常春藤、Conference USA和Big 12都是校际体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227127": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Eastern 8和Trans America与太阳带均为大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227143": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "American South、Patriot与Atlantic 10均是校际联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t2278": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "ACC、SEC等缩写与密苏里河谷联盟全称并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t4035": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "North Star、Pacific-10和Big Ten属于美国大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t214037": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Mountain West与Pacific-12等都是美国大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t2025": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "常春藤、SEC等是联盟，共有的Independent表示无联盟归属。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t153399": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "常春藤、Horizon与Summit等均是美国大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t6568": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Pacific-10与Western Athletic等和Big Eight同为大学联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227151": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "America East与Trans America等均为校际体育联盟名称。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t2415": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "MAAC、High Country和Great Midwest等均是大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227147": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "American West、Great Midwest与Metro均为校际联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227125": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "MEAC、Eastern 8与太阳带共同指美国大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227141": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "American South与Pacific-10均与密苏里河谷等校际联盟并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t172607": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "WAC、SWAC与Horizon等均指美国高校体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t139191": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "ACC、Big Ten等为联盟，Independent是重合的独立参赛标记。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227131": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "多数为联盟，Ivy League Playoff则特指常春藤附加赛。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t105118": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "WCC、Patriot及大西洋十校都是大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t2132": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "Western Collegiate等是联盟，重合的Independent为无所属标记。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t170008": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "EIWA、EWL等校际联盟中混有重合的独立参赛标记。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t6567": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Great Midwest、North Atlantic与Big Eight是校际体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t40019": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Conference USA、Colonial与俄亥俄河谷都是大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q13_t227149": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Patriot等为大学联盟，Ivy League Playoff指附加赛。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t194481": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "Big East与SEC是联盟，重合的Independent为独立参赛标记。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t112158": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Great West等为联盟，另含独立参赛及Overall汇总项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t105647": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Big East及Pac-12附有更名信息，均是校际联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227135": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "ECAC North Atlantic、Trans America等为大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t2131": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "SEC等缩写和Ohio Valley全称均指大学校际联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t3875": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Pacific-10、American South与Big Eight均为校际联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t3920": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "大西洋十校等联盟之中，Independent表示无联盟归属。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t36649": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "Horizon、Ivy等为校际联盟，共有的Independent是参赛状态。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227133": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "ECAC North、Eastern 8和Metro等均为历史大学联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t9": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "part",
+   "why": "SEC和ACC等是大学联盟，重合项还包括独立参赛标记。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t154978": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Big East/AAC与Mountain West等都是美国大学体育联盟名称。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227153": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "America East、Patriot及Trans America共同指校际联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t75751": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Horizon、Summit、WCC及太阳带均是大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227155": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Atlantic Sun、Mid-Continent与Pacific-10均为联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227129": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Eastern 8与ECAC North为联盟，常春藤附加赛是赛事名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t4036": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "North Star和American South与大十联盟均为大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t86697": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "C-USA、SWAC等缩写与常春藤等联盟全称并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t36648": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Patriot League、Ivy Group与SoCon均指大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t34474": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Great Midwest、North Atlantic等与联盟全称和缩写同列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t163724": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Big Ten等为单个联盟，最后一项是多联盟的统称。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t4106": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "American South、Metro Atlantic与Patriot均是校际联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227145": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Great Midwest与Big Sky等是美国大学体育联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t86544": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "OVC、MVC与常春藤等均是大学体育联盟的简称。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q13_t227137": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "ECAC North Atlantic、Metro和太阳带等同属校际联盟。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t177494": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "米亚尔比、马尔默与AIK均是瑞典联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t5729": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "马尔默、赫尔辛堡与哥德堡等六项均为瑞典足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t160820": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "哈马比、兰斯克鲁纳等球队末尾混有League汇总标签。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t57794": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "布鲁马波卡纳、特雷勒堡与GAIS同为瑞典球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t20455": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "恩雪平、松兹瓦尔与哥德堡均属瑞典足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t30029": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "永斯基、北雪平和埃尔夫斯堡等都是瑞典足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t35046": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法尔肯贝里、瓦尔贝里和兰斯克鲁纳均为瑞典球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t162436": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "哥德堡与马尔默是瑞典队，其他还有拜仁等外国俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t228283": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "埃斯基尔斯蒂纳、斯莱普纳与韦斯特罗斯都指瑞典球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t141082": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "众多瑞典IFK俱乐部与明确带Fotboll的球队并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t107676": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "马尔默FF、盖夫勒及斯莱普纳等按俱乐部简称列出。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t138382": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "奎维丁、吕勒奥与北雪平均为瑞典足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t52430": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "西弗勒伦达、哈马比与GAIS同为瑞典队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t38209": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "IFK马尔默与韦斯特马尔姆、奥尔格里特同属瑞典足球。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t138402": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "布拉格、卡尔马与哥德堡等均为瑞典联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t52427": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "桑德维肯和Stattena与兰斯克鲁纳均为瑞典足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t102236": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "特罗尔海坦、韦斯比联与北雪平均指瑞典俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t33912": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "赫根、哈马比和北雪平均为瑞典足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t160522": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "瑞典俱乐部米亚尔比等之后混入League一项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t9416": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "卡尔马、特雷勒堡和兰斯克鲁纳均是瑞典足球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t146171": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "哥德堡、乌德瓦拉及不同城市的FF队名均属瑞典足球。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t23521": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "尤尔加登与兰斯克鲁纳、北雪平均是瑞典联赛队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t91216": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "奥特维达贝里、布鲁马波卡纳与埃尔夫斯堡均属瑞典足球。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t113958": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "西里安斯卡、米亚尔比及GAIS皆为瑞典球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t113954": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "赫根、盖夫勒等简称和IFK哥德堡同指瑞典俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q18_t9622": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Stattena和尤尔加登与斯莱普纳均为瑞典足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t382": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "IK City、IFK马尔默与乌德瓦拉同为瑞典球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t160520": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "赫根、米亚尔比与哥德堡列为瑞典联赛俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t160826": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法尔肯贝里、瓦尔纳莫和GAIS属于瑞典足球。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t107386": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "单列及逗号组合均为瑞典足球队，如马尔默与哥德堡合列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t228294": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "哈马比、厄斯特和奥尔格里特同为瑞典足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t91215": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "盖夫勒、卡尔马与埃尔夫斯堡等为瑞典联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t137926": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "松兹瓦尔、西里安斯卡与北雪平都是瑞典球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t40843": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "哈马比、IFK马尔默及斯莱普纳均为瑞典足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t52429": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "哈尔斯塔哈马尔与马尔默两队、兰斯克鲁纳均属瑞典足球。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t57793": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "布鲁马波卡纳、尤尔加登与奥尔格里特是瑞典俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t137929": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "马尔默等为瑞典足球队，末行League是联赛汇总项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t160821": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "阿西里斯卡、瓦尔贝里与兰斯克鲁纳均为瑞典球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t137930": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "埃尔夫斯堡、赫根和马尔默同列为瑞典联赛队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t5728": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "奥特维达贝里和厄斯特与AIK均是瑞典足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t68507": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法斯贝里、布吕奈斯和斯莱普纳为瑞典历史足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t180803": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "法尔肯贝里、厄勒布鲁与北雪平均为瑞典俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t160523": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "卡尔马、哈姆斯塔德和哥德堡同属瑞典联赛。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t210498": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "北雪平与AIK属于瑞典队，另有巴萨、米兰等外国队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t138366": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "维斯比、松兹瓦尔与哥德堡均指瑞典足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t34429": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "GAIS等瑞典队仅占一部分，另有皇马和尤文等欧洲球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t113957": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "特雷勒堡、米亚尔比与赫尔辛堡均属瑞典足球。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t52428": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "桑德维肯、雷德贝里斯利德与斯莱普纳为瑞典俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t60124": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Råå、代格福什及兰斯克鲁纳均是瑞典足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q18_t146208": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "BK Kenty和布拉格与重合的哥德堡等均为瑞典球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t57766": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-Eighth、Interchange及第十八人均符十三人制阵容。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t7088": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "2nd Row与Lock分列且有第十八人，指十三人制阵容。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t176332": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "八号位、侧翼及飞半组合识别为十五人制橄榄球位置。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t204492": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-eighth与Halfback及轮换替补同现，指十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t174498": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Flanker及Fly-half/Centre是十五人制的位置与兼任写法。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t56481": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-eighth、Loose forward和轮换替补指十三人制位置。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t174536": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Flanker和Lock分列并配Scrum-half，属十五人制阵容。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t86599": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Lock与Second Row分别列出并有Interchange，符合十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t7092": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-Eighth、Halfback与2nd Row对应十三人制各位置。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t161739": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Stand Off与Loose Forward / Lock直接对应十三人制位置。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t42206": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Stand-off、Loose forward及板凳替补共同指十三人制阵容。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t176330": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Flanker与Fly-half及兼任中锋，均是十五人制位置。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t174539": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Flanker/No. 8说明是十五人制前锋位置体系。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t26795": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-eighth到Interchange及教练是十三人制阵容角色。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t210331": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-eighth和替补轮换与Lock并列，为十三人制球队配置。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t174504": {
+   "state": "oneof",
+   "readings": [
+    "r1",
+    "other"
+   ],
+   "tg": "unsure",
+   "sv": "yes",
+   "why": "柱锋、锁锋、中锋等两制通用，缺少侧翼或轮换等区分项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t144295": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "2nd Row、Lock及Interchange并列，指十三人制阵容。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t50301": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Loose Forward配Second Row与Interchange，属十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t171522": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Stand Off与第十八人、轮换替补都是十三人制阵容用语。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t174545": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "多个八号位和侧翼组合是十五人制的位置标志。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t212341": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "八号位和Outhalf表明是十五人制，且列教练、经理、吉祥物。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t20587": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Stand Off、Loose Forward及Interchange标识十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t7084": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-Eighth与Halfback、轮换替补组合对应十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t130159": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Followers与Half Forward是澳式足球位置，亦列队长和教练。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t191152": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "第十八人配Five-eighth及Interchange，是十三人制阵容。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q38_t175505": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-eighth与轮换替补标明十三人制，经理也属阵容角色。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t189929": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "前排、第二排与Lock分列且有轮换替补，符合十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t177210": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-Eighth、第十八人与Interchange共同指十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t140866": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Stand-off与Loose Forward指十三人制，斜线表示兼任位置。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t6471": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Second Row和Lock分别列出并配Five-Eighth，是十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t25763": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-Eighth、Halfback与Lock构成十三人制阵容，含替补。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t193668": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Second-row、Lock及Interchange组合指十三人制球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t128329": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "第十八人与Five-Eighth、2nd Row列入同一十三人制阵容。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t174495": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Flanker和Fly-half与Lock并列，识别为十五人制位置。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t154770": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Stand Off、Lock和第十八人均是十三人制阵容用语。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t163758": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Stand-off与单列的Loose forward、Second-row指十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t26653": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-eighth和Halfback配第二排、Lock，属十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t154800": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Prop forward与第十八人、Interchange同列为十三人制角色。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t176338": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "八号位、侧翼和锁锋的兼任组合对应十五人制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t88380": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "两组前卫同义称法及Loose Forward / Lock直接对应查询位置。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t212344": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Number 8与Outhalf指十五人制，另列教练与经理角色。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t57762": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "轮换替补和第十八人与Five-Eighth同见，属十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t61576": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-eighth与独立的Second-row、Lock表明是十三人制阵容。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t174523": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Flanker与Fly-half表明是十五人制，另有后卫兼边锋。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t154772": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Stand Off、2nd-row与轮换替补是十三人制位置和阵容角色。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t64170": {
+   "state": "oneof",
+   "readings": [
+    "r1",
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "后排、锁锋、争球前卫与多位置兼任均可见于两制，缺少独有项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t7096": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "十八人、十九人候补配轮换替补与Five-Eighth，指十三人制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t174526": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "侧翼兼八号位、飞半兼中锋明确属于十五人制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t6478": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Five-eighth、Halfback及Interchange是十三人制标准组合。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q38_t174511": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "侧翼与飞半、争球前卫组合指十五人制球队位置。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t133550": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "配乐、协奏性作品和簧风琴曲与歌剧等同为作品类别。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t36488": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "管风琴与钢琴明确列为键盘作品子类，与合唱等并列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t147829": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "钢琴与锣、定音鼓、木琴同列，此处为乐器名称。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t158512": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "歌剧、室内乐、教学曲及声乐等是作品分类。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t50284": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "两支长笛、四支圆号等是配器清单，钢琴为具体演奏乐器。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t166591": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "电影配乐、管乐队及键盘作品都属曲目目录类别。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t81876": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "电吉他、曼陀林和钢琴为演奏乐器，未按作品分类。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t83397": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "室内乐、管弦乐与声乐、器乐构成作品分类。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t125114": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "钢琴、小提琴与作曲合列，指个人乐器或专业技能。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t46179": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "芭蕾、协奏性作品与钢琴曲等均为古典音乐目录类别。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t104443": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "萨克斯、舞蹈与教育等组合指专业或专长，钢琴指演奏专长。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t51101": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "室内乐、钢琴等是作品类别，Literature还包括文字著作。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t51130": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "键盘、合唱与声乐再细分为管风琴、宗教作品等目录类别。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t124848": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "长笛、单簧管和大提琴与钢琴同列，均为乐器。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t199182": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "歌剧芭蕾、钢琴二重奏与套曲均为音乐作品类别。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t198959": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "舞台作品与钢琴、声乐、管弦乐等同列作曲目类别。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t88472": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "原声吉他、贝斯和尤克里里表明钢琴是演奏乐器。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t112970": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "铜管合奏、配乐及芭蕾是按体裁或编制划分的作品。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t132126": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "管风琴和钢琴均注明键盘分类，与协奏、管弦乐同属曲目标签。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t51357": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "管弦、室内、钢琴、合唱和声乐构成作品编制分类。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t214954": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "吉他演奏、古乐及教会音乐并列，指音乐专业方向。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t61762": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "小提琴声部、竖琴和羽管键琴表明钢琴是乐团演奏声部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t47614": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "歌剧、管风琴曲与室内乐等构成古典音乐作品类目。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t119161": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "室内乐、管乐队作品及芭蕾等均为作品体裁或编制。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t159439": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "机械舞、柔术、变装与钢琴并列，表示才艺表演项目。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q43_t82781": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "电影配乐与协奏性作品、歌剧同列作音乐作品类别。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t114017": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "铜管乐队及室内器乐与合唱、歌剧同为曲目类别。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t33564": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "配乐、杂类与管弦、钢琴等均是作品目录中的分类。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t9723": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "室内乐、合唱等古典类别与爵士、商业音乐及广播配乐混列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t47936": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "舞台作品与钢琴、声乐和协奏性作品同为曲目类别。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t136581": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "舞台、管弦、室内乐与钢琴等均指作品分类。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t103754": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Orchestra与Stage、Chamber music并列，此处为作品编制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t198858": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "从土豆、公证人到扑克牌花色均为词义释文，Piano指钢琴本物。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t168387": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "主唱兼吉他、鼓手与贝斯等表示乐队成员的演奏分工。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t217936": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "舞台配乐、电影配乐、管乐及合唱等是作品类型。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t107544": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "配乐与管风琴、歌剧及协奏性作品共同组成曲目类别。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t96484": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "改编曲、教学作品与芭蕾、室内乐同属作曲目录。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t7735": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "钢琴、合唱和舞台作品等均按体裁或编制分类。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t98532": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "管弦加合唱、管弦加独唱等组合进一步细分作品编制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t124831": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "大号、上低音号与钢琴等均是具体乐器。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t124856": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "竖笛、巴松与小提琴等说明钢琴在此为乐器名称。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t51927": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "配乐、音乐情节剧与钢琴曲等均为古典音乐作品类目。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t106917": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Orchestra与Concertante、合唱等并列，表示管弦乐作品。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t124835": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "萨克斯、上低音号与管风琴和钢琴同列，分类对象为乐器。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t119908": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "键盘、改编曲及电影配乐同芭蕾等均是音乐作品类别。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t28524": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Chamber和Chamber music两种表述都与歌剧等并列作曲目类别。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t7200": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "舞台、协奏、管弦和钢琴作品是同一层级的目录类目。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t26062": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "室内乐、钢琴曲与声乐等六项均为音乐作品分类。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t124844": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "圆号、竖琴和长号将钢琴限定为演奏乐器。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q43_t140636": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "移植曲与改编曲、室内乐和合唱同列为作品类别。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t173461": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "阿讷西、阿斯克新城与蒙贝利亚尔指球队主场所在地。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t72263": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Lille OSC、摩纳哥与巴黎圣日耳曼明确指法国联赛队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t9784": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "巴黎圣日耳曼、朗斯和索肖等均为法国联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t9790": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "里尔OSC与巴黎圣日耳曼将梅斯、里昂等限定为队名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t194867": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "欧洲城市与电车线路说明混排，里昂等标识交通系统所在地。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t99252": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "巴塞尔／米卢斯、东京和纽约等是航线目的地，波尔多指城市。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t41344": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "PSG与摩纳哥俱乐部同列，勒阿弗尔等也是球队简称。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t41351": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "摩纳哥与巴黎圣日耳曼等二十项构成法国联赛俱乐部名单。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t37091": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "巴西利亚与雅加达带开航日期，和里尔等同为航点。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t173468": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "PSG、依云、索肖及其余参赛队均以俱乐部简称列出。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t148914": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "特鲁瓦、依云与巴黎圣日耳曼同为法国联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t148921": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "连写的巴黎圣日耳曼与索肖、布雷斯特均指足球俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t148922": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "依云、阿雅克肖等同巴黎圣日耳曼并列为法国联赛队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t178034": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "法国俱乐部名与布雷斯特、雷恩等俱乐部的预备队分列。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t126715": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "阿斯克新城、通布莱讷和蒙贝利亚尔是球场所在市镇。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t9789": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "连写的巴黎圣日耳曼与摩纳哥、欧塞尔等同为参赛俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t9786": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "Paris SG、AS Monaco表明洛里昂等是法国足球队简称。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t101739": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "阿尔勒－阿维尼翁、摩纳哥与巴黎圣日耳曼均为联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t177443": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "丰维耶注明位于摩纳哥，加上阿讷西可确定是主场地点。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t101742": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "阿尔勒－阿维尼翁与巴黎圣日耳曼将重合地名限定为队名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t72266": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "PSG与摩纳哥并列，布洛涅、格勒诺布尔等也指球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t72270": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "巴黎圣日耳曼、索肖与洛里昂等均为法国联赛俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t148917": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "依云、巴黎圣日耳曼与兰斯等俱乐部列作联赛球队。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t206809": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "兰斯体育、巴黎竞技和摩纳哥均明确为法国联赛俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t148915": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "通布莱讷与阿斯克新城对应球场所在城市，里昂等也是地名。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q44_t173469": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "连写的巴黎圣日耳曼及索肖、依云等均为法国联赛队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t212637": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "巴黎荣军院、旧教座所在地等并列，里昂指法国城市。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t51976": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "圣雷米等附有所在省，波尔多和里昂同指市镇。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t126714": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "巴黎圣日耳曼、依云与第戎等同为法国联赛俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t41346": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "PSG与摩纳哥标明是足球队，南特等也是队名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t18133": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "巴黎、马赛、里昂依次与艾克斯等城市并列，指法国城市。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t53807": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "甘冈、巴斯蒂亚等法国球队与皇马、拜仁等外国俱乐部并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t173463": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "巴黎圣日耳曼、摩纳哥与依云等是同一联赛体系的俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t126720": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "巴黎圣日耳曼连写，布雷斯特、索肖等同列为足球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t68782": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "里昂奥林匹克、兰斯体育与摩纳哥均明确为法国俱乐部。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t72261": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "欧塞尔、朗斯与PSG同列，是法国联赛球队名单。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t91320": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "南特与里尔有细到街名的条目，巴黎细分区号，均指地点。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t173460": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "依云、巴黎圣日耳曼和AS摩纳哥等均指法国联赛队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t41039": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "普罗旺斯、洛林与城市组合并列，重合名称指地理位置。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t212636": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "法国军中教长区和联名教区表明里昂等是教区名。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t198635": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "贝桑松、夏隆等与巴黎并列为法国旧大区首府城市。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t76582": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "大量巴黎郊区与海外市镇同列，阿雅克肖等均指法国市镇。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t13598": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "巴黎、马赛与普罗旺斯艾克斯等组成法国大城市序列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t53641": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "里尔与里昂为法国队，名单亦含沙尔克、尤文等外国球队。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t177520": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "维勒班、蒙特勒伊及卡宴表明是法国本土和海外市镇。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t41350": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "巴黎圣日耳曼与索肖等俱乐部同列，摩纳哥用简称。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t188526": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "凡尔赛与法兰西堡等市镇同列，部分市名附脚注。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t173923": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "PSG、索肖和依云标明其余地名也是法国联赛队简称。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t70809": {
+   "state": "mixed",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "卢尔德等为欧洲宗座圣殿所在地，另夹有意大利名单指引。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q44_t101740": {
+   "state": "clear",
+   "readings": [
+    "other"
+   ],
+   "tg": "diff",
+   "sv": "yes",
+   "why": "丰维耶、通布莱讷与蒙贝利亚尔说明列出的是主场所在地。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t32839": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "封锁大臣、军需大臣与财政大臣等均为英国政府历史官职。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t69111": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "北爱尔兰事务大臣、国防采购国务大臣与王室官职同属英国任命岗位。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t26560": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "济贫委员会主席与爱尔兰事务首席秘书等为英国历史政府职位。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t76462": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "军械署长、铸币局长与下院领袖等是英国历史政府官职。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t16937": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "爱尔兰总督、济贫委员会政务次官及侍从均为英国历史任命职务。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t103193": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "经济事务、技术及社会保障各部大臣和次官组成英国政府职务表。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t18615": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "首相兼上院领袖、爱尔兰大法官与财政职务均属英国历史政府。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t19634": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "海军大臣、军械署及王室侍卫等职位指向英国历史政府体系。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t7218": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "飞机生产、战时运输和印度缅甸事务大臣均为英国战时政职。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t70607": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "管制委员会联席秘书、军械署长与财政大臣同属英国政府职位。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q45_t94548": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "技术合作大臣、航空大臣与苏格兰法律官员等均属英国政府职位。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t172587": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "英国海军大臣与加拿大民兵及国防部长等自治领职位并列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t93087": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "内政兼威尔士事务、物资大臣及王室财务官都属英国历史任命职务。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t188378": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "军械署长、财政大臣等政职之外另有王座法庭首席法官。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t17991": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "国防协调、自治领与矿业等大臣及次官均为英国历史政职。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t25635": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "首相兼上院领袖、济贫委员会主席及宫廷职务属英国历史官制。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t76790": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "不管部大臣兼上院领袖、森林事务首席专员等是英国历史政府职位。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t26056": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "地方政府委员会、贸易委员会的政务职与海军大臣同属英国政府。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t7215": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "经济战大臣、驻中东大臣与战时运输大臣均为英国战时政府职位。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t19098": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "财政部政务次官兼下院党鞭与上院党鞭等是英国政治任命职务。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q45_t7359": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "上下院政府党鞭、海军部政务及财务秘书等均为英国任命职务。",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t218157": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "战争与殖民地事务大臣、军械署长及王室侍从均属英国历史官制。",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t16965": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "首相兼第一财政大臣、济贫委员会次官等是英国政府职位。",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t211342": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "物价及消费者保护大臣、海外发展大臣和北爱事务大臣均属英政府。",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t6861": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "国家遗产大臣、铁路与公路大臣及苏格兰法律官员为英国政职。",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t189460": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "海军大元帅、军械署财务官及内政大臣兼下院领袖为英国官职。",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t217169": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "自治领、印度、矿业和陆军事务各项均为英国历史政府职位。",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t69102": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "枢密院议长兼副首相和上院领袖等兼衔指向英国政府任命。",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t69212": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "粮食、燃料动力与英联邦关系等事务大臣均属英国政府。",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t1209": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "国防采购、卫生及社会保障各级大臣与王室财务官均为英国官职。",
+   "src": "",
+   "note": "",
+   "batch": 3
+  },
+  "q45_t76722": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "外相兼上院领袖、皇家铸币局长等是英国政府历史职衔。",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t93869": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "财政大臣等多职合列，另有军械署、海军部和王室官职。",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t90278": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "印度缅甸事务、飞机生产和民航等大臣及次官属英国历史政府。",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t33324": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "空军委员会主席、粮食管制大臣和军需部次官是英国历史政职。",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t69087": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "国防采购、工业信息技术与威尔士事务等职属于英国政府。",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t17994": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "国土安全大臣、经济战大臣与航运大臣同属英国历史内阁体系。",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t40727": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "自治领事务大臣与空军部、矿业和陆军部职务为英国政治任命。",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t77552": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "外相兼上院领袖、印度事务大臣与爱尔兰总督等是英国历史官职。",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t19082": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "首相兼上院领袖、农业委员会主席与爱尔兰大法官属英国旧制职位。",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t16242": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "管制委员会联席秘书、海军财务官与王室侍卫等均为英国历史职位。",
+   "src": "",
+   "note": "",
+   "batch": 4
+  },
+  "q45_t16232": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "战争与殖民地事务大臣、军械署财务官及掌马官等是英国历史职务。",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t16419": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "卫生委员会与济贫委员会主席和王室侍卫等均为英国官职。",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t172535": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "航空供应、航天和工业发展各部职务与苏格兰事务大臣同属英政府。",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t71003": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "战争与殖民地合署及分设的职衔、军械署长等均为英国历史职位。",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t18807": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "殖民地大臣兼上院领袖、印度事务大臣等均为英国政府任命。",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t35070": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "大法官兼上院领袖、掌玺大臣兼下院副领袖均为英国政府职衔。",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t69287": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "陆军大臣兼上院领袖、自治领事务大臣及其下属均属英国官职。",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t19087": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "农业委员会主席、爱尔兰事务首席秘书等为英国历史政府任命。",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t40724": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "外相兼下院副领袖与苏格兰卫生政务次官等是英国政府岗位。",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q45_t33901": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "外相兼上院领袖、工程署政务次官与王室官员均属英国历史任命。",
+   "src": "",
+   "note": "",
+   "batch": 5
+  },
+  "q46_t47759": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "仇恨罪保护、公民结合与献血资格均是LGBT权益比较事项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t183224": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "除反歧视和婚姻承认外，还比较试管婴儿与代孕的平等准入。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t47978": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "境外伴侣关系承认等是法律事项，Pride parade本身仅指游行活动。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t188552": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "扭转治疗禁令和变更法定性别的条件属于LGBT政策指标。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t188548": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "同性伴侣共同及继亲收养、男同性伴侣代孕均是权益事项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t182363": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "俄罗斯境内外收养限制及公开表达权是当地细化的LGBT政策项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t207564": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "单身者收养、同性伴侣寄养及公开表达权同属LGBT权利事项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t188546": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "去病理化、性别表达保护与同性伴侣收养均是权益政策维度。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t149018": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "针对性取向的仇恨言论及犯罪保护与伴侣承认均属法律指标。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t19550": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "就业保护、公民伴侣和献血资格均是LGBT权利对照项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t207567": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "同性伴侣移民权与女性伴侣辅助生殖准入均为权益指标。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t46144": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "同性关系去罪化、去病理化及继亲收养分列为政策事项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t47760": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "同性伴侣移民权、共同收养及人工授精准入均为法律政策项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t147205": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "分列性少数与跨性别者服役资格，并列全国婚姻承认等权益。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t207568": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "庇护理由、性别重置审批与仇恨犯罪保护同为权益政策项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t188551": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "去病理化、共同及继亲收养与平等生殖服务均指法律政策事项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t225151": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "单身同性恋者收养与同性伴侣移民权均属可跨辖区比较的指标。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t67629": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "注册伴侣、共同姓氏及芬兰教会婚姻承认均为当地权益比较项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t47715": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "多个事项附有起始年份，内容仍是反歧视、参军与庇护等权益。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t65536": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "家暴保护明确覆盖同性同居伴侣，与收养、反歧视同为权利事项。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t157414": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "探视权、养老金税惠与LGBT组织合法性等均为政策指标。",
+   "src": "",
+   "note": "",
+   "batch": 1
+  },
+  "q46_t66145": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "同性婚姻、伴侣收养与供货服务反歧视等均为权利政策指标。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t188547": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "同性行为合法性、去病理化及两种收养权均属LGBT权益事项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t207566": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "性别表达保护、男同性伴侣代孕与服役权等是政策维度。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t57319": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "辅助生殖与代孕平等准入、公开服役均是权益比较项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t207563": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "单身同性恋者收养、同性婚姻承认等与反歧视项目同属政策指标。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t146963": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "事实伴侣与民事伴侣的承认分列，均是同性伴侣法律地位指标。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t67630": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "同姓、继承婚前协议及教会婚姻等是当地同性伴侣权益细项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t67628": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "民事婚姻与芬兰教会婚姻分列，同去病理化等构成权益指标。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t67631": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "服役权与教会婚姻等是权益事项，另有孤立的审议中状态。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t207637": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "同性行为合法性、单身者收养和男同性伴侣代孕等均为政策项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t148509": {
+   "state": "mixed",
+   "readings": [
+    "r1"
+   ],
+   "tg": "gran",
+   "sv": "yes",
+   "why": "英国具体婚姻及移民权条目与服役、跨性别权利等分组标题混列。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t78949": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "回归法下伴侣移民资格与跨性别者服役资格是本地化权益细项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t120175": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "州法中伴侣身份、仇恨罪及反歧视保护均是LGBT政策指标。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t119175": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "同居伴侣承认、性别表达保护及继亲收养均是法律权益项目。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t157674": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "从就业反歧视到献血资格，均为按辖区比较的LGBT政策项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t197990": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "婚姻及收养等条目附墨西哥各地适用说明，仍指相同权益维度。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t207562": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "共同及继亲收养、商业代孕与女性伴侣辅助生殖均为权益项目。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t217382": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "民事婚姻、民事伴侣和献血资格分别描述可比较的法律事项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t190266": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "出生后双方自动取得父母身份与收养、生殖等均是政策项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t47763": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "单身同性恋者收养、去病理化与平等生殖服务均属权益指标。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  },
+  "q46_t59059": {
+   "state": "clear",
+   "readings": [
+    "r1"
+   ],
+   "tg": "same",
+   "sv": "yes",
+   "why": "仇恨罪保护、民事结合与男同性伴侣代孕等均为权利比较项。",
+   "src": "",
+   "note": "",
+   "batch": 2
+  }
+ }
+}

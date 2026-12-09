@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="690" viewBox="0 0 720 690"
+     font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #f5f7fa; stroke: #a7b0ba; stroke-width: 1.2; }
+    .t { font-size: 17px; font-weight: bold; fill: #1f2933; text-anchor: middle; }
+    .s { font-size: 13.5px; fill: #52606d; text-anchor: middle; }
+    .n { font-size: 13px; font-weight: bold; fill: #fff; text-anchor: middle; }
+    .ln { stroke: #8a96a3; stroke-width: 1.4; fill: none; }
+  </style>
+  <rect width="720" height="690" fill="#fff"/>
+
+  <!-- 1 -->
+  <circle cx="60" cy="52" r="13" fill="#52606d"/><text class="n" x="60" y="57">1</text>
+  <rect class="box" x="90" y="20" width="580" height="64" rx="8"/>
+  <text class="t" x="380" y="46">Snoopy 自带 50 道题</text>
+  <text class="s" x="380" y="70">每道题：给一列数据，在库里找能和它拼在一起的表（库里约 22.8 万列）</text>
+  <path class="ln" d="M380,84 V112" marker-end="url(#a)"/>
+
+  <!-- 2 -->
+  <circle cx="60" cy="157" r="13" fill="#52606d"/><text class="n" x="60" y="162">2</text>
+  <rect class="box" x="90" y="114" width="580" height="86" rx="8"/>
+  <text class="t" x="380" y="140">挑出 15 道来检查</text>
+  <text class="s" x="380" y="164">先去掉定规则时看过的 10 道，几乎重复的题只留一道，剩 28 道</text>
+  <text class="s" x="380" y="185">最容易出错的 5 道全要，其余 23 道里随机抽 10 道</text>
+  <path class="ln" d="M380,200 V228" marker-end="url(#a)"/>
+
+  <!-- 3 -->
+  <circle cx="60" cy="273" r="13" fill="#52606d"/><text class="n" x="60" y="278">3</text>
+  <rect class="box" x="90" y="230" width="580" height="86" rx="8"/>
+  <text class="t" x="380" y="256">每道题收集 50 张表，共 742 个结果</text>
+  <text class="s" x="380" y="280">按“和题目一样的格子有多少”排名，取前 50 张；index.csv 的公式答案都在里面</text>
+  <text class="s" x="380" y="301">有一道题，全库只有 42 张表和它有相同的格子：14 × 50 + 42 = 742</text>
+  <path class="ln" d="M380,316 V344" marker-end="url(#a)"/>
+
+  <!-- 4 -->
+  <circle cx="60" cy="389" r="13" fill="#52606d"/><text class="n" x="60" y="394">4</text>
+  <rect class="box" x="90" y="346" width="580" height="86" rx="8"/>
+  <text class="t" x="380" y="372">三个 AI 分别判断每个结果能不能拼</text>
+  <text class="s" x="380" y="396">Claude、Gemini、GPT 各做各的，互不偷看</text>
+  <text class="s" x="380" y="417">2 分 = 能拼；1 分 = 部分能拼或说不准；0 分 = 不能拼（只是词一样）</text>
+
+  <!-- 5：分两路 -->
+  <path class="ln" d="M380,432 V452 M230,452 H530"/>
+  <path class="ln" d="M230,452 V480" marker-end="url(#a)"/>
+  <path class="ln" d="M530,452 V480" marker-end="url(#a)"/>
+  <circle cx="60" cy="514" r="13" fill="#52606d"/><text class="n" x="60" y="519">5</text>
+  <rect x="90" y="482" width="280" height="64" rx="8" fill="#eef7ef" stroke="#7fb685" stroke-width="1.2"/>
+  <text class="t" x="230" y="508">620 个：三家打分一样</text>
+  <text class="s" x="230" y="532">直接采用</text>
+  <rect x="390" y="482" width="280" height="64" rx="8" fill="#fdf4e7" stroke="#e0a04a" stroke-width="1.2"/>
+  <text class="t" x="530" y="508">122 个：三家打分不一样</text>
+  <text class="s" x="530" y="532">人看完三家的理由后拍板</text>
+  <path class="ln" d="M230,546 V566 M530,546 V566 M230,566 H530"/>
+  <path class="ln" d="M380,566 V594" marker-end="url(#a)"/>
+
+  <!-- 6 -->
+  <circle cx="60" cy="631" r="13" fill="#2f7fe0"/><text class="n" x="60" y="636">6</text>
+  <rect x="90" y="596" width="580" height="70" rx="8" fill="#e3eefc" stroke="#2f7fe0" stroke-width="1.4"/>
+  <text class="t" x="380" y="624">我们的标签：742 个结果都有了分数</text>
+  <text class="s" x="380" y="650">能拼 371 个 · 部分能拼 184 个 · 不能拼 187 个</text>
+</svg>

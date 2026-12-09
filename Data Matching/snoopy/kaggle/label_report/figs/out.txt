@@ -1,0 +1,81 @@
+742 对，15 个查询；数据来自 ../../labeling；图中字体 SimHei
+None
+-----
+    查询          查询列是什么  层  候选池大小  其中公式答案个数
+0    1            瑞士的州  B     50        31
+1    3    球员生涯俱乐部（荷/英）  A     50        31
+2    4           爱尔兰四省  B     50        30
+3    6         软件系统需求项  B     50        34
+4    7    球员生涯俱乐部（爱尔兰）  A     50        25
+5   13        美国大学体育联盟  B     50        35
+6   15           新西兰地区  A     50        31
+7   17  球员生涯俱乐部（意/法/俄）  A     50        33
+8   18         瑞典足球俱乐部  B     50        27
+9   27            游戏公司  A     50        31
+10  38           橄榄球位置  B     50        34
+11  43          古典音乐体裁  B     50        33
+12  44         法国足球俱乐部  B     50        33
+13  45          英国政府官职  B     50        32
+14  46       LGBT 权利指标  B     42        29
+15  合计                       742       469
+-----
+三家完全一致 620 对，2 对 1 有 121 对，三家都不同 1 对
+None
+-----
+None
+-----
+每个查询：公式答案前 25 名里，有几个也在相同值排名的前 25 名里
+Q01    25/25
+Q03    25/25
+Q04    25/25
+Q06    25/25
+Q07    25/25
+Q13    25/25
+Q15    25/25
+Q17    25/25
+Q18    25/25
+Q27    25/25
+Q38    25/25
+Q43    25/25
+Q44    25/25
+Q45    25/25
+Q46    25/25
+None
+-----
+公式答案的 469 个候选里，2 分 292 个（62%），0 分 76 个（16%）
+我们标的 371 个 2 分里，公式答案收进 292 个（79%），漏掉 79 个
+None
+-----
+None
+-----
+                    公式答案个数  共有值个数（中位数）  共有值个数（最多）
+qname                                            
+Q03 球员生涯俱乐部（荷/英）      31.0         2.0        3.0
+Q17 球员生涯俱乐部（意/法/俄）    33.0         2.0        3.0
+Q27 游戏公司              31.0         1.0        4.0
+-----
+NDCG@10: A 层 0.797  B 层 0.897  按层加权 0.879
+NDCG@25: A 层 0.827  B 层 0.896  按层加权 0.884
+-----
+查询 Q04： Munster | Connacht | Leinster | Ulster | Incomplete | Complete to cornice 
+
+   公式答案排名  分数  共有值个数                                                                                                           候选列的值
+0       1   0      4  Kerry | Mayo | Kilkenny | Waterford | Limerick | Galway | Antrim | Kildare | Dublin | Monaghan | Offaly | Cork
+1       2   0      4  Cardiff Blues | Connacht | Edinburgh | Glasgow Warriors | Leinster | Llanelli Scarlets | Munster | Newport Gwe
+2       3   0      4  Leinster | Cardiff Blues | Munster | Edinburgh | Glasgow Warriors | Llanelli Scarlets | Ospreys | Newport Gwen
+3       4   0      4  Border Reivers | Cardiff Blues | Connacht | Edinburgh Gunners | Glasgow Warriors | Leinster | Llanelli Scarlet
+4       5   0      4  Borders | Cardiff Blues | Connacht | Edinburgh | Glasgow Warriors | Leinster | Llanelli Scarlets | Munster | N
+5       6   0      4  Border Reivers | Cardiff Blues | Celtic Warriors | Connacht | Edinburgh | Glasgow Warriors | Leinster | Llanel
+None
+-----
+查询 Q18： AIK | IF Elfsborg | IFK Eskilstuna | GAIS | IFK Göteborg | Hälsingborgs IF | Landskrona BoIS | IFK Norrköping | IK Sleipner | IFK Uddevalla | Westermalms IF | Örgryte IS 
+
+   相同值排名  分数  共有值个数                                                                                                           候选列的值
+0     28   2      4  Malmö FF | AIK | IFK Göteborg | Kalmar FF | Helsingborgs IF | IF Elfsborg | Djurgårdens IF | Åtvidabergs FF | 
+1     29   2      4  AIK | BK Häcken | Djurgårdens IF | Gefle IF | Halmstads BK | Helsingborgs IF | IF Brommapojkarna | IF Elfsborg
+2     30   2      4  AIK | IF Brommapojkarna | Djurgårdens IF | IF Elfsborg | GAIS | Gefle IF | Halmstads BK | Helsingborgs IF | BK
+3     31   2      4  AIK | Djurgårdens IF | Elfsborg | GAIS | Gefle | IFK Göteborg | Halmstads BK | Helsingborgs IF | Häcken | Kalm
+4     33   2      4  Djurgårdens IF | Östers IF | GIF Sundsvall | Väsby IK | Assyriska Föreningen | Gerdskens BK | Hammarby IF | IK
+5     34   2      4  AIK | IF Brommapojkarna | Djurgårdens IF | IF Elfsborg | GAIS | Gefle IF | IFK Göteborg | Halmstads BK | Helsi
+None
+-----
