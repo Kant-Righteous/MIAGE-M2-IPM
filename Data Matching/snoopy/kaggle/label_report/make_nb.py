@@ -13,20 +13,17 @@ def md(s): cells.append(nbf.v4.new_markdown_cell(s.strip()))
 def code(s): cells.append(nbf.v4.new_code_cell(s.strip()))
 
 md(r"""
-# Snoopy WikiTable：基准自带的标准答案和 Snoopy 模型，用我们的标签检查
+# WikiTable 基准答案与 Snoopy 检索结果的评估
 
-**结论：基准自带的标准答案 `index.csv` 有错的；而且有好的没收进来，坏的反而排在前面。Snoopy 模型和它差不多，没有明显更好。** 第 3 节用两张图证明前两点，第 4 节举几个典型例子，第 5 节看 Snoopy 模型。
+## 1. 基准答案和 Snoopy 的检索结果分别是什么？
 
-第 3、4 节只检查 `index.csv`，**没有运行 Snoopy 模型**；第 5 节才运行 Snoopy 模型。两者不要混：`index.csv` 是基准自带的答案，Snoopy 是被评测的模型。
+给定一列数据（查询列），任务是从 WikiTable 的约 22.8 万列中找出可以和它连接的列。原论文用一份预先算好的名单来评测检索结果。
 
-## 1. 问题
+**基准答案。** 论文作者先用 fastText 把每个单元格的文本转成向量。对于一个候选列，程序逐个检查查询列中的值。只要候选列中至少有一个值与它的向量余弦相似度达到 0.98，这个查询值就算匹配成功。候选列的得分等于匹配成功的查询值占全部查询值的比例。作者按得分从高到低排列候选列，把靠前的列保存在 `index.csv` 中。下文称这份名单为**基准答案**。
 
-- **Snoopy**（ZJU-DAILY，arXiv 2502.16813）做的是：给一个查询列，在数据湖（WikiTable，约 22.8 万列，没有表头）里找能和它连接（join）的列。
-- 论文作者给每个查询附了一份标准答案 `index.csv`，下文叫**公式答案**。它不是人标的，而是按公式算的：两个格子的 fastText 向量余弦 ≥ 0.98 就算匹配，再按"查询列里有多少行能匹配上"排序，取前约 25–35 列。
-- 余弦 ≥ 0.98 实际上只有两个格子的词完全一样才达得到：15 个查询里，只按"有几个值一模一样"排出来的前 25 名，和公式答案的前 25 名完全相同。所以公式答案就是在数一样的值。
-- 只数一样的值，会出两种问题：
-  - **收错**：值一样，东西不一样。例如爱尔兰的四个省和同名的橄榄球队；
-  - **排错**：一样的值多、但不能连的列排在前面，一样的值少、但能连的列排在后面。
+**Snoopy 的检索结果。** Snoopy 是论文提出的列检索模型。它在训练中学习 90 个“代理列”，作为所有列共用的参照。模型把一列中的每个值与这 90 个代理列分别比较，再将同一代理列的匹配分数相加。这样，无论原列有多少行，都能用 90 个数表示。库中各列的表示可以提前算好。检索时，Snoopy 用同样的方法表示查询列，按向量相似度返回最接近的 25 列。[论文](https://arxiv.org/html/2502.16813v1) · [作者的代码](https://github.com/ZJU-DAILY/Snoopy)
+
+本文先用自己的标注检查基准答案，再用同一套标注检查 Snoopy 的检索结果。在抽查的 15 个查询中，基准答案共列出 469 条结果，其中 76 条被标为不能连接。换用 Snoopy 后，已确认能连接的结果在前 25 名中略有增加，但在已标注的候选范围内，排序得分略低。
 """)
 
 code(r"""
@@ -74,21 +71,21 @@ print(f'{len(lab)} 对，{lab["query"].nunique()} 个查询；数据来自 {DATA
 # 图上的数字是写死的：标签变了要改 flow.svg，重新导出 flow.png。
 FLOW = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'flow.png')
 cells.append(nbf.v4.new_markdown_cell(
-    "## 2. 我们怎么判断\n\n"
-    "- 判断标准：两列指向**同一类东西**、合并起来有意义，才算能连。值一样只是证据。\n"
-    "- 每个候选打 0 / 1 / 2 分：**2 = 能连，1 = 部分能连或说不准，0 = 不能连**。细则见 `labeling/GUIDELINE.md`。\n"
-    "- 标签怎么来的：Claude、Gemini、GPT 三个大模型各自给 742 个候选打分；620 个三家打分一样，直接采用；122 个不一样，由人看了三家的理由后决定。\n\n"
-    "![标注集的制作流程](attachment:flow.png)",
+    """## 2. 怎样判断两列能否连接？
+
+标注时要看两列里的值分别指什么，以及按这些值连接两张表是否符合查询的用途。能连接记 2 分，部分能连接或难以确定记 1 分，不能连接记 0 分。评分细则见 `labeling/GUIDELINE.md`。
+
+Claude、Gemini 和 GPT 分别给 742 对查询列与候选列评分。其中 620 对的三个评分一致，直接采用。其余 122 对由人工查阅三个模型的理由后确定分数。
+
+![查询抽样与候选列标注流程](attachment:flow.png)""",
     attachments={'flow.png': {'image/png': base64.b64encode(open(FLOW, 'rb').read()).decode()}}))
 
 md(r"""
-## 3. 结果
+## 3. 基准答案里的列能连接吗？
 
-### 3.1 公式答案里有错的
+### 3.1 基准答案中有 16% 的结果被标为不能连接
 
-公式答案一共收进 469 列（15 个查询合起来），每一列我们都标过。按我们的标签，有 76 列根本不能连，**错误率 16%**，约每 6 列就有 1 列是错的。
-
-错误率 = 不能连（0 分）的列 ÷ 公式答案收进的列。部分能连（1 分）不算错。
+15 个查询的基准答案共列出 469 条结果，我们逐条检查了这些候选列与各自查询列的关系。其中 292 条能连接，101 条部分能连接或难以确定，76 条不能连接。图中的 16% 指被标为 0 分的结果所占的比例（76/469）。
 """)
 
 code(r"""
@@ -102,21 +99,18 @@ for g, name, txt in segs:
     ax.text(left + v / 2, 0, f'{name}\n{v} 列（{v / len(L):.0%}）', ha='center', va='center', color=txt, fontsize=10)
     left += v
 ax.set_xlim(0, len(L)); ax.set_yticks([]); ax.spines['left'].set_visible(False)
-ax.set_xlabel('列数'); ax.set_title(f'公式答案收进的 {len(L)} 列：错误率 {L.grade.eq(0).mean():.0%}')
+ax.set_xlabel('列数'); ax.set_title(f'基准答案的 {len(L)} 条结果中，不能连接的占 {L.grade.eq(0).mean():.0%}')
 plt.tight_layout(); plt.show()
 """)
 
 md(r"""
-### 3.2 有好的没收进来，坏的反而排在前面
+### 3.2 哪些查询遗漏了比已收录结果更合适的列？
 
-我们不只标了公式答案收进的列，还标了排在它后面的列，所以能看到：**有些查询，后面没收进来的列里有更好的，前面收进来的列里却有更差的。** 也就是公式把差的排到了好的前面。
+对同一个查询，如果名单外某一列的标注分数高于名单内的某一列，说明基准答案收录了分数较低的候选，却遗漏了分数更高的候选。要是名单内的列已经全部得了 2 分，即使名单外还有 2 分的列，也只是名额有限。
 
-图里每行是一个查询，按公式的名次从左往右排，每个小方块是一列，颜色是我们的分数。黑色竖线是公式答案收到的地方，竖线左边收进了，右边没收。
+图中每行代表一个查询，每个方块代表一个候选列。黑线左边是基准答案，按原始名次排列。右边是其他已标注的候选列，按与查询列完全相同的值的数量排列。对这 15 个查询，按相同值数量得到的前 25 名与基准答案一致。第 25 名之后，两种排序是否一致尚未验证。
 
-- **颜色深的方块是排错的**：竖线右边比竖线左边最差的还好的列（好的没收进来），和竖线左边比竖线右边最好的还差的列（坏的排在前面）。
-- 颜色浅的方块和排错无关。
-
-竖线右边的顺序，用"一样的值个数"代替公式排（第 1 节说过，前 25 名两者完全一致；25 名以后没有验证）。
+颜色表示标注分数。黑线右边的深色方块表示该列比至少一个已收录结果得分高，左边的深色方块表示该列比至少一个未收录结果得分低。
 """)
 
 code(r"""
@@ -140,69 +134,61 @@ for y, r in R.iterrows():
         ax.add_patch(Rectangle((x + 0.05, y - 0.38), 0.9, 0.76, color=COL[gr], alpha=1 if hot else 0.22, lw=0))
     ax.plot([r.cut] * 2, [y - 0.5, y + 0.5], color='black', lw=2)
     if r.swap:
-        ax.text(50.8, y, f'外面更好的 {r.good_out} 列，里面更差的 {r.bad_in} 列', va='center', fontsize=9, clip_on=False)
+        ax.text(50.8, y, f'未收录且得分更高 {r.good_out} 条，已收录且得分更低 {r.bad_in} 条', va='center', fontsize=9, clip_on=False)
 ax.set_xlim(0, 50); ax.set_ylim(len(R) - 0.5, -0.5)
 ax.set_yticks(range(len(R)), R.qname)
-ax.set_xticks([0.5, 9.5, 19.5, 24.5, 29.5, 39.5, 49.5], [1, 10, 20, 25, 30, 40, 50]); ax.set_xlabel('公式的排名')
+ax.set_xticks([0.5, 9.5, 19.5, 24.5, 29.5, 39.5, 49.5], [1, 10, 20, 25, 30, 40, 50]); ax.set_xlabel('候选列的位置（黑线左侧按基准名次，右侧按相同值数量排列）')
 ax.spines['left'].set_visible(False); ax.tick_params(axis='y', length=0)
-ax.set_title('按公式排序：好的没收进来，坏的反而在前面（深色）')
+ax.set_title('基准答案内外的候选列及其标注分数')
 ax.legend(handles=[Patch(color=COL[2], label='能连（2 分）'), Patch(color=COL[1], label='部分能连（1 分）'),
-                   Patch(color=COL[0], label='不能连（0 分）'), Line2D([], [], color='black', lw=2, label='公式答案收到这里')],
+                   Patch(color=COL[0], label='不能连（0 分）'), Line2D([], [], color='black', lw=2, label='基准答案的末位')],
           ncol=4, loc='upper center', bbox_to_anchor=(0.5, -0.1), frameon=False)
-ax.text(0.5, -0.2, '深色 = 排错的：竖线右边比左边最差的还好，或竖线左边比右边最好的还差；浅色 = 没问题',
+ax.text(0.5, -0.2, '深色标出名单外得分高于已收录结果的列，以及名单内得分低于未收录结果的列',
         transform=ax.transAxes, ha='center', va='top', fontsize=10)
 plt.tight_layout(); plt.show()
 S = R[R.swap]
-print(f'{len(S)} 个查询排错：没收进来的更好的列共 {S.good_out.sum()} 列，收进来的更差的列共 {S.bad_in.sum()} 列')
-print('排错的查询：', '、'.join(S.qname.str[:3]))
-print('没排错的查询：', '、'.join(R[~R.swap].qname.str[:3]))
+print(f'{len(S)} 个查询遗漏了得分更高的候选列：名单外得分较高的有 {S.good_out.sum()} 条，名单内得分较低的有 {S.bad_in.sum()} 条')
+print('遗漏更高分候选列的查询：', '、'.join(S.qname.str[:3]))
+print('其余查询：', '、'.join(R[~R.swap].qname.str[:3]))
 """)
 
 md(r"""
-- **7 个查询排错了**（Q27、Q44、Q38、Q07、Q15、Q43、Q03）：一共有 44 列更好的没收进来，同时有 80 列更差的收进来了。例如 Q44，竖线右边还有 6 列能连的法国俱乐部，竖线左边却收了 11 列不能连的。
-- **其余 8 个查询没排错**：
-  - Q18、Q45、Q13、Q46：收进来的全都能连，只是能连的列太多，收不下；
-  - Q04：收进来的几乎全错，但后面也没有更好的，问题是 3.1 说的"有错的"；
-  - Q01、Q06、Q17：后面没有比前面更好的。
+15 个查询中，**有 7 个查询遗漏了标注分数更高的候选列**（Q27、Q44、Q38、Q07、Q15、Q43、Q03）。这 7 个查询共有 44 条未收录结果高于至少一条已收录结果，80 条已收录结果低于至少一条未收录结果。两边分别计数，同一条结果可以与对侧多条结果比较。
 
-注意：这张图只比竖线两边，不看收进来的列表里面谁先谁后。如果看列表里面，Q01 有 3 列部分能连的排在能连的前面，Q04 前 6 名不能连的排在第 7 名部分能连的前面，也是坏的排在好的前面。
+其余 8 个查询中，Q18、Q45、Q13、Q46 的基准答案全部得了 2 分，名单外也有能连接的列。Q04 的基准答案多数得了 0 分，但已检查的名单外候选中没有得分更高的列。Q01、Q06、Q17 也没有发现名单外候选得分更高的情况。
 
-## 4. 典型例子
+图中只比较名单内外。如果看名单内部的次序，Q01 有 3 条得 1 分的结果排在 2 分结果之前。Q04 的前 6 名都是 0 分，第 7 名得了 1 分。
 
-下面几个例子都是公式答案错了、我们的标签是对的。公式只数"一模一样的值"，所以它的错误只有两种。
+## 4. 哪些列容易被误收或漏掉？
 
-**收错：值一样，东西不一样**
+**名称相同，指代的对象不同。** 下列候选都进入了基准答案，但按查询列的用途判断，它们都不能连接。
 
-| 查询 | 公式收进的列 | 一样的值 | 我们的标签 |
+| 查询列 | 基准答案中的候选列 | 两列中相同的值 | 标为 0 分的原因 |
 |---|---|---|---|
-| Q04 爱尔兰四省 | 爱尔兰、威尔士、苏格兰的职业橄榄球队名单，爱尔兰的 4 支队以四省命名（公式第 2 名） | Munster、Connacht、Leinster、Ulster（4 个） | 0：同名的球队，不是省 |
-| Q44 法国足球俱乐部 | 法国 439 个市镇的人口排名（第 7 名） | Ajaccio、Bastia、Bordeaux、Lyon 等 11 个 | 0：是城市，不是球队 |
-| Q38 橄榄球位置 | 另一种橄榄球（联合式）的位置（第 30 名） | Prop、Hooker、Centre、Winger、Fullback（5 个） | 0：联合式有 Flanker、Fly-half，和查询的联盟式不是一套位置 |
+| Q04 爱尔兰四省 | 职业橄榄球队名单（第 2 名） | Munster、Connacht、Leinster、Ulster | 四支球队以四个省命名。查询列记录省份，候选列记录球队。 |
+| Q44 法国足球俱乐部 | 法国 439 个市镇的人口排名（第 7 名） | Ajaccio、Bastia、Bordeaux、Lyon 等 11 个名称 | 候选列中的名称指市镇，查询列中同名的条目指俱乐部。 |
+| Q38 联盟式橄榄球位置 | 联合式橄榄球位置（第 30 名） | Prop、Hooker、Centre、Winger、Fullback | 两种赛制共用一些位置名称，但各有自己的位置体系。 |
 
-**漏掉：东西一样，写法不一样**
+**对象相同，名称写法不同。** 下列候选都没有进入基准答案，但在标注中得了 2 分。
 
-| 查询 | 公式没收的列 | 一样的值 | 我们的标签 | 连起来能做什么 |
-|---|---|---|---|---|
-| Q44 法国足球俱乐部 | 另一个赛季的法甲 20 支球队 | 只有 7 个：查询写 Marseille a、AS Monaco，这里写 Marseille、Monaco | 2：同一个联赛的球队 | 两个赛季的名单按球队连起来，看哪些球队两季都在法甲 |
-| Q38 橄榄球位置 | 联盟式橄榄球的 13 人阵容 | 只有 5 个：查询写 Winger、2nd Row，这里写 Wing、Second-row | 2：同一套位置 | 两场比赛的阵容按位置连起来，比较同一位置的球员 |
+| 查询列 | 未收录的候选列 | 名称差异 | 连接后的用途 |
+|---|---|---|---|
+| Q44 法国足球俱乐部 | 另一赛季的法甲球队名单 | 只有 7 个名称完全相同。同一支球队在两列中分别写作 AS Monaco 和 Monaco。 | 对照两个赛季的名单，找出两季都在法甲的球队。 |
+| Q38 联盟式橄榄球位置 | 联盟式橄榄球的 13 人阵容 | 只有 5 个名称完全相同。同一位置分别写作 Winger 和 Wing，或 2nd Row 和 Second-row。 | 按位置对照两场比赛的阵容，比较对应位置的球员。 |
 
-Q44 最能说明问题：城市名单和查询一样的值有 11 个，被收进来了；真正的法甲球队名单只有 7 个一样，反而没收进来。
+以 Q44 为例，市镇人口表与查询列有 11 个完全相同的名称，排到第 7 名。另一个赛季的法甲名单只有 7 个名称完全相同，未被收录。对需要比较两个赛季球队的读者，后者才用得上。这个查询共有 11 个不能连接的候选进入了基准答案，另有 6 个能连接的候选未被收录。
 
-漏掉的不止这两列。公式没收、我们标 2 分（能连）的一共 79 列，每一列都是"候选列指什么很明确，而且和查询是同一批对象"；其中 65 列三家大模型意见一致，14 列是人工裁决的。（79 列里有 61 列在 Q18、Q45、Q13、Q46，那是放不下，不是排错。）业务场景是按查询写的：标注时三家大模型先给每个查询写了"这列最可能拿来做什么"，比如 Q44 是"把某赛季法甲球队连到俱乐部表，补充主场、城市等信息"；上表最后一栏是我们按这个场景给两个例子写的。
+所有已标注的候选中，共有 79 条得了 2 分却未进入基准答案。其中 65 条由三个模型一致评为 2 分，其余 14 条经人工复核确定。79 条中有 61 条来自前面提到的四个查询，这四个查询的基准答案已经全部由 2 分结果组成。
 
-## 5. Snoopy 模型比公式答案好吗
+## 5. Snoopy 能找到更多可以连接的列吗？
 
-- **Snoopy 不数一样的值。** 它学了 90 组"格子长什么样"的向量，把一列变成一个 90 维向量，两列的向量越接近，分数越高。这里用的是作者发布的模型，没有重新训练。
-- **打分在另一个 notebook 里跑**（`snoopy-wikitable-model`）：要下载约 4.5 GB 的 fastText 模型，给整个数据湖 22.8 万列打分。这里只读它的结果 `snoopy_scores.csv` 和 `snoopy_top25.csv`。
-- **先核对打分没走样**：作者自己的指标 Recall@25（Snoopy 前 25 名和公式答案前 25 名重合多少），我们算出 77.3%，和论文表 II 的 0.7728 一样。
+我们用作者发布的预训练模型对 WikiTable 全库做了检索。检索在 `snoopy-wikitable-model` 中完成，本节读取它输出的 `snoopy_scores.csv` 和 `snoopy_top25.csv`。
 
-### 5.1 各自挑出的 25 列，好不好
+先按原论文的口径复核：在完整查询集上，Snoopy 返回的前 25 列平均有 77.3% 出现在基准答案的前 25 名中（Recall@25）。这与论文表 II 的 0.7728 在相同显示精度下一致。下面只看本次标注的 15 个查询，按第 2 节的标准判断哪些列能连接。
 
-数据湖里有约 22.8 万列，每一列来自维基百科的一张表。对每个查询列，公式答案和 Snoopy 各自从这 22.8 万列里挑出它认为最能连的 25 列。例如 Q44（法国足球俱乐部），公式答案挑的 25 列里，有法甲各个赛季的球队名单，也有第 4 节说的法国城市人口排名。
+### 5.1 两份名单的前 25 名中，各有多少结果能连接？
 
-15 个查询，每个挑 25 列，所以每边一共挑了 **375 列**（15 × 25）。下图用我们的标签（第 2 节的标准：三个大模型打分，意见不一致的由人裁决）看这 375 列里，多少能连、多少不能连。
-
-图里的"未知"：Snoopy 挑的列里有一些我们没标过（我们只标了每个查询约 50 个候选），不知道能不能连，所以不算对也不算错。
+对每个查询，分别取基准答案和 Snoopy 的前 25 名，两份名单各有 375 条结果（15 × 25）。图中的“未标注”表示该列出现在检索结果中，但超出了本次标注范围。
 """)
 
 code(r"""
@@ -211,8 +197,8 @@ MODEL = os.path.dirname(hits[0]) if hits else os.environ.get('SNOOPY_MODEL', '.'
 sc = lab.merge(pd.read_csv(f'{MODEL}/snoopy_scores.csv')[['uid', 'snoopy', 'snoopy_lake_rank']], on='uid')
 top = pd.read_csv(f'{MODEL}/snoopy_top25.csv')
 top = top[top['query'].isin(NAMES)]
-bars = {'公式答案挑的': lab[lab.index_rank <= 25].grade, 'Snoopy 挑的': top.grade}
-segs = [(2, '能连', COL[2], 'white'), (1, '部分能连', COL[1], 'black'), (0, '不能连', COL[0], 'white'), (None, '未知', '#f4f0e6', 'black')]
+bars = {'基准答案': lab[lab.index_rank <= 25].grade, 'Snoopy 检索结果': top.grade}
+segs = [(2, '能连', COL[2], 'white'), (1, '部分能连', COL[1], 'black'), (0, '不能连', COL[0], 'white'), (None, '未标注', '#f4f0e6', 'black')]
 fig, ax = plt.subplots(figsize=(10, 2.6))
 for y, (name, g) in enumerate(bars.items()):
     left = 0
@@ -221,29 +207,29 @@ for y, (name, g) in enumerate(bars.items()):
         if v == 0:
             continue
         ax.barh(y, v, left=left, color=c, edgecolor='#bbbbbb' if v_ is None else 'white', linewidth=1.2, height=0.62)
-        ax.text(left + v / 2, y, f'{label}\n{v}', ha='center', va='center', color=txt, fontsize=9.5)
+        ax.text(left + v / 2, y, f'{label}\n{v}\n{v / len(g):.1%}', ha='center', va='center', color=txt, fontsize=9.5)
         left += v
 ax.set_yticks(range(len(bars)), list(bars)); ax.invert_yaxis(); ax.set_xlim(0, 375)
-ax.spines['left'].set_visible(False); ax.tick_params(axis='y', length=0); ax.set_xlabel('列数（15 个查询，每个挑 25 列）')
-ax.set_title('每个查询各挑 25 列，15 个查询共 375 列：Snoopy 和公式答案差不多')
+ax.spines['left'].set_visible(False); ax.tick_params(axis='y', length=0); ax.set_xlabel('结果数（15 个查询，各取前 25 名）')
+ax.set_title('基准答案与 Snoopy 检索结果前 25 名的标注分布')
 plt.tight_layout(); plt.show()
 
 same = len(set(zip(lab[lab.index_rank <= 25]['query'], lab[lab.index_rank <= 25].target)) & set(zip(top['query'], top.target)))
-print(f'两边挑的 375 列里，有 {same} 列是同一列（{same / 375:.0%}）')
+print(f'两份名单各有 375 条结果，其中 {same} 条重合（{same / 375:.0%}）')
 g2 = sc[sc.grade == 2]
 fit = int(g2.groupby('query').size().clip(upper=25).sum())   # 每个查询最多能放进 25 列能连的
 miss_f = fit - int((g2.index_rank <= 25).sum()); miss_s = fit - int((g2.snoopy_lake_rank <= 25).sum())
-print(f'本来放得下、却没挑进来的能连的列：公式答案 {miss_f} 列，Snoopy {miss_s} 列')
+print(f'已确认能连接的结果数与可收录上限的差距：基准答案少 {miss_f} 条，Snoopy 少 {miss_s} 条')
 """)
 
 md(r"""
-- **两边挑的差不多好**：能连的，Snoopy 246 列、公式答案 241 列；不能连的，Snoopy 47 列、公式答案 54 列。Snoopy 只好几列，而且它还有 24 列没标过，说不上谁更好。
-- **两边挑的基本是同一批列**：375 列里有 295 列是同一列。
-- **漏掉的也差不多**：有的查询能连的列超过 25 列，挑 25 列总会放不下一些。除去放不下的，本来放得下却没挑进来的能连的列，公式答案 18 列，Snoopy 13 列。
+基准答案的前 25 名中，共有 241 条被标为能连接，54 条被标为不能连接。Snoopy 对应的数字是 246 条和 47 条，另有 24 条尚未标注。两份名单有 295 条结果重合，即对同一个查询返回了同一候选列。
 
-### 5.2 在我们标过的 742 列里，谁排得好
+有些查询有超过 25 个已确认能连接的候选列。按每个查询最多返回 25 条计算，两份名单各自最多可收录 259 条已确认能连接的结果。基准答案收录了 241 条，比这个上限少 18 条。Snoopy 收录了 246 条，少 13 条。
 
-每个查询的候选都标过，所以可以在这些候选里比三种排序：公式答案、一样的值个数、Snoopy 的分数。指标是 NDCG：好的列排得越靠前越高，满分 1；能连算 3、部分能连算 1；15 个查询是分两层抽的，按层加权。
+### 5.2 在已标注的候选中，能连接的列排在多靠前的位置？
+
+对 742 对已标注的查询列和候选列，我们比较基准答案的顺序、按相同值数量得到的顺序，以及按 Snoopy 分数得到的顺序。用 NDCG 衡量前 10 名和前 25 名的排序质量：能连接、部分能连接和不能连接的结果分别计 3、1、0 分，排名越靠前，权重越大。理想排序得 1 分。总分按两个抽样层加权。
 """)
 
 code(r"""
@@ -253,8 +239,8 @@ def ndcg(ranked, pool, k):
     ideal = sum((2 ** g - 1) / math.log2(i + 2) for i, g in enumerate(sorted(pool, reverse=True)[:k]))
     return dcg / ideal if ideal else float('nan')
 
-METHODS = {'公式答案': lambda g: g[g.in_list].sort_values('index_rank'),
-           '一样的值个数': lambda g: g.sort_values('proxy_rank'),
+METHODS = {'基准答案': lambda g: g[g.in_list].sort_values('index_rank'),
+           '相同值数量': lambda g: g.sort_values('proxy_rank'),
            'Snoopy': lambda g: g.sort_values('snoopy', ascending=False)}
 rows = [{'qname': name, 'stratum': g.stratum.iloc[0], '排序': m, 'k': k, 'v': ndcg(order(g).grade.tolist(), g.grade.tolist(), k)}
         for name, g in sc.groupby('qname') for m, order in METHODS.items() for k in (10, 25)]
@@ -266,28 +252,85 @@ def weighted(d):
 table = pd.DataFrame({f'NDCG@{k}': [weighted(nd[(nd['排序'] == m) & (nd.k == k)]) for m in METHODS] for k in (10, 25)}, index=list(METHODS))
 display(table.round(3))
 per = nd[nd.k == 25].pivot(index='qname', columns='排序', values='v')
-diff = per['Snoopy'] - per['公式答案']
-print('Snoopy 排得更好的查询：', '、'.join(f'{q[:3]}（{per.at[q, "Snoopy"]:.2f} 对 {per.at[q, "公式答案"]:.2f}）' for q in diff[diff > 0.01].index))
-print('Snoopy 排得更差的查询：', '、'.join(f'{q[:3]}（{per.at[q, "Snoopy"]:.2f} 对 {per.at[q, "公式答案"]:.2f}）' for q in diff[diff < -0.01].sort_values().index))
+diff = per['Snoopy'] - per['基准答案']
+print('Snoopy 的 NDCG@25 较高的查询（Snoopy 对基准答案）：', '、'.join(f'{q[:3]}（{per.at[q, "Snoopy"]:.2f} 对 {per.at[q, "基准答案"]:.2f}）' for q in diff[diff > 0.01].index))
+print('Snoopy 的 NDCG@25 较低的查询（Snoopy 对基准答案）：', '、'.join(f'{q[:3]}（{per.at[q, "Snoopy"]:.2f} 对 {per.at[q, "基准答案"]:.2f}）' for q in diff[diff < -0.01].sort_values().index))
 """)
 
 md(r"""
-- 公式答案和"一样的值个数"完全一样（第 1 节说过，两者前 25 名相同）。
-- Snoopy 略低：NDCG@25 是 0.855，公式答案是 0.884。它在 Q44 法国足球俱乐部上排得更好，在 Q04 爱尔兰四省上更差：Q04 它的前 25 名全是同名的球队和郡，一列能连的都没有。
+按标注计算，基准答案和按相同值数量排序的 NDCG@25 均为 0.884，Snoopy 为 0.855。不同查询的表现有差异：对于 Q44 法国足球俱乐部，Snoopy 的排序得分更高；对于 Q04 爱尔兰四省，Snoopy 在已标注候选中排在前 25 名的列全部得了 0 分。
+
+### 5.3 Snoopy 是否也把得分较低的列排在前面？
+
+用 3.2 节的方法检查 Snoopy。黑线定在 Snoopy 的第 25 名：左边是 Snoopy 返回的前 25 名，按 Snoopy 的名次排列；右边是其他已标注的候选列，按 Snoopy 分数排列。未标注的结果用米色表示，不参与比较。
+
+为了和基准答案对照，图下的表把基准答案的黑线也定在第 25 名，所以基准答案的数字与 3.2 节不同。3.2 节的黑线在基准答案名单的末位，即第 25 至 35 名。
+""")
+
+code(r"""
+UNKNOWN = '#f4f0e6'
+def swap_count(inside, outside):
+    # inside、outside：按名次排好的标注分数；inside 里的 NaN 是未标注，不参与比较
+    li = [x for x in inside if x == x]
+    worst_in, best_out = (min(li) if li else 3), (max(outside) if outside else -1)
+    good_out, bad_in = sum(x > worst_in for x in outside), sum(x < best_out for x in li)
+    return (good_out, bad_in) if good_out and bad_in else (0, 0)
+
+rows = []
+for name, g in sc.groupby('qname'):
+    q = g['query'].iloc[0]
+    s_in = top[top['query'] == q].sort_values('rank').grade.tolist()
+    s_out = g[g.snoopy_lake_rank > 25].sort_values('snoopy', ascending=False).grade.tolist()
+    f_in = g[g.index_rank <= 25].sort_values('index_rank').grade.tolist()
+    f_out = g[~(g.index_rank <= 25)].sort_values('proxy_rank').grade.tolist()
+    rows.append({'qname': name, 'grades': s_in + s_out, 'cut': len(s_in), 'snoopy': swap_count(s_in, s_out), 'formula': swap_count(f_in, f_out)})
+R5 = pd.DataFrame(rows)
+R5['swap'] = R5.snoopy.map(lambda t: t[0] > 0)
+R5 = R5.assign(good_out=R5.snoopy.str[0]).sort_values(['swap', 'good_out'], ascending=False).reset_index(drop=True)
+
+width = max(len(gs) for gs in R5.grades)
+fig, ax = plt.subplots(figsize=(13, 6.4))
+for y, r in R5.iterrows():
+    li = [x for x in r.grades[:r.cut] if x == x]
+    worst_in = min(li) if li else 3; best_out = max(r.grades[r.cut:], default=-1)
+    for x, gr in enumerate(r.grades):
+        if gr != gr:   # 未标注
+            ax.add_patch(Rectangle((x + 0.05, y - 0.38), 0.9, 0.76, facecolor=UNKNOWN, edgecolor='#bbbbbb', lw=0.6))
+            continue
+        hot = r.swap and ((x >= r.cut and gr > worst_in) or (x < r.cut and gr < best_out))
+        ax.add_patch(Rectangle((x + 0.05, y - 0.38), 0.9, 0.76, color=COL[int(gr)], alpha=1 if hot else 0.22, lw=0))
+    ax.plot([r.cut] * 2, [y - 0.5, y + 0.5], color='black', lw=2)
+    if r.swap:
+        ax.text(width + 0.8, y, f'未收录且得分更高 {r.snoopy[0]} 条，已收录且得分更低 {r.snoopy[1]} 条', va='center', fontsize=9, clip_on=False)
+ax.set_xlim(0, width); ax.set_ylim(len(R5) - 0.5, -0.5)
+ax.set_yticks(range(len(R5)), R5.qname)
+ax.set_xticks([0.5, 9.5, 19.5, 24.5, 34.5, 44.5], [1, 10, 20, 25, 35, 45]); ax.set_xlabel('候选列的位置（按 Snoopy 的名次和分数排列）')
+ax.spines['left'].set_visible(False); ax.tick_params(axis='y', length=0)
+ax.set_title('Snoopy 前 25 名内外的候选列及其标注分数')
+ax.legend(handles=[Patch(color=COL[2], label='能连（2 分）'), Patch(color=COL[1], label='部分能连（1 分）'), Patch(color=COL[0], label='不能连（0 分）'),
+                   Patch(facecolor=UNKNOWN, edgecolor='#bbbbbb', label='未标注'), Line2D([], [], color='black', lw=2, label='Snoopy 的第 25 名')],
+          ncol=5, loc='upper center', bbox_to_anchor=(0.5, -0.1), frameon=False)
+ax.text(0.5, -0.2, '深色标出名单外得分高于已收录结果的列，以及名单内得分低于未收录结果的列',
+        transform=ax.transAxes, ha='center', va='top', fontsize=10)
+plt.tight_layout(); plt.show()
+
+def summarize(col):
+    hit = R5[R5[col].map(lambda t: t[0] > 0)]
+    return {'出现这种情况的查询数': len(hit), '名单外得分更高（条）': int(hit[col].str[0].sum()), '名单内得分更低（条）': int(hit[col].str[1].sum()),
+            '查询': '、'.join(hit.qname.str[:3].sort_values())}
+display(pd.DataFrame([summarize('formula'), summarize('snoopy')], index=['基准答案（前 25 名）', 'Snoopy（前 25 名）']))
+""")
+
+md(r"""
+Snoopy 也存在同样的问题。按前 25 名比较，基准答案有 6 个查询出现这种情况，Snoopy 有 7 个。Snoopy 新增问题的是 Q04 和 Q17：Q04 的前 25 名全部得 0 分，名单外却还有一列得 1 分；Q17 有一列得 2 分的候选没有进入前 25 名。相反，Q01 的基准答案前 25 名漏掉了得 2 分的候选，Snoopy 没有。
 
 ## 6. 结论
 
-1. **公式答案里有错的**：它收进的列里，每 6 列就有 1 列根本不能连（469 列里 76 列）。
-2. **好的没收进来，坏的反而排在前面**：15 个查询里有 7 个是这样，共 44 列更好的没收进来，80 列更差的收进来了。
-3. **原因**：公式只数一样的值。同名不同物的列一样的值多，就排到了前面；一样的值少的真答案排到了后面。
-4. **Snoopy 模型和公式答案差不多，没有明显更好**：每个查询各挑 25 列，能连的 246 列对 241 列，而且 375 列里有 295 列是同一列；在 742 列里排序，NDCG@25 是 0.855 对 0.884。它也只看格子的值，同样分不清同名不同物（Q04）。
+- **基准答案包含不能连接的列。** 在本次检查的 469 条结果中，76 条被标为不能连接，约占 16%。有些列使用相同的名称，却分别指球队、市镇或省份。
+- **基准答案也遗漏了更合适的列。** 15 个查询中有 7 个出现了这种情况：名单外至少有一列的标注分数高于名单内的某一列。同一对象使用不同写法时，基准规则可能低估两列的匹配程度。
+- **Snoopy 在这批查询上的表现取决于看哪个指标。** 每个查询取前 25 名时，Snoopy 比基准答案多找到 5 条已确认能连接的结果。在已标注的候选中比较排序，Snoopy 的 NDCG@25 略低（0.855 对 0.884）。Snoopy 同样会把得分较低的列排在前面：按前 25 名比较，有 7 个查询出现这种情况，基准答案为 6 个。
 
-Q18、Q45、Q13、Q46 收进来的全都能连，只是收不下，这不算公式排错。
-
-局限：
-
-- 我们只标了每个查询前约 50 个候选，共 742 列。Snoopy 挑的 375 列里有 24 列（6%）我们没标过，算未知。
-- 标签主要来自大模型，三家都犯同样错误的情况发现不了。
+**评估范围。** 本次共标注 15 个查询、742 对查询列与候选列。Snoopy 返回的 375 条结果中仍有 24 条未标注。候选范围之外的列没有标注，如果其中有能连接的列（例如与查询列没有任何完全相同的值），基准答案和 Snoopy 漏掉了多少都无法统计。三个模型评分一致时直接采用该分数，因此它们共同作出的误判可能未被发现。
 """)
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={
