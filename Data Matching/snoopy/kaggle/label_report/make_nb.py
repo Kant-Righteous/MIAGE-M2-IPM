@@ -324,11 +324,52 @@ display(pd.DataFrame([summarize('formula'), summarize('snoopy')], index=['基准
 md(r"""
 Snoopy 也存在同样的问题。按前 25 名比较，基准答案有 6 个查询出现这种情况，Snoopy 有 7 个。Snoopy 新增问题的是 Q04 和 Q17：Q04 的前 25 名全部得 0 分，名单外却还有一列得 1 分；Q17 有一列得 2 分的候选没有进入前 25 名。相反，Q01 的基准答案前 25 名漏掉了得 2 分的候选，Snoopy 没有。
 
+### 5.4 用决策模型 Kev 复核，排序会更好吗？
+
+Kev-0.8B 是回答是 / 否问题的小型决策模型，在 FEBRL 记录链接实验的灰区判定中效果最好。复核在 `snoopy-wikitable-kev` 中完成，本节读取它输出的 `kev_scores.csv`。对 742 对已标注的候选，Kev 只看到两列的值，没有表头：每列出现次数最多的前 30 个值，以及两列共有的值。我们问它两列能否连接，它返回能连接的概率，0.5 及以上视为能连接。
+
+复核只降级、不删除：Kev 判为不能连接的候选移到判为能连接的候选之后，两部分各自保持原来的顺序。NDCG 的算法与 5.2 节相同。
+""")
+
+code(r"""
+hits = glob.glob('/kaggle/input/**/kev_scores.csv', recursive=True)
+KEV = os.path.dirname(hits[0]) if hits else os.environ.get('SNOOPY_KEV', '.')
+kv = sc.merge(pd.read_csv(f'{KEV}/kev_scores.csv')[['uid', 'kev_p']], on='uid')
+kv['kev_yes'] = kv.kev_p >= 0.5
+def demote(d, col, ascending):   # Kev 判为不能连接的移到后面，两部分各自保持原顺序
+    return d.assign(_no=~d.kev_yes).sort_values(['_no', col], ascending=[True, ascending])
+
+KEV_METHODS = {'基准答案': METHODS['基准答案'],
+               'Kev 复核基准答案': lambda g: demote(g[g.in_list], 'index_rank', True),
+               'Snoopy': METHODS['Snoopy'],
+               'Kev 复核 Snoopy': lambda g: demote(g, 'snoopy', False),
+               'Kev 单独排序': lambda g: g.sort_values('kev_p', ascending=False)}
+rows = [{'qname': name, 'stratum': g.stratum.iloc[0], '排序': m, 'k': k, 'v': ndcg(order(g).grade.tolist(), g.grade.tolist(), k)}
+        for name, g in kv.groupby('qname') for m, order in KEV_METHODS.items() for k in (10, 25)]
+nk = pd.DataFrame(rows)
+display(pd.DataFrame({f'NDCG@{k}': [weighted(nk[(nk['排序'] == m) & (nk.k == k)]) for m in KEV_METHODS] for k in (10, 25)},
+                     index=list(KEV_METHODS)).round(3))
+pk = nk[nk.k == 25].pivot(index='qname', columns='排序', values='v')
+d = pk['Kev 复核 Snoopy'] - pk['Snoopy']
+for label, part in (('变好', d[d > 0.001].sort_values(ascending=False)), ('变差', d[d < -0.001].sort_values())):
+    print(f'Kev 复核后 NDCG@25 {label}的查询（Snoopy → Kev 复核 Snoopy）：',
+          '、'.join(f'{q}（{pk.at[q, "Snoopy"]:.3f} → {pk.at[q, "Kev 复核 Snoopy"]:.3f}）' for q in part.index))
+ct = pd.crosstab(kv.grade.map({2: '能连（2 分）', 1: '部分能连（1 分）', 0: '不能连（0 分）'}),
+                 kv.kev_yes.map({True: 'Kev 判为能连接', False: 'Kev 判为不能连接'}))
+display(ct.reindex(['能连（2 分）', '部分能连（1 分）', '不能连（0 分）'])[['Kev 判为能连接', 'Kev 判为不能连接']].rename_axis(index='标注', columns=None))
+""")
+
+md(r"""
+Kev 复核后，Snoopy 的 NDCG@10 从 0.835 升到 0.839，NDCG@25 从 0.855 升到 0.859，差别很小，在 15 个查询上可以看作没有变化。按查询看，Q03、Q07、Q17 变好，Q15 变差，其余 11 个查询不变。Q04 仍为 0：Snoopy 排在前面的同名球队，Kev 也判为能连接。Kev 复核基准答案，以及只按 Kev 的概率排序，NDCG 也都没有超过基准答案。
+
+原因在于 Kev 对不能连接的候选不够严格。标为能连接的 371 对中，Kev 认出 343 对；但标为不能连接的 187 对中，它也把 69 对判为能连接。这些多是同名不同物的列，正是 Snoopy 和基准答案出错的地方。Kev 和 Snoopy 一样只看到值、看不到表头，难以区分同名的球队、市镇和省份。
+
 ## 6. 结论
 
 - **基准答案包含不能连接的列。** 在本次检查的 469 条结果中，76 条被标为不能连接，约占 16%。有些列使用相同的名称，却分别指球队、市镇或省份。
 - **基准答案也遗漏了更合适的列。** 15 个查询中有 7 个出现了这种情况：名单外至少有一列的标注分数高于名单内的某一列。同一对象使用不同写法时，基准规则可能低估两列的匹配程度。
 - **Snoopy 在这批查询上的表现取决于看哪个指标。** 每个查询取前 25 名时，Snoopy 比基准答案多找到 5 条已确认能连接的结果。在已标注的候选中比较排序，Snoopy 的 NDCG@25 略低（0.855 对 0.884）。Snoopy 同样会把得分较低的列排在前面：按前 25 名比较，有 7 个查询出现这种情况，基准答案为 6 个。
+- **决策模型 Kev 没有明显改进排序。** 用 Kev 复核 Snoopy 的结果后，NDCG@25 从 0.855 升到 0.859，差别很小。Kev 把 187 对不能连接的候选中的 69 对判为能连接，同名不同物的问题仍未解决。
 
 **评估范围。** 本次共标注 15 个查询、742 对查询列与候选列。Snoopy 返回的 375 条结果中仍有 24 条未标注。候选范围之外的列没有标注，如果其中有能连接的列（例如与查询列没有任何完全相同的值），基准答案和 Snoopy 漏掉了多少都无法统计。三个模型评分一致时直接采用该分数，因此它们共同作出的误判可能未被发现。
 """)

@@ -1,0 +1,13 @@
+{
+  "id": "adamchenzy/snoopy-wikitable-kev",
+  "title": "snoopy-wikitable-kev",
+  "code_file": "snoopy-wikitable-kev.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["adamchenzy/snoopy-wikitable-labels"],
+  "competition_sources": [],
+  "kernel_sources": ["adamchenzy/snoopy-wikitable-model"]
+}
